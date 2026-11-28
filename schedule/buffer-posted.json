@@ -775,9 +775,10 @@
     "video": "videos/33-secret-room.mp4",
     "posted_on": "2026-11-27",
     "post_id": "6b09890632c212878fd3857c",
-    "status": "scheduled",
+    "status": "sent",
     "scheduling": "automatic",
-    "due_at": "2026-11-28T02:00:00+00:00"
+    "due_at": "2026-11-28T02:00:00+00:00",
+    "link": "https://www.tiktok.com/@playgreenline/video/7713036417361841439?utm_campaign=tt4d_open_api&utm_source=7103819247981182978"
   },
   {
     "network": "youtube",
@@ -785,9 +786,10 @@
     "video": "videos/24-guess-mall-cop.mp4",
     "posted_on": "2026-11-27",
     "post_id": "6b09890618c8c6749beaa0d6",
-    "status": "scheduled",
+    "status": "sent",
     "scheduling": "automatic",
-    "due_at": "2026-11-28T02:00:00+00:00"
+    "due_at": "2026-11-28T02:00:00+00:00",
+    "link": "https://www.youtube.com/shorts/5T4PexCCj1Y"
   },
   {
     "network": "facebook",
@@ -795,8 +797,39 @@
     "video": "videos/24-guess-mall-cop.mp4",
     "posted_on": "2026-11-27",
     "post_id": "6b09890732c212878fd385cf",
+    "status": "sent",
+    "scheduling": "automatic",
+    "due_at": "2026-11-28T02:00:00+00:00",
+    "link": "https://www.facebook.com/reel/4669313559979709/"
+  },
+  {
+    "network": "tiktok",
+    "date": "2026-11-26",
+    "video": "videos/23-rat-king-or-dr-verde.mp4",
+    "posted_on": "2026-11-28",
+    "post_id": "6b0b059022774eb99f06c6af",
     "status": "scheduled",
     "scheduling": "automatic",
-    "due_at": "2026-11-28T02:00:00+00:00"
+    "due_at": "2026-11-29T02:00:00+00:00"
+  },
+  {
+    "network": "youtube",
+    "date": "2026-11-28",
+    "video": "videos/07-rat-king.mp4",
+    "posted_on": "2026-11-28",
+    "post_id": "6b0b05917877c5cf361592a2",
+    "status": "scheduled",
+    "scheduling": "automatic",
+    "due_at": "2026-11-29T02:00:00+00:00"
+  },
+  {
+    "network": "facebook",
+    "date": "2026-11-28",
+    "video": "videos/04-hideout.mp4",
+    "posted_on": "2026-11-28",
+    "post_id": "6b0b059103fefb622681ad42",
+    "status": "scheduled",
+    "scheduling": "automatic",
+    "due_at": "2026-11-29T02:00:00+00:00"
   }
 ]
