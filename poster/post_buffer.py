@@ -106,7 +106,7 @@ def gql(key, query, variables=None, fatal=True):
             continue
         if out.get("data") is None or (errors and not out.get("data")):
             msg = "; ".join(f"{err.get('message')} ({code})" for err, code in zip(errors, codes)) or "no data"
-            if "UNAUTHORIZED" in codes:
+            if "UNAUTHORIZED" in codes or "UNAUTHENTICATED" in codes:
                 msg += ". The BUFFER_API_KEY secret was rejected: make a new key in Buffer and save it again."
             if not fatal:
                 print(f"::warning::Buffer API: {msg}")
