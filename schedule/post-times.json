@@ -1,13 +1,5 @@
 {
-  "about": "Post-time test, Nov 12 to 25, 2026: 3:30 pm Pacific on the days listed, 6 pm on the others. The Sunday tune-up picks the winner on or after Nov 29 and sets it as the default.",
+  "about": "Post time (Pacific). The Nov 12-25, 2026 test (3:30 pm on even dates, 6 pm on the rest) ended Nov 29: TikTok averaged 235 views at 3:30 pm and 232 at 6 pm, Facebook was just as close, so the gap was too small to call and 6 pm stays the default. A date listed under 'dates' overrides the default.",
   "default": "18:00",
-  "dates": {
-    "2026-11-12": "15:30",
-    "2026-11-14": "15:30",
-    "2026-11-16": "15:30",
-    "2026-11-18": "15:30",
-    "2026-11-20": "15:30",
-    "2026-11-22": "15:30",
-    "2026-11-24": "15:30"
-  }
+  "dates": {}
 }

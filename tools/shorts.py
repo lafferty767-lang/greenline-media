@@ -741,6 +741,47 @@ def secret_room(out):
     return render(out, T, draw, sound.mix(T, parts))
 
 
+def boss_freed(out, src="boss_finish_foreman.mp4", cx=800, boss="THE FOREMAN"):
+    """A boss's finish from the game (16:9): the Glo pours out of him and he's free. 'Who should we free next?'"""
+    sq = (cx - 360, 0, 720, 720)
+    cuts = [(1.4, 3.0), (4.4, 2.3)]  # the Glo pours out; then the game's own "THE GLO LET GO" title
+    clips = [Clip(src, s0, s0 + d + 0.1, sq, (WIN, WIN), fps=FPS) for s0, d in cuts]
+    starts = [float(v) for v in np.cumsum([0] + [d for _, d in cuts])[:-1]]
+    R = starts[-1]
+    HOLD = 1.3  # the last frame stays up while the question pops
+    T = sum(d for _, d in cuts) + HOLD
+    line1 = label("WHAT HAPPENS WHEN", 80, WHITE, glow=GLOW_G)
+    line2 = label("YOU BEAT A BOSS?", 80, GREEN, glow=GLOW_G)
+    name = label(boss, 96, GREEN, glow=GLOW_G)
+    free = label("He was a Greenline worker", 58, WHITE, name="Rubik.ttf", weight="Black")
+    ask = label("WHO SHOULD WE FREE NEXT?", 64, GREEN, glow=GLOW_G)
+
+    def draw(t):
+        i = max(k for k, s0 in enumerate(starts) if t >= s0 - 1e-6)
+        win = clips[i].at(min(t - starts[i], cuts[i][1]))
+        if i:
+            win = punch(win, 1 + 0.1 * decay(t, starts[i], 0.3))
+        c = backdrop(win)
+        c.alpha_composite(win, (0, WIN_Y))
+        frame_box(c, 0, WIN_Y, WIN, WIN)
+        c.alpha_composite(logo(76), (24, WIN_Y + 22))
+        if t < R:
+            put(c, line1, W / 2, 170, pop(t, 0, 0.18) if t > 0 else 0.9)
+            put(c, line2, W / 2, 278, pop(t, 0.08, 0.18) if t > 0 else 0.9)
+        else:
+            c = flash(c, 0.6 * decay(t, R, 0.3))
+            put(c, name, W / 2, 232, pop(t, R, 0.25))
+            put(c, free, W / 2, WIN_Y + WIN + 90, pop(t, R + 0.3))
+        if t > T - HOLD:
+            put(c, ask, W / 2, WIN_Y + WIN + 200, pop(t, T - HOLD))
+        return c
+
+    parts = [(0, sound.beat(T, drop=R, style="quiz"), 0.8), (R - 1.0, sfx("riser"), 0.4), (R, sfx("reveal"), 0.55),
+             (T - HOLD, sfx("pop"), 0.5)]
+    parts += [(0.3, sfx("impact"), 0.5), (0.9, sfx("whoosh"), 0.3)]  # the finish clip has no sound of its own
+    return render(out, T, draw, sound.mix(T, parts))
+
+
 # ---------------------------------------------------------------- the videos
 
 SHORTS = {
@@ -835,6 +876,21 @@ SHORTS = {
         dict(src=V4.format("ability_jester"), s0=1.4, length=2.0, flash=True, hook=[PICK, ("3. JESTER", 80, GREEN)]),
         dict(src=V4.format("ability_gauge"), s0=3.0, length=2.0, flash=True, hook=[PICK, ("4. GAUGE", 80, GREEN)]),
     ], hook_y=320, beat=("hype", 0.55), clip_gain=0.8, ask="WHICH ONE ARE YOU?"),
+    # Nov 29: November's winners were guess/reveal videos (37, 33, 18) and the staged "on purpose" gags (28, 38).
+    # 42 and 44 are solo cuts of two of 38's gags; they are staged jokes, so the words say "on purpose".
+    "40-guess-the-coach": lambda o: guess_boss("coach", o),
+    "41-boss-freed": boss_freed,
+    "42-this-zombie-can-fly": lambda o: montage(o, [
+        dict(src=V4.format("bug_helicopter"), s0=0.6, length=3.2, sfx=[("riser", 1.6, 0.35)]),
+        dict(src=V4.format("bug_helicopter"), s0=3.8, length=3.6, punch=True, sfx=[("pop", 0.05, 0.5)]),
+    ], hook=[("WE TAUGHT A ZOMBIE", 76, WHITE), ("TO FLY. ON PURPOSE.", 76, GREEN)], hook_y=1690, beat=("hype", 0.55),
+        clip_gain=0.7, ask="KEEP IT? YES OR NO"),
+    "43-guess-ice-cream-man": lambda o: guess_boss("ice-cream-man", o),
+    "44-giant-zombie-tiny-boss": lambda o: montage(o, [
+        dict(src=V4.format("bug_tinyboss"), s0=0.0, length=3.4, hook=[("GIANT ZOMBIE", 84, WHITE)]),
+        dict(src=V4.format("bug_tinyboss"), s0=3.4, length=3.8, punch=True, sfx=[("pop", 0.05, 0.5)],
+             hook=[("GIANT ZOMBIE", 84, WHITE), ("TINY BOSS", 84, GREEN)]),
+    ], hook_y=1690, beat=("hype", 0.55), clip_gain=0.7, ask="WHO WINS?"),
 }
 
 
