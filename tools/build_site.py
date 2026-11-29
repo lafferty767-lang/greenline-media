@@ -35,6 +35,9 @@ SOCIAL = [("TikTok", "https://www.tiktok.com/@playgreenline"),
           ("YouTube", "https://www.youtube.com/@playgreenline")]
 FONT_CACHE = os.path.expanduser("~/.cache/greenline-fonts")
 FONTS = [("Bungee", "Bungee-Regular.ttf", "400"), ("Rubik", "Rubik.ttf", "300 900"), ("Barlow", "Barlow-SemiBold.ttf", "600")]
+FONT_URLS = {ttf: "https://raw.githubusercontent.com/google/fonts/main/" + path for ttf, path in (
+    ("Bungee-Regular.ttf", "ofl/bungee/Bungee-Regular.ttf"), ("Rubik.ttf", "ofl/rubik/Rubik%5Bwght%5D.ttf"),
+    ("Barlow-SemiBold.ttf", "ofl/barlow/Barlow-SemiBold.ttf"))}
 V4 = "greenline_v4_16x9_{}.mp4"
 
 # name, clip, second, what the picture shows (alt text)
@@ -106,8 +109,13 @@ def make_assets(a):
     for family, ttf, _ in FONTS:
         out = os.path.join(a, ttf.replace(".ttf", ".woff2"))
         if not os.path.exists(out):
-            from fontTools.ttLib import TTFont
-            f = TTFont(os.path.join(FONT_CACHE, ttf))
+            from fontTools.ttLib import TTFont  # needs: pip install fonttools brotli
+            src = os.path.join(FONT_CACHE, ttf)
+            if not os.path.exists(src):  # a fresh machine: fetch the font from Google Fonts' own repo
+                import urllib.request
+                os.makedirs(FONT_CACHE, exist_ok=True)
+                urllib.request.urlretrieve(FONT_URLS[ttf], src)
+            f = TTFont(src)
             f.flavor = "woff2"
             f.save(out)
 
@@ -115,13 +123,19 @@ def make_assets(a):
 def newest_videos(a, count=3):
     """The newest videos that have really posted, shrunk for the page. Returns [(file, poster, title)]."""
     posted = json.load(open(os.path.join(REPO, "schedule", "buffer-posted.json")))
-    schedule = {e["video"]: e for e in json.load(open(os.path.join(REPO, "schedule", "buffer.json")))}
-    seen, out = set(), []
-    for r in sorted((r for r in posted if r.get("status") == "sent"), key=lambda r: r["posted_on"], reverse=True):
-        v = r["video"]
-        if v in seen or not os.path.exists(os.path.join(REPO, v)) or v.startswith("videos/youtube/"):
+    titles = {}
+    for e in json.load(open(os.path.join(REPO, "schedule", "buffer.json"))):
+        if (e.get("youtube") or {}).get("title"):
+            titles.setdefault(e["video"], e["youtube"]["title"])
+    # A video counts from the day it first posted, so a repeat of an old video never pushes a new one off the page.
+    first = {}
+    for r in posted:
+        if r.get("status") == "sent":
+            first[r["video"]] = min(first.get(r["video"], r["posted_on"]), r["posted_on"])
+    out = []
+    for v in sorted(first, key=lambda v: first[v], reverse=True):
+        if not os.path.exists(os.path.join(REPO, v)) or v.startswith("videos/youtube/"):
             continue
-        seen.add(v)
         base = os.path.splitext(os.path.basename(v))[0]
         mp4, jpg = os.path.join(a, f"v-{base}.mp4"), os.path.join(a, f"v-{base}.jpg")
         if not os.path.exists(mp4):
@@ -130,8 +144,7 @@ def newest_videos(a, count=3):
                 "-movflags", "+faststart", mp4)
             run("ffmpeg", "-loglevel", "error", "-y", "-ss", "1.5", "-i", os.path.join(REPO, v), "-frames:v", "1",
                 "-vf", "scale=540:960:flags=lanczos", "-q:v", "5", jpg)
-        entry = schedule.get(v, {})
-        title = (entry.get("youtube") or {}).get("title") or base
+        title = titles.get(v) or base.split("-", 1)[-1].replace("-", " ").capitalize()
         title = "".join(ch for ch in title.split("#")[0] if ord(ch) < 0x2190).strip()  # no emoji in captions
         out.append((os.path.basename(mp4), os.path.basename(jpg), title))
         if len(out) == count:
