@@ -30,6 +30,7 @@ from shorts import BOSSES, ROOT as CLIPS, Clip  # noqa: E402
 # Where the page lives (GitHub Pages on the Tufufal-Studios/greenline repo). Link previews need full addresses.
 SITE = "https://tufufal-studios.github.io/greenline/"
 FORM = "https://docs.google.com/forms/d/e/1FAIpQLSd51AuoKTMDFyrlNFWwah8pnWpVvALnqrFCke5LK_ycoza8qA/viewform"
+TESTFLIGHT = "https://testflight.apple.com/join/Uq6DdPfj"  # public link; Apple's TestFlight is for ages 13 and up
 SOCIAL = [("TikTok", "https://www.tiktok.com/@playgreenline"),
           ("Instagram", "https://www.instagram.com/playgreenline2026/"),
           ("YouTube", "https://www.youtube.com/@playgreenline")]
@@ -58,11 +59,11 @@ PARENTS = [
     "Made for players about 9 to 15. It is spooky, not gory: zombies burst into green Glo, and the blood setting is off unless a player turns it on.",
     "There is no open chat. Players can't type messages to each other, names are filtered, and any name can be reported.",
     "The shop has no loot boxes. Players always see what they get before they get it.",
-    "Players 12 and under join the beta through a parent's email. We never ask a child for contact details.",
+    "The iPhone beta runs in Apple's TestFlight app, which is for ages 13 and up. Players 12 and under sign up through a parent's email instead. We never ask a child for contact details.",
     "This page uses no cookies, no trackers and nothing loaded from other sites.",
 ]
 FACTS = [("Game", "GREENLINE"), ("Studio", "Tufufal Studios, a small student-run studio"), ("Kind of game", "Co-op cube zombie shooter"),
-         ("Players", "1 to 4, online co-op"), ("Phones", "iPhone and Android"), ("Stage", "In development. Beta signups are open"),
+         ("Players", "1 to 4, online co-op"), ("Phones", "iPhone and Android"), ("Stage", "In development. The iPhone beta is open on TestFlight; Android beta signups are open"),
          ("Release date", "Not announced yet"), ("Contact", "Message @playgreenline2026 on Instagram")]
 
 
@@ -187,6 +188,9 @@ section{padding:clamp(3rem,8vw,5.5rem) 0}
 .go{display:inline-block}
 .go a{display:block;background:var(--glo);color:var(--ink);font:400 clamp(1.05rem,2.6vw,1.35rem)/1 Bungee,sans-serif;text-decoration:none;padding:1.05em 1.5em}
 .go a:hover{background:#c6ff7a}
+.gos{display:flex;flex-wrap:wrap;gap:1rem 1.25rem}
+.go.alt a{background:var(--paper)}
+.go.alt a:hover{background:#fff}
 .small{font-size:.95rem;max-width:46ch;margin:1.1rem 0 0;color:#dfe6ff}
 .pause{position:absolute;z-index:2;right:1rem;top:1rem;background:rgba(8,10,20,.72);color:var(--paper);border:2px solid var(--paper);font:600 .95rem Barlow,sans-serif;padding:.35em .8em;cursor:pointer}
 .tape{height:18px;background:repeating-linear-gradient(-45deg,var(--amber) 0 22px,var(--ink) 22px 44px)}
@@ -262,7 +266,9 @@ def page(videos):
     files += [(f"Clip {i + 1} (MP4)", f"a/{m}") for i, (m, _, _) in enumerate(videos)]
     files = "".join(f'<li><a href="{h}" download>{e(t)}</a></li>' for t, h in files)
     social = ", ".join(f'<a href="{h}" rel="noopener">{e(n)}</a>' for n, h in SOCIAL[:-1]) + f' and <a href="{SOCIAL[-1][1]}" rel="noopener">{SOCIAL[-1][0]}</a>'
-    desc = "GREENLINE is a co-op cube zombie shooter for iPhone and Android. Up to four players, ten bosses, beta signups open."
+    buttons = (f'<div class="go lift"><a class="px" href="{TESTFLIGHT}" rel="noopener">Play the iPhone beta</a></div>'
+               f'<div class="go alt lift"><a class="px" href="{FORM}" rel="noopener">Sign up for the beta</a></div>')
+    desc = "GREENLINE is a co-op cube zombie shooter for iPhone and Android. Up to four players, ten bosses. The iPhone beta is open."
     return f"""<!doctype html>
 <html lang="en">
 <head>
@@ -291,8 +297,8 @@ def page(videos):
   <div class="wrap">
     <h1><img src="a/logo.png" alt="GREENLINE" width="900" height="506"></h1>
     <p class="lead">A co-op cube zombie shooter for iPhone and Android. Grab up to three friends and clean up the Greenline leak.</p>
-    <div class="go lift"><a class="px" href="{FORM}" rel="noopener">Sign up for the beta</a></div>
-    <p class="small">Beta testers get a free Legendary skin. If you are 12 or younger, a parent signs you up.</p>
+    <div class="gos">{buttons}</div>
+    <p class="small">The iPhone beta opens in Apple's TestFlight app and is for ages 13 and up. On Android, or 12 or younger? Use the signup form; a parent signs up anyone 12 or younger. Every beta tester gets a free Legendary skin.</p>
   </div>
 </header>
 <div class="tape" role="presentation"></div>
@@ -334,8 +340,8 @@ def page(videos):
 <section class="end">
   <div class="wrap">
     <h2>Be one of the first to play</h2>
-    <p>Sign up now. Every beta tester gets the Legendary beta skin, and it will never be sold in the shop.</p>
-    <div class="go lift"><a class="px" href="{FORM}" rel="noopener">Sign up for the beta</a></div>
+    <p>On an iPhone and 13 or older? Play the beta today in TestFlight. Everyone else, sign up for a spot. Every beta tester gets the Legendary beta skin, and it will never be sold in the shop.</p>
+    <div class="gos">{buttons}</div>
   </div>
 </section>
 </main>
