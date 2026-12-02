@@ -23,8 +23,8 @@ Updated Dec 2, 2026. Made by poster/stats.py every morning from stats/latest.jso
 | gameplay-moment | 3 | 252 | 219 | - | 1 | 0 | 0 | 35-medic-save |
 | funny | 4 | 245 | 246 | - | 0 | 0 | 0 | 31-big-head-mode |
 | vote-pick | 7 | 240 | 209 | - | 1 | 0 | 0 | 19-ice-cream-or-mall-cop |
-| boss-story | 3 | 222 | 127 | - | 0 | 0 | 0 | 05-globro-boss |
-| guess-reveal | 7 | 176 | 226 | - | 1 | 0 | 0 | 40-guess-the-coach |
+| boss-story | 3 | 222 | 211 | - | 0 | 0 | 0 | 41-boss-freed |
+| guess-reveal | 7 | 202 | 228 | - | 1 | 0 | 0 | 40-guess-the-coach |
 | dance | 2 | 166 | 172 | - | 1 | 0 | 0 | 26-boss-dance-off |
 | feature-tour | 3 | 86 | 115 | - | 0 | 0 | 0 | 01-teaser |
 

@@ -1067,5 +1067,32 @@
       "engagementRate": 0,
       "views": 0
     }
+  },
+  {
+    "network": "facebook",
+    "date": "2026-11-30",
+    "video": "40-guess-the-coach.mp4",
+    "hours": 37,
+    "metrics": {
+      "reactions": 0,
+      "comments": 0,
+      "engagementRate": 0,
+      "impressions": 306,
+      "reach": 218,
+      "shares": 0,
+      "clicks": 0
+    }
+  },
+  {
+    "network": "youtube",
+    "date": "2026-11-30",
+    "video": "40-guess-the-coach.mp4",
+    "hours": 38,
+    "metrics": {
+      "reactions": 0,
+      "comments": 0,
+      "engagementRate": 0,
+      "views": 0
+    }
   }
 ]
