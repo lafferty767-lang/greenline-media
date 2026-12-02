@@ -7,8 +7,9 @@ schedule/buffer-posted.json. At most one video goes to each network per day,
 and a missed or failed day is caught up on the next day.
 
 GitHub often starts scheduled runs late, so the workflow runs a few times a day
-and the first run asks Buffer to publish at POST_AT Pacific time. A run after
-that time publishes right away. Later runs that day do nothing.
+and the first run asks Buffer to publish at each network's time from
+schedule/post-times.json (Pacific). A run after that time publishes right away.
+Later runs that day do nothing.
 
 Each schedule entry has a date, a video path, and a block for each network it
 should go to:
@@ -23,8 +24,8 @@ Env:
   DRY_RUN         "true" checks the key, the channels and the post fields by
                   saving a Buffer draft and deleting it again; nothing is published
   POST_DATE       optional YYYY-MM-DD to use instead of today (publishes right away)
-  POST_AT         Pacific time of day (HH:MM) for Buffer to publish, default 18:00
-                  (schedule/post-times.json can set another default or single days)
+  POST_AT         fallback Pacific time of day (HH:MM) for Buffer to publish, default 18:00
+                  (schedule/post-times.json sets each network's time, and single days)
   POST_NOW        "true" publishes right away (manual runs)
   YOUTUBE_MADE_FOR_KIDS  "true" or "false", YouTube's audience setting
   BUFFER_URL / MEDIA_URL / POLL_SECONDS / POLL_TRIES  optional overrides, for local tests
@@ -192,11 +193,14 @@ def main():
     dry = os.environ.get("DRY_RUN", "false").lower() == "true"
     now = datetime.datetime.now(PACIFIC)
     day = os.environ.get("POST_DATE") or now.date().isoformat()
-    # Publish at POST_AT today, unless that's under 10 minutes away (or past), or this is a manual post.
-    h, m = map(int, post_time.post_at_for(day, os.environ.get("POST_AT", "18:00")).split(":"))
-    publish_at = now.replace(hour=h, minute=m, second=0, microsecond=0)
-    if os.environ.get("POST_DATE") or os.environ.get("POST_NOW", "false").lower() == "true" or publish_at - now < datetime.timedelta(minutes=10):
-        publish_at = None
+    right_away = bool(os.environ.get("POST_DATE")) or os.environ.get("POST_NOW", "false").lower() == "true"
+
+    def publish_time(net):
+        """Each network's own time today (schedule/post-times.json), or None to publish right away:
+        a manual post, or that time is under 10 minutes away (or past)."""
+        h, m = map(int, post_time.post_at_for(day, os.environ.get("POST_AT", "18:00"), network=net).split(":"))
+        at = now.replace(hour=h, minute=m, second=0, microsecond=0)
+        return None if right_away or at - now < datetime.timedelta(minutes=10) else at
     schedule = load(SCHEDULE, [])
     posted = load(POSTED, [])
 
@@ -270,6 +274,7 @@ def main():
         print(f"{label} ({channel['name']}): posting {entry['video']} (scheduled {entry['date']})" + ("  (dry run)" if dry else ""))
 
         inp = build_input(net, entry, channel["id"])
+        publish_at = publish_time(net)
         if dry:
             inp.update(mode="addToQueue", saveToDraft=True)
         elif publish_at:

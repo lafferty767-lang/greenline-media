@@ -1,0 +1,63 @@
+# Which videos get reach
+
+Updated Dec 2, 2026. Made by poster/stats.py every morning from stats/latest.json, stats/first-days.json and schedule/video-formats.json.
+
+**How to read it.** *First 2 days* is each post's views 1.5 to 4 days after it went out, the fairest way to compare videos of different ages. *So far* is all views up to today. *Watched* is the average watch time as a share of the video's length (over 100% means people watched it again). Pick next week's videos so about 4 in 5 use the top formats and 1 in 5 tries something new. Signups per video can't be shown yet: that needs the signup form's answers sheet.
+
+## TikTok
+
+| Format | Posts | Views, first 2 days | Views so far | Watched | Likes | Comments | Shares | Best video |
+| --- | --: | --: | --: | --: | --: | --: | --: | --- |
+| funny | 4 | 226 | 252 | 64% | 2 | 0 | 0 | 38-we-broke-our-zombies |
+| vote-pick | 7 | 204 | 206 | 54% | 1 | 1 | 0 | 39-pick-your-class |
+| guess-reveal | 7 | 182 | 262 | 67% | 2 | 1 | 0 | 37-who-is-hiding |
+| feature-tour | 3 | 171 | 219 | 40% | 3 | 0 | 0 | 06-city-tour |
+| gameplay-moment | 2 | 152 | 152 | 37% | 0 | 0 | 0 | 35-medic-save |
+| dance | 2 | 111 | 113 | 29% | 0 | 0 | 0 | 25-glo-disco |
+| boss-story | 2 | - | 282 | 72% | 2 | 0 | 0 | 07-rat-king |
+
+## Facebook
+
+| Format | Posts | Views, first 2 days | Views so far | Watched | Likes | Comments | Shares | Best video |
+| --- | --: | --: | --: | --: | --: | --: | --: | --- |
+| gameplay-moment | 3 | 252 | 219 | - | 1 | 0 | 0 | 35-medic-save |
+| funny | 4 | 245 | 246 | - | 0 | 0 | 0 | 31-big-head-mode |
+| vote-pick | 7 | 240 | 209 | - | 1 | 0 | 0 | 19-ice-cream-or-mall-cop |
+| boss-story | 3 | 222 | 127 | - | 0 | 0 | 0 | 05-globro-boss |
+| guess-reveal | 7 | 176 | 226 | - | 1 | 0 | 0 | 40-guess-the-coach |
+| dance | 2 | 166 | 172 | - | 1 | 0 | 0 | 26-boss-dance-off |
+| feature-tour | 3 | 86 | 115 | - | 0 | 0 | 0 | 01-teaser |
+
+## Instagram
+
+| Format | Posts | Views, first 2 days | Views so far | Watched | Likes | Comments | Shares | Best video |
+| --- | --: | --: | --: | --: | --: | --: | --: | --- |
+| guess-reveal | 7 | - | - | - | 0 | 0 | 0 | 37-who-is-hiding |
+| vote-pick | 7 | - | - | - | 0 | 0 | 0 | 19-ice-cream-or-mall-cop |
+| boss-story | 5 | - | - | - | 0 | 0 | 0 | 02-foreman-boss |
+| funny | 4 | - | - | - | 0 | 0 | 0 | 38-we-broke-our-zombies |
+| feature-tour | 5 | - | - | - | 0 | 0 | 0 | 01-teaser |
+| gameplay-moment | 3 | - | - | - | 0 | 0 | 0 | 03-one-grenade |
+| dance | 2 | - | - | - | 0 | 0 | 0 | 25-glo-disco |
+
+## YouTube Shorts
+
+| Format | Posts | Views, first 2 days | Views so far | Watched | Likes | Comments | Shares | Best video |
+| --- | --: | --: | --: | --: | --: | --: | --: | --- |
+| dance | 2 | 1 | 1 | - | 0 | 0 | 0 | 26-boss-dance-off |
+| feature-tour | 5 | 0 | 2 | - | 0 | 0 | 0 | 01-teaser |
+| guess-reveal | 7 | 0 | 1 | - | 0 | 0 | 0 | 18-guess-rat-king |
+| vote-pick | 7 | 0 | 0 | - | 0 | 0 | 0 | 27-noob-pro-hacker |
+| gameplay-moment | 3 | 0 | 1 | - | 0 | 0 | 0 | 35-medic-save |
+| boss-story | 4 | 0 | 0 | - | 0 | 0 | 0 | 02-foreman-boss |
+| funny | 4 | 0 | 0 | - | 0 | 0 | 0 | 28-zombie-glitches |
+
+## The formats
+
+- **guess-reveal**: Guess who or what before the reveal (guess the boss, who is hiding, secret room)
+- **funny**: A staged 'on purpose' gag or a funny twist (big head mode, flying zombie, size swap)
+- **vote-pick**: Pick 1 or 2, which one are you, rank them
+- **boss-story**: Meet a boss and who they were before the Glo
+- **gameplay-moment**: One satisfying play (one grenade, wait for the last one, medic save)
+- **dance**: Zombies or bosses dancing
+- **feature-tour**: A tour of a place or feature (teaser, hideout, city flyover, before/now)

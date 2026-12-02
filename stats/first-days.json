@@ -1,0 +1,1071 @@
+[
+  {
+    "network": "instagram",
+    "date": "2026-11-08",
+    "video": "21-wait-for-the-last-one.mp4",
+    "hours": 93,
+    "metrics": {
+      "like_count": 0,
+      "comments_count": 0
+    }
+  },
+  {
+    "network": "facebook",
+    "date": "2026-11-09",
+    "video": "21-wait-for-the-last-one.mp4",
+    "hours": 81,
+    "metrics": {
+      "reactions": 0,
+      "comments": 0,
+      "engagementRate": 0,
+      "impressions": 212,
+      "reach": 193,
+      "shares": 0,
+      "clicks": 0
+    }
+  },
+  {
+    "network": "instagram",
+    "date": "2026-11-09",
+    "video": "22-guess-scrap-titan.mp4",
+    "hours": 69,
+    "metrics": {
+      "like_count": 0,
+      "comments_count": 0
+    }
+  },
+  {
+    "network": "tiktok",
+    "date": "2026-11-09",
+    "video": "21-wait-for-the-last-one.mp4",
+    "hours": 77,
+    "metrics": {
+      "reactions": 0,
+      "comments": 0,
+      "engagementRate": 0,
+      "views": 138,
+      "shares": 0,
+      "reach": 135,
+      "totalTimeWatched": 8.8,
+      "averageTimeWatched": 3.21
+    }
+  },
+  {
+    "network": "youtube",
+    "date": "2026-11-09",
+    "video": "21-wait-for-the-last-one.mp4",
+    "hours": 80,
+    "metrics": {
+      "reactions": 0,
+      "comments": 0,
+      "engagementRate": 0,
+      "views": 0
+    }
+  },
+  {
+    "network": "facebook",
+    "date": "2026-11-10",
+    "video": "22-guess-scrap-titan.mp4",
+    "hours": 57,
+    "metrics": {
+      "reactions": 0,
+      "comments": 0,
+      "engagementRate": 0,
+      "impressions": 167,
+      "reach": 124,
+      "shares": 0,
+      "clicks": 0
+    }
+  },
+  {
+    "network": "instagram",
+    "date": "2026-11-10",
+    "video": "25-glo-disco.mp4",
+    "hours": 45,
+    "metrics": {
+      "like_count": 0,
+      "comments_count": 0
+    }
+  },
+  {
+    "network": "tiktok",
+    "date": "2026-11-10",
+    "video": "22-guess-scrap-titan.mp4",
+    "hours": 53,
+    "metrics": {
+      "reactions": 0,
+      "comments": 0,
+      "engagementRate": 0,
+      "views": 81,
+      "shares": 0,
+      "reach": 81,
+      "totalTimeWatched": 6.7,
+      "averageTimeWatched": 4.48
+    }
+  },
+  {
+    "network": "youtube",
+    "date": "2026-11-10",
+    "video": "22-guess-scrap-titan.mp4",
+    "hours": 56,
+    "metrics": {
+      "reactions": 0,
+      "comments": 0,
+      "engagementRate": 0,
+      "views": 0
+    }
+  },
+  {
+    "network": "facebook",
+    "date": "2026-11-11",
+    "video": "25-glo-disco.mp4",
+    "hours": 33,
+    "metrics": {
+      "reactions": 1,
+      "comments": 0,
+      "engagementRate": 0.78,
+      "impressions": 129,
+      "reach": 124,
+      "shares": 0,
+      "clicks": 0
+    }
+  },
+  {
+    "network": "instagram",
+    "date": "2026-11-11",
+    "video": "26-boss-dance-off.mp4",
+    "hours": 46,
+    "metrics": {
+      "like_count": 0,
+      "comments_count": 0
+    }
+  },
+  {
+    "network": "tiktok",
+    "date": "2026-11-11",
+    "video": "25-glo-disco.mp4",
+    "hours": 52,
+    "metrics": {
+      "reactions": 0,
+      "comments": 0,
+      "engagementRate": 0,
+      "views": 114,
+      "shares": 0,
+      "reach": 107,
+      "totalTimeWatched": 6.45,
+      "averageTimeWatched": 3.29
+    }
+  },
+  {
+    "network": "youtube",
+    "date": "2026-11-11",
+    "video": "25-glo-disco.mp4",
+    "hours": 32,
+    "metrics": {
+      "reactions": 0,
+      "comments": 0,
+      "engagementRate": 0,
+      "views": 0
+    }
+  },
+  {
+    "network": "facebook",
+    "date": "2026-11-12",
+    "video": "26-boss-dance-off.mp4",
+    "hours": 35,
+    "metrics": {
+      "reactions": 1,
+      "comments": 0,
+      "engagementRate": 0.5,
+      "impressions": 202,
+      "reach": 169,
+      "shares": 0,
+      "clicks": 0
+    }
+  },
+  {
+    "network": "instagram",
+    "date": "2026-11-12",
+    "video": "27-noob-pro-hacker.mp4",
+    "hours": 44,
+    "metrics": {
+      "like_count": 0,
+      "comments_count": 0
+    }
+  },
+  {
+    "network": "tiktok",
+    "date": "2026-11-12",
+    "video": "26-boss-dance-off.mp4",
+    "hours": 30,
+    "metrics": {
+      "reactions": 0,
+      "comments": 0,
+      "engagementRate": 0,
+      "views": 108,
+      "shares": 0,
+      "reach": 22,
+      "totalTimeWatched": 7.37,
+      "averageTimeWatched": 4.06
+    }
+  },
+  {
+    "network": "youtube",
+    "date": "2026-11-12",
+    "video": "26-boss-dance-off.mp4",
+    "hours": 34,
+    "metrics": {
+      "reactions": 0,
+      "comments": 0,
+      "engagementRate": 0,
+      "views": 2
+    }
+  },
+  {
+    "network": "facebook",
+    "date": "2026-11-13",
+    "video": "27-noob-pro-hacker.mp4",
+    "hours": 31,
+    "metrics": {
+      "reactions": 0,
+      "comments": 0,
+      "engagementRate": 0,
+      "impressions": 240,
+      "reach": 199,
+      "shares": 0,
+      "clicks": 0
+    }
+  },
+  {
+    "network": "instagram",
+    "date": "2026-11-13",
+    "video": "28-zombie-glitches.mp4",
+    "hours": 49,
+    "metrics": {
+      "like_count": 0,
+      "comments_count": 0
+    }
+  },
+  {
+    "network": "tiktok",
+    "date": "2026-11-13",
+    "video": "27-noob-pro-hacker.mp4",
+    "hours": 50,
+    "metrics": {
+      "reactions": 1,
+      "comments": 0,
+      "engagementRate": 0.64,
+      "views": 157,
+      "shares": 0,
+      "reach": 0,
+      "totalTimeWatched": 14.18,
+      "averageTimeWatched": 5.25
+    }
+  },
+  {
+    "network": "youtube",
+    "date": "2026-11-13",
+    "video": "27-noob-pro-hacker.mp4",
+    "hours": 31,
+    "metrics": {
+      "reactions": 0,
+      "comments": 0,
+      "engagementRate": 0,
+      "views": 0
+    }
+  },
+  {
+    "network": "facebook",
+    "date": "2026-11-14",
+    "video": "28-zombie-glitches.mp4",
+    "hours": 33,
+    "metrics": {
+      "reactions": 1,
+      "comments": 0,
+      "engagementRate": 0.73,
+      "impressions": 273,
+      "reach": 224,
+      "shares": 0,
+      "clicks": 1
+    }
+  },
+  {
+    "network": "instagram",
+    "date": "2026-11-14",
+    "video": "29-before-now.mp4",
+    "hours": 46,
+    "metrics": {
+      "like_count": 0,
+      "comments_count": 0
+    }
+  },
+  {
+    "network": "tiktok",
+    "date": "2026-11-14",
+    "video": "28-zombie-glitches.mp4",
+    "hours": 63,
+    "metrics": {
+      "reactions": 3,
+      "comments": 0,
+      "engagementRate": 1.1,
+      "views": 272,
+      "shares": 0,
+      "reach": 258,
+      "totalTimeWatched": 29.9,
+      "averageTimeWatched": 6.43
+    }
+  },
+  {
+    "network": "youtube",
+    "date": "2026-11-14",
+    "video": "28-zombie-glitches.mp4",
+    "hours": 33,
+    "metrics": {
+      "reactions": 0,
+      "comments": 0,
+      "engagementRate": 0,
+      "views": 0
+    }
+  },
+  {
+    "network": "facebook",
+    "date": "2026-11-15",
+    "video": "29-before-now.mp4",
+    "hours": 52,
+    "metrics": {
+      "reactions": 0,
+      "comments": 0,
+      "engagementRate": 0,
+      "impressions": 4,
+      "reach": 2,
+      "shares": 0,
+      "clicks": 0
+    }
+  },
+  {
+    "network": "instagram",
+    "date": "2026-11-15",
+    "video": "34-squad-vs-one-zombie.mp4",
+    "hours": 48,
+    "metrics": {
+      "like_count": 0,
+      "comments_count": 0
+    }
+  },
+  {
+    "network": "tiktok",
+    "date": "2026-11-15",
+    "video": "29-before-now.mp4",
+    "hours": 36,
+    "metrics": {
+      "reactions": 1,
+      "comments": 0,
+      "engagementRate": 0.58,
+      "views": 171,
+      "shares": 0,
+      "reach": 0,
+      "totalTimeWatched": 8.23,
+      "averageTimeWatched": 2.81
+    }
+  },
+  {
+    "network": "youtube",
+    "date": "2026-11-15",
+    "video": "29-before-now.mp4",
+    "hours": 31,
+    "metrics": {
+      "reactions": 0,
+      "comments": 0,
+      "engagementRate": 0,
+      "views": 1
+    }
+  },
+  {
+    "network": "facebook",
+    "date": "2026-11-16",
+    "video": "34-squad-vs-one-zombie.mp4",
+    "hours": 31,
+    "metrics": {
+      "reactions": 0,
+      "comments": 0,
+      "engagementRate": 0,
+      "impressions": 174,
+      "reach": 146,
+      "shares": 0,
+      "clicks": 0
+    }
+  },
+  {
+    "network": "instagram",
+    "date": "2026-11-16",
+    "video": "35-medic-save.mp4",
+    "hours": 46,
+    "metrics": {
+      "like_count": 0,
+      "comments_count": 0
+    }
+  },
+  {
+    "network": "tiktok",
+    "date": "2026-11-16",
+    "video": "34-squad-vs-one-zombie.mp4",
+    "hours": 49,
+    "metrics": {
+      "reactions": 3,
+      "comments": 0,
+      "engagementRate": 1.6,
+      "views": 187,
+      "shares": 0,
+      "reach": 185,
+      "totalTimeWatched": 16.93,
+      "averageTimeWatched": 5.06
+    }
+  },
+  {
+    "network": "youtube",
+    "date": "2026-11-16",
+    "video": "34-squad-vs-one-zombie.mp4",
+    "hours": 33,
+    "metrics": {
+      "reactions": 0,
+      "comments": 0,
+      "engagementRate": 0,
+      "views": 0
+    }
+  },
+  {
+    "network": "facebook",
+    "date": "2026-11-17",
+    "video": "35-medic-save.mp4",
+    "hours": 50,
+    "metrics": {
+      "reactions": 2,
+      "comments": 0,
+      "engagementRate": 0.69,
+      "impressions": 291,
+      "reach": 250,
+      "shares": 0,
+      "clicks": 0
+    }
+  },
+  {
+    "network": "instagram",
+    "date": "2026-11-17",
+    "video": "36-meet-the-lurker.mp4",
+    "hours": 46,
+    "metrics": {
+      "like_count": 0,
+      "comments_count": 0
+    }
+  },
+  {
+    "network": "tiktok",
+    "date": "2026-11-17",
+    "video": "35-medic-save.mp4",
+    "hours": 69,
+    "metrics": {
+      "reactions": 0,
+      "comments": 0,
+      "engagementRate": 0,
+      "views": 166,
+      "shares": 0,
+      "reach": 163,
+      "totalTimeWatched": 9.75,
+      "averageTimeWatched": 3.33
+    }
+  },
+  {
+    "network": "youtube",
+    "date": "2026-11-17",
+    "video": "35-medic-save.mp4",
+    "hours": 30,
+    "metrics": {
+      "reactions": 0,
+      "comments": 0,
+      "engagementRate": 0,
+      "views": 0
+    }
+  },
+  {
+    "network": "facebook",
+    "date": "2026-11-18",
+    "video": "36-meet-the-lurker.mp4",
+    "hours": 52,
+    "metrics": {
+      "reactions": 1,
+      "comments": 0,
+      "engagementRate": 0.34,
+      "impressions": 292,
+      "reach": 216,
+      "shares": 0,
+      "clicks": 0
+    }
+  },
+  {
+    "network": "instagram",
+    "date": "2026-11-18",
+    "video": "37-who-is-hiding.mp4",
+    "hours": 44,
+    "metrics": {
+      "like_count": 0,
+      "comments_count": 0
+    }
+  },
+  {
+    "network": "youtube",
+    "date": "2026-11-18",
+    "video": "36-meet-the-lurker.mp4",
+    "hours": 33,
+    "metrics": {
+      "reactions": 0,
+      "comments": 0,
+      "engagementRate": 0,
+      "views": 0
+    }
+  },
+  {
+    "network": "facebook",
+    "date": "2026-11-19",
+    "video": "37-who-is-hiding.mp4",
+    "hours": 48,
+    "metrics": {
+      "reactions": 0,
+      "comments": 0,
+      "engagementRate": 0,
+      "impressions": 0,
+      "reach": 0,
+      "shares": 0,
+      "clicks": 0
+    }
+  },
+  {
+    "network": "instagram",
+    "date": "2026-11-19",
+    "video": "38-we-broke-our-zombies.mp4",
+    "hours": 47,
+    "metrics": {
+      "like_count": 1,
+      "comments_count": 0
+    }
+  },
+  {
+    "network": "tiktok",
+    "date": "2026-11-19",
+    "video": "37-who-is-hiding.mp4",
+    "hours": 42,
+    "metrics": {
+      "reactions": 2,
+      "comments": 0,
+      "engagementRate": 0.77,
+      "views": 260,
+      "shares": 0,
+      "reach": 0,
+      "totalTimeWatched": 21.78,
+      "averageTimeWatched": 4.52
+    }
+  },
+  {
+    "network": "youtube",
+    "date": "2026-11-19",
+    "video": "37-who-is-hiding.mp4",
+    "hours": 32,
+    "metrics": {
+      "reactions": 0,
+      "comments": 0,
+      "engagementRate": 0,
+      "views": 2
+    }
+  },
+  {
+    "network": "facebook",
+    "date": "2026-11-20",
+    "video": "38-we-broke-our-zombies.mp4",
+    "hours": 73,
+    "metrics": {
+      "reactions": 0,
+      "comments": 0,
+      "engagementRate": 0,
+      "impressions": 257,
+      "reach": 231,
+      "shares": 0,
+      "clicks": 0
+    }
+  },
+  {
+    "network": "instagram",
+    "date": "2026-11-20",
+    "video": "39-pick-your-class.mp4",
+    "hours": 49,
+    "metrics": {
+      "like_count": 0,
+      "comments_count": 0
+    }
+  },
+  {
+    "network": "tiktok",
+    "date": "2026-11-20",
+    "video": "38-we-broke-our-zombies.mp4",
+    "hours": 43,
+    "metrics": {
+      "reactions": 2,
+      "comments": 0,
+      "engagementRate": 0.81,
+      "views": 246,
+      "shares": 0,
+      "reach": 102,
+      "totalTimeWatched": 25.75,
+      "averageTimeWatched": 5.54
+    }
+  },
+  {
+    "network": "youtube",
+    "date": "2026-11-20",
+    "video": "38-we-broke-our-zombies.mp4",
+    "hours": 33,
+    "metrics": {
+      "reactions": 0,
+      "comments": 0,
+      "engagementRate": 0,
+      "views": 0
+    }
+  },
+  {
+    "network": "facebook",
+    "date": "2026-11-21",
+    "video": "39-pick-your-class.mp4",
+    "hours": 46,
+    "metrics": {
+      "reactions": 2,
+      "comments": 0,
+      "engagementRate": 0.84,
+      "impressions": 239,
+      "reach": 204,
+      "shares": 0,
+      "clicks": 0
+    }
+  },
+  {
+    "network": "instagram",
+    "date": "2026-11-21",
+    "video": "30-level-1-vs-max.mp4",
+    "hours": 50,
+    "metrics": {
+      "like_count": 1,
+      "comments_count": 0
+    }
+  },
+  {
+    "network": "tiktok",
+    "date": "2026-11-21",
+    "video": "39-pick-your-class.mp4",
+    "hours": 40,
+    "metrics": {
+      "reactions": 0,
+      "comments": 0,
+      "engagementRate": 0,
+      "views": 241,
+      "shares": 0,
+      "reach": 0,
+      "totalTimeWatched": 20.17,
+      "averageTimeWatched": 4.31
+    }
+  },
+  {
+    "network": "youtube",
+    "date": "2026-11-21",
+    "video": "39-pick-your-class.mp4",
+    "hours": 31,
+    "metrics": {
+      "reactions": 0,
+      "comments": 0,
+      "engagementRate": 0,
+      "views": 0
+    }
+  },
+  {
+    "network": "facebook",
+    "date": "2026-11-22",
+    "video": "30-level-1-vs-max.mp4",
+    "hours": 48,
+    "metrics": {
+      "reactions": 0,
+      "comments": 0,
+      "engagementRate": 0,
+      "impressions": 233,
+      "reach": 194,
+      "shares": 0,
+      "clicks": 0
+    }
+  },
+  {
+    "network": "instagram",
+    "date": "2026-11-22",
+    "video": "31-big-head-mode.mp4",
+    "hours": 46,
+    "metrics": {
+      "like_count": 0,
+      "comments_count": 0
+    }
+  },
+  {
+    "network": "tiktok",
+    "date": "2026-11-22",
+    "video": "30-level-1-vs-max.mp4",
+    "hours": 41,
+    "metrics": {
+      "reactions": 1,
+      "comments": 0,
+      "engagementRate": 0.39,
+      "views": 256,
+      "shares": 0,
+      "reach": 97,
+      "totalTimeWatched": 30.63,
+      "averageTimeWatched": 6.3
+    }
+  },
+  {
+    "network": "youtube",
+    "date": "2026-11-22",
+    "video": "30-level-1-vs-max.mp4",
+    "hours": 35,
+    "metrics": {
+      "reactions": 0,
+      "comments": 0,
+      "engagementRate": 0,
+      "views": 0
+    }
+  },
+  {
+    "network": "facebook",
+    "date": "2026-11-23",
+    "video": "31-big-head-mode.mp4",
+    "hours": 44,
+    "metrics": {
+      "reactions": 0,
+      "comments": 0,
+      "engagementRate": 0,
+      "impressions": 275,
+      "reach": 247,
+      "shares": 0,
+      "clicks": 0
+    }
+  },
+  {
+    "network": "instagram",
+    "date": "2026-11-23",
+    "video": "32-screenshot-your-boss.mp4",
+    "hours": 48,
+    "metrics": {
+      "like_count": 0,
+      "comments_count": 0
+    }
+  },
+  {
+    "network": "tiktok",
+    "date": "2026-11-23",
+    "video": "31-big-head-mode.mp4",
+    "hours": 38,
+    "metrics": {
+      "reactions": 0,
+      "comments": 0,
+      "engagementRate": 0,
+      "views": 197,
+      "shares": 0,
+      "reach": 0,
+      "totalTimeWatched": 20.38,
+      "averageTimeWatched": 4.47
+    }
+  },
+  {
+    "network": "youtube",
+    "date": "2026-11-23",
+    "video": "31-big-head-mode.mp4",
+    "hours": 32,
+    "metrics": {
+      "reactions": 0,
+      "comments": 0,
+      "engagementRate": 0,
+      "views": 0
+    }
+  },
+  {
+    "network": "facebook",
+    "date": "2026-11-24",
+    "video": "32-screenshot-your-boss.mp4",
+    "hours": 46,
+    "metrics": {
+      "reactions": 2,
+      "comments": 0,
+      "engagementRate": 1.32,
+      "impressions": 227,
+      "reach": 184,
+      "shares": 0,
+      "clicks": 1
+    }
+  },
+  {
+    "network": "instagram",
+    "date": "2026-11-24",
+    "video": "33-secret-room.mp4",
+    "hours": 47,
+    "metrics": {
+      "like_count": 1,
+      "comments_count": 0
+    }
+  },
+  {
+    "network": "tiktok",
+    "date": "2026-11-24",
+    "video": "32-screenshot-your-boss.mp4",
+    "hours": 37,
+    "metrics": {
+      "reactions": 1,
+      "comments": 0,
+      "engagementRate": 0.88,
+      "views": 113,
+      "shares": 0,
+      "reach": 0,
+      "totalTimeWatched": 6,
+      "averageTimeWatched": 2.86
+    }
+  },
+  {
+    "network": "youtube",
+    "date": "2026-11-24",
+    "video": "32-screenshot-your-boss.mp4",
+    "hours": 35,
+    "metrics": {
+      "reactions": 0,
+      "comments": 0,
+      "engagementRate": 0,
+      "views": 1
+    }
+  },
+  {
+    "network": "facebook",
+    "date": "2026-11-25",
+    "video": "33-secret-room.mp4",
+    "hours": 42,
+    "metrics": {
+      "reactions": 1,
+      "comments": 0,
+      "engagementRate": 0.41,
+      "impressions": 246,
+      "reach": 217,
+      "shares": 0,
+      "clicks": 0
+    }
+  },
+  {
+    "network": "instagram",
+    "date": "2026-11-25",
+    "video": "23-rat-king-or-dr-verde.mp4",
+    "hours": 45,
+    "metrics": {
+      "like_count": 0,
+      "comments_count": 0
+    }
+  },
+  {
+    "network": "tiktok",
+    "date": "2026-11-25",
+    "video": "33-secret-room.mp4",
+    "hours": 45,
+    "metrics": {}
+  },
+  {
+    "network": "youtube",
+    "date": "2026-11-25",
+    "video": "33-secret-room.mp4",
+    "hours": 36,
+    "metrics": {
+      "reactions": 0,
+      "comments": 0,
+      "engagementRate": 0,
+      "views": 0
+    }
+  },
+  {
+    "network": "facebook",
+    "date": "2026-11-26",
+    "video": "23-rat-king-or-dr-verde.mp4",
+    "hours": 41,
+    "metrics": {
+      "reactions": 1,
+      "comments": 0,
+      "engagementRate": 0.39,
+      "impressions": 259,
+      "reach": 221,
+      "shares": 0,
+      "clicks": 0
+    }
+  },
+  {
+    "network": "instagram",
+    "date": "2026-11-26",
+    "video": "24-guess-mall-cop.mp4",
+    "hours": 44,
+    "metrics": {
+      "like_count": 0,
+      "comments_count": 0
+    }
+  },
+  {
+    "network": "tiktok",
+    "date": "2026-11-26",
+    "video": "23-rat-king-or-dr-verde.mp4",
+    "hours": 35,
+    "metrics": {
+      "reactions": 2,
+      "comments": 1,
+      "engagementRate": 1.18,
+      "views": 254,
+      "shares": 0,
+      "reach": 0,
+      "totalTimeWatched": 25.75,
+      "averageTimeWatched": 5.62
+    }
+  },
+  {
+    "network": "youtube",
+    "date": "2026-11-26",
+    "video": "23-rat-king-or-dr-verde.mp4",
+    "hours": 34,
+    "metrics": {
+      "reactions": 0,
+      "comments": 0,
+      "engagementRate": 0,
+      "views": 0
+    }
+  },
+  {
+    "network": "facebook",
+    "date": "2026-11-27",
+    "video": "24-guess-mall-cop.mp4",
+    "hours": 45,
+    "metrics": {}
+  },
+  {
+    "network": "instagram",
+    "date": "2026-11-27",
+    "video": "08-demolitionist.mp4",
+    "hours": 54,
+    "metrics": {
+      "like_count": 0,
+      "comments_count": 0
+    }
+  },
+  {
+    "network": "tiktok",
+    "date": "2026-11-27",
+    "video": "24-guess-mall-cop.mp4",
+    "hours": 57,
+    "metrics": {
+      "reactions": 0,
+      "comments": 0,
+      "engagementRate": 0,
+      "views": 79,
+      "shares": 0,
+      "reach": 74,
+      "totalTimeWatched": 5.65,
+      "averageTimeWatched": 4.04
+    }
+  },
+  {
+    "network": "youtube",
+    "date": "2026-11-27",
+    "video": "24-guess-mall-cop.mp4",
+    "hours": 45,
+    "metrics": {}
+  },
+  {
+    "network": "facebook",
+    "date": "2026-11-28",
+    "video": "04-hideout.mp4",
+    "hours": 39,
+    "metrics": {
+      "reactions": 0,
+      "comments": 0,
+      "engagementRate": 0,
+      "impressions": 167,
+      "reach": 152,
+      "shares": 0,
+      "clicks": 0
+    }
+  },
+  {
+    "network": "instagram",
+    "date": "2026-11-28",
+    "video": "09-ice-cream-man.mp4",
+    "hours": 61,
+    "metrics": {
+      "like_count": 0,
+      "comments_count": 0
+    }
+  },
+  {
+    "network": "tiktok",
+    "date": "2026-11-28",
+    "video": "40-guess-the-coach.mp4",
+    "hours": 33,
+    "metrics": {
+      "reactions": 0,
+      "comments": 0,
+      "engagementRate": 0,
+      "views": 309,
+      "shares": 0,
+      "reach": 0,
+      "totalTimeWatched": 29.78,
+      "averageTimeWatched": 5.26
+    }
+  },
+  {
+    "network": "youtube",
+    "date": "2026-11-28",
+    "video": "07-rat-king.mp4",
+    "hours": 36,
+    "metrics": {
+      "reactions": 0,
+      "comments": 0,
+      "engagementRate": 0,
+      "views": 0
+    }
+  },
+  {
+    "network": "facebook",
+    "date": "2026-11-29",
+    "video": "05-globro-boss.mp4",
+    "hours": 38,
+    "metrics": {
+      "reactions": 1,
+      "comments": 0,
+      "engagementRate": 0.45,
+      "impressions": 222,
+      "reach": 183,
+      "shares": 0,
+      "clicks": 0
+    }
+  },
+  {
+    "network": "instagram",
+    "date": "2026-11-29",
+    "video": "40-guess-the-coach.mp4",
+    "hours": 31,
+    "metrics": {
+      "like_count": 1,
+      "comments_count": 0
+    }
+  },
+  {
+    "network": "youtube",
+    "date": "2026-11-29",
+    "video": "08-demolitionist.mp4",
+    "hours": 37,
+    "metrics": {
+      "reactions": 0,
+      "comments": 0,
+      "engagementRate": 0,
+      "views": 0
+    }
+  }
+]

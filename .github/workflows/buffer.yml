@@ -3,7 +3,7 @@ name: Post to TikTok, YouTube + Facebook
 on:
   schedule:
     # Every two hours: GitHub sometimes starts scheduled runs hours late. The first run of the day
-    # asks Buffer to publish at 6 pm Pacific; the other runs that day do nothing.
+    # asks Buffer to publish at each network's time in schedule/post-times.json; the other runs do nothing.
     # Without the BUFFER_API_KEY secret the run just notes that and posts nothing.
     - cron: "7 */2 * * *"
   workflow_dispatch:

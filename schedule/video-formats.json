@@ -1,0 +1,190 @@
+{
+  "about": "The format of every video, so stats/formats.md can show which kinds of video get reach. Add each new video here when it is made (the Sunday tune-up does this). seconds = video length, used for 'watched %'.",
+  "formats": {
+    "guess-reveal": "Guess who or what before the reveal (guess the boss, who is hiding, secret room)",
+    "funny": "A staged 'on purpose' gag or a funny twist (big head mode, flying zombie, size swap)",
+    "vote-pick": "Pick 1 or 2, which one are you, rank them",
+    "boss-story": "Meet a boss and who they were before the Glo",
+    "gameplay-moment": "One satisfying play (one grenade, wait for the last one, medic save)",
+    "dance": "Zombies or bosses dancing",
+    "feature-tour": "A tour of a place or feature (teaser, hideout, city flyover, before/now)"
+  },
+  "videos": {
+    "01-teaser.mp4": {
+      "format": "feature-tour",
+      "seconds": 21.1
+    },
+    "02-foreman-boss.mp4": {
+      "format": "boss-story",
+      "seconds": 17.1
+    },
+    "03-one-grenade.mp4": {
+      "format": "gameplay-moment",
+      "seconds": 9.5
+    },
+    "04-hideout.mp4": {
+      "format": "feature-tour",
+      "seconds": 16.6
+    },
+    "05-globro-boss.mp4": {
+      "format": "boss-story",
+      "seconds": 9.6
+    },
+    "06-city-tour.mp4": {
+      "format": "feature-tour",
+      "seconds": 18.5
+    },
+    "07-rat-king.mp4": {
+      "format": "boss-story",
+      "seconds": 8.9
+    },
+    "08-demolitionist.mp4": {
+      "format": "feature-tour",
+      "seconds": 6.6
+    },
+    "09-ice-cream-man.mp4": {
+      "format": "boss-story",
+      "seconds": 13.3
+    },
+    "10-eleven-kills.mp4": {
+      "format": "gameplay-moment",
+      "seconds": 11.6
+    },
+    "11-coach.mp4": {
+      "format": "boss-story",
+      "seconds": 13.3
+    },
+    "12-armory.mp4": {
+      "format": "vote-pick",
+      "seconds": 14.9
+    },
+    "13-mall-cop.mp4": {
+      "format": "boss-story",
+      "seconds": 12.2
+    },
+    "14-rooftop-hatch.mp4": {
+      "format": "feature-tour",
+      "seconds": 8.0
+    },
+    "15-dr-verde.mp4": {
+      "format": "boss-story",
+      "seconds": 16.0
+    },
+    "16-shockwave.mp4": {
+      "format": "gameplay-moment",
+      "seconds": 8.1
+    },
+    "17-scrap-titan.mp4": {
+      "format": "boss-story",
+      "seconds": 8.6
+    },
+    "18-guess-rat-king.mp4": {
+      "format": "guess-reveal",
+      "seconds": 8.0
+    },
+    "19-ice-cream-or-mall-cop.mp4": {
+      "format": "vote-pick",
+      "seconds": 7.5
+    },
+    "20-boss-tier-list.mp4": {
+      "format": "vote-pick",
+      "seconds": 10.0
+    },
+    "21-wait-for-the-last-one.mp4": {
+      "format": "gameplay-moment",
+      "seconds": 8.0
+    },
+    "22-guess-scrap-titan.mp4": {
+      "format": "guess-reveal",
+      "seconds": 8.0
+    },
+    "23-rat-king-or-dr-verde.mp4": {
+      "format": "vote-pick",
+      "seconds": 8.0
+    },
+    "24-guess-mall-cop.mp4": {
+      "format": "guess-reveal",
+      "seconds": 8.0
+    },
+    "25-glo-disco.mp4": {
+      "format": "dance",
+      "seconds": 9.6
+    },
+    "26-boss-dance-off.mp4": {
+      "format": "dance",
+      "seconds": 15.4
+    },
+    "27-noob-pro-hacker.mp4": {
+      "format": "vote-pick",
+      "seconds": 11.0
+    },
+    "28-zombie-glitches.mp4": {
+      "format": "funny",
+      "seconds": 11.6
+    },
+    "29-before-now.mp4": {
+      "format": "feature-tour",
+      "seconds": 7.0
+    },
+    "30-level-1-vs-max.mp4": {
+      "format": "vote-pick",
+      "seconds": 8.0
+    },
+    "31-big-head-mode.mp4": {
+      "format": "funny",
+      "seconds": 5.6
+    },
+    "32-screenshot-your-boss.mp4": {
+      "format": "vote-pick",
+      "seconds": 8.0
+    },
+    "33-secret-room.mp4": {
+      "format": "guess-reveal",
+      "seconds": 6.5
+    },
+    "34-squad-vs-one-zombie.mp4": {
+      "format": "funny",
+      "seconds": 8.8
+    },
+    "35-medic-save.mp4": {
+      "format": "gameplay-moment",
+      "seconds": 7.8
+    },
+    "36-meet-the-lurker.mp4": {
+      "format": "guess-reveal",
+      "seconds": 6.4
+    },
+    "37-who-is-hiding.mp4": {
+      "format": "guess-reveal",
+      "seconds": 6.2
+    },
+    "38-we-broke-our-zombies.mp4": {
+      "format": "funny",
+      "seconds": 8.0
+    },
+    "39-pick-your-class.mp4": {
+      "format": "vote-pick",
+      "seconds": 8.0
+    },
+    "40-guess-the-coach.mp4": {
+      "format": "guess-reveal",
+      "seconds": 8.0
+    },
+    "41-boss-freed.mp4": {
+      "format": "boss-story",
+      "seconds": 6.6
+    },
+    "42-this-zombie-can-fly.mp4": {
+      "format": "funny",
+      "seconds": 6.8
+    },
+    "43-guess-ice-cream-man.mp4": {
+      "format": "guess-reveal",
+      "seconds": 8.0
+    },
+    "44-giant-zombie-tiny-boss.mp4": {
+      "format": "funny",
+      "seconds": 7.2
+    }
+  }
+}

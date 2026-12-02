@@ -1,5 +1,11 @@
 {
-  "about": "Post time (Pacific). The Nov 12-25, 2026 test (3:30 pm on even dates, 6 pm on the rest) ended Nov 29: TikTok averaged 235 views at 3:30 pm and 232 at 6 pm, Facebook was just as close, so the gap was too small to call and 6 pm stays the default. A date listed under 'dates' overrides the default.",
+  "about": "Post time (Pacific) for each network. Since Dec 3, 2026: Facebook 3:30 pm (its audience is mostly parents, and the social skill's best window is weekday afternoons), TikTok and Instagram 7 pm (the skill's evening window; both apps are 13+, so this is teens' free time), YouTube keeps 6 pm (made-for-kids viewers are younger). The Nov 12-25 test of 3:30 pm vs 6 pm was too close to call. Check views after 2 days in stats/formats.md at the Dec 20 tune-up. A date listed under 'dates' overrides these, for every network (\"12:00\") or only some ({\"tiktok\": \"21:00\"}).",
   "default": "18:00",
+  "networks": {
+    "facebook": "15:30",
+    "tiktok": "19:00",
+    "instagram": "19:00",
+    "youtube": "18:00"
+  },
   "dates": {}
 }
