@@ -907,9 +907,10 @@
     "video": "videos/41-boss-freed.mp4",
     "posted_on": "2026-12-01",
     "post_id": "6b0ea3e4ce33e0c8b19d0c8d",
-    "status": "scheduled",
+    "status": "sent",
     "scheduling": "automatic",
-    "due_at": "2026-12-02T02:00:00+00:00"
+    "due_at": "2026-12-02T02:00:00+00:00",
+    "link": "https://tiktok.com/@playgreenline/video/7714520913542237453"
   },
   {
     "network": "youtube",
@@ -917,9 +918,10 @@
     "video": "videos/41-boss-freed.mp4",
     "posted_on": "2026-12-01",
     "post_id": "6b0ea3e545173748ff109151",
-    "status": "scheduled",
+    "status": "sent",
     "scheduling": "automatic",
-    "due_at": "2026-12-02T02:00:00+00:00"
+    "due_at": "2026-12-02T02:00:00+00:00",
+    "link": "https://www.youtube.com/watch?v=iWod0vd0Y-0"
   },
   {
     "network": "facebook",
@@ -927,8 +929,39 @@
     "video": "videos/41-boss-freed.mp4",
     "posted_on": "2026-12-01",
     "post_id": "6b0ea3e59e1db2469642b1b1",
+    "status": "sent",
+    "scheduling": "automatic",
+    "due_at": "2026-12-02T02:00:00+00:00",
+    "link": "https://www.facebook.com/reel/2425439334926421/"
+  },
+  {
+    "network": "tiktok",
+    "date": "2026-11-30",
+    "video": "videos/42-this-zombie-can-fly.mp4",
+    "posted_on": "2026-12-02",
+    "post_id": "6b0ff5de52e309830766871a",
     "status": "scheduled",
     "scheduling": "automatic",
-    "due_at": "2026-12-02T02:00:00+00:00"
+    "due_at": "2026-12-03T02:00:00+00:00"
+  },
+  {
+    "network": "youtube",
+    "date": "2026-12-02",
+    "video": "videos/42-this-zombie-can-fly.mp4",
+    "posted_on": "2026-12-02",
+    "post_id": "6b0ff5df7f1c4095fc941c66",
+    "status": "scheduled",
+    "scheduling": "automatic",
+    "due_at": "2026-12-03T02:00:00+00:00"
+  },
+  {
+    "network": "facebook",
+    "date": "2026-12-02",
+    "video": "videos/42-this-zombie-can-fly.mp4",
+    "posted_on": "2026-12-02",
+    "post_id": "6b0ff5df52e309830766874f",
+    "status": "scheduled",
+    "scheduling": "automatic",
+    "due_at": "2026-12-03T02:00:00+00:00"
   }
 ]
