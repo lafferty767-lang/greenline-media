@@ -1057,6 +1057,22 @@
     }
   },
   {
+    "network": "tiktok",
+    "date": "2026-11-29",
+    "video": "41-boss-freed.mp4",
+    "hours": 32,
+    "metrics": {
+      "reactions": 1,
+      "comments": 0,
+      "engagementRate": 0.4,
+      "views": 248,
+      "shares": 0,
+      "reach": 0,
+      "totalTimeWatched": 25.1,
+      "averageTimeWatched": 5.69
+    }
+  },
+  {
     "network": "youtube",
     "date": "2026-11-29",
     "video": "08-demolitionist.mp4",
@@ -1084,10 +1100,47 @@
     }
   },
   {
+    "network": "instagram",
+    "date": "2026-11-30",
+    "video": "41-boss-freed.mp4",
+    "hours": 37,
+    "metrics": {
+      "like_count": 0,
+      "comments_count": 0
+    }
+  },
+  {
     "network": "youtube",
     "date": "2026-11-30",
     "video": "40-guess-the-coach.mp4",
     "hours": 38,
+    "metrics": {
+      "reactions": 0,
+      "comments": 0,
+      "engagementRate": 0,
+      "views": 0
+    }
+  },
+  {
+    "network": "facebook",
+    "date": "2026-12-01",
+    "video": "41-boss-freed.mp4",
+    "hours": 36,
+    "metrics": {
+      "reactions": 0,
+      "comments": 0,
+      "engagementRate": 0,
+      "impressions": 252,
+      "reach": 208,
+      "shares": 0,
+      "clicks": 0
+    }
+  },
+  {
+    "network": "youtube",
+    "date": "2026-12-01",
+    "video": "41-boss-freed.mp4",
+    "hours": 39,
     "metrics": {
       "reactions": 0,
       "comments": 0,
