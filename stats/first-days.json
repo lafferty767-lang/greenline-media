@@ -1110,6 +1110,22 @@
     }
   },
   {
+    "network": "tiktok",
+    "date": "2026-11-30",
+    "video": "42-this-zombie-can-fly.mp4",
+    "hours": 31,
+    "metrics": {
+      "reactions": 3,
+      "comments": 0,
+      "engagementRate": 1.55,
+      "views": 193,
+      "shares": 0,
+      "reach": 0,
+      "totalTimeWatched": 13.73,
+      "averageTimeWatched": 3.83
+    }
+  },
+  {
     "network": "youtube",
     "date": "2026-11-30",
     "video": "40-guess-the-coach.mp4",
@@ -1141,6 +1157,33 @@
     "date": "2026-12-01",
     "video": "41-boss-freed.mp4",
     "hours": 39,
+    "metrics": {
+      "reactions": 0,
+      "comments": 0,
+      "engagementRate": 0,
+      "views": 0
+    }
+  },
+  {
+    "network": "facebook",
+    "date": "2026-12-02",
+    "video": "42-this-zombie-can-fly.mp4",
+    "hours": 35,
+    "metrics": {
+      "reactions": 0,
+      "comments": 0,
+      "engagementRate": 0,
+      "impressions": 0,
+      "reach": 0,
+      "shares": 0,
+      "clicks": 0
+    }
+  },
+  {
+    "network": "youtube",
+    "date": "2026-12-02",
+    "video": "42-this-zombie-can-fly.mp4",
+    "hours": 41,
     "metrics": {
       "reactions": 0,
       "comments": 0,
