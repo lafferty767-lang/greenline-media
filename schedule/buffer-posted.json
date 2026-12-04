@@ -973,9 +973,10 @@
     "video": "videos/43-guess-ice-cream-man.mp4",
     "posted_on": "2026-12-03",
     "post_id": "6b1183bf0e91d24230d640a9",
-    "status": "scheduled",
+    "status": "sent",
     "scheduling": "automatic",
-    "due_at": "2026-12-04T03:00:00+00:00"
+    "due_at": "2026-12-04T03:00:00+00:00",
+    "link": "https://tiktok.com/@playgreenline/video/7715278389858290958"
   },
   {
     "network": "youtube",
@@ -983,9 +984,10 @@
     "video": "videos/43-guess-ice-cream-man.mp4",
     "posted_on": "2026-12-03",
     "post_id": "6b1183c0a4f6933b6cc8ab7c",
-    "status": "scheduled",
+    "status": "sent",
     "scheduling": "automatic",
-    "due_at": "2026-12-04T02:00:00+00:00"
+    "due_at": "2026-12-04T02:00:00+00:00",
+    "link": "https://www.youtube.com/shorts/05IjaiITGB0"
   },
   {
     "network": "facebook",
@@ -993,8 +995,39 @@
     "video": "videos/43-guess-ice-cream-man.mp4",
     "posted_on": "2026-12-03",
     "post_id": "6b1183c1856820aba0643d7a",
+    "status": "sent",
+    "scheduling": "automatic",
+    "due_at": "2026-12-03T23:30:00+00:00",
+    "link": "https://www.facebook.com/reel/1574256951194375/"
+  },
+  {
+    "network": "tiktok",
+    "date": "2026-12-02",
+    "video": "videos/44-giant-zombie-tiny-boss.mp4",
+    "posted_on": "2026-12-04",
+    "post_id": "6b127ff4f7e4c2b6c303f6ac",
     "status": "scheduled",
     "scheduling": "automatic",
-    "due_at": "2026-12-03T23:30:00+00:00"
+    "due_at": "2026-12-05T03:00:00+00:00"
+  },
+  {
+    "network": "youtube",
+    "date": "2026-12-04",
+    "video": "videos/44-giant-zombie-tiny-boss.mp4",
+    "posted_on": "2026-12-04",
+    "post_id": "6b127ff5f7e4c2b6c303f6df",
+    "status": "scheduled",
+    "scheduling": "automatic",
+    "due_at": "2026-12-05T02:00:00+00:00"
+  },
+  {
+    "network": "facebook",
+    "date": "2026-12-04",
+    "video": "videos/44-giant-zombie-tiny-boss.mp4",
+    "posted_on": "2026-12-04",
+    "post_id": "6b127ff51f7dc009b2e0c4b4",
+    "status": "scheduled",
+    "scheduling": "automatic",
+    "due_at": "2026-12-04T23:30:00+00:00"
   }
 ]
