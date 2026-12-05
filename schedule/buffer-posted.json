@@ -1006,9 +1006,10 @@
     "video": "videos/44-giant-zombie-tiny-boss.mp4",
     "posted_on": "2026-12-04",
     "post_id": "6b127ff4f7e4c2b6c303f6ac",
-    "status": "scheduled",
+    "status": "sent",
     "scheduling": "automatic",
-    "due_at": "2026-12-05T03:00:00+00:00"
+    "due_at": "2026-12-05T03:00:00+00:00",
+    "link": "https://www.tiktok.com/@playgreenline/video/7715649472302157070?utm_campaign=tt4d_open_api&utm_source=7103819247981182978"
   },
   {
     "network": "youtube",
@@ -1016,9 +1017,10 @@
     "video": "videos/44-giant-zombie-tiny-boss.mp4",
     "posted_on": "2026-12-04",
     "post_id": "6b127ff5f7e4c2b6c303f6df",
-    "status": "scheduled",
+    "status": "sent",
     "scheduling": "automatic",
-    "due_at": "2026-12-05T02:00:00+00:00"
+    "due_at": "2026-12-05T02:00:00+00:00",
+    "link": "https://www.youtube.com/shorts/axxEWwp2Qkc"
   },
   {
     "network": "facebook",
@@ -1026,8 +1028,39 @@
     "video": "videos/44-giant-zombie-tiny-boss.mp4",
     "posted_on": "2026-12-04",
     "post_id": "6b127ff51f7dc009b2e0c4b4",
+    "status": "sent",
+    "scheduling": "automatic",
+    "due_at": "2026-12-04T23:30:00+00:00",
+    "link": "https://www.facebook.com/reel/1136471679012040/"
+  },
+  {
+    "network": "tiktok",
+    "date": "2026-12-03",
+    "video": "videos/09-ice-cream-man.mp4",
+    "posted_on": "2026-12-05",
+    "post_id": "6b140d84a0f36ef161dc1d01",
     "status": "scheduled",
     "scheduling": "automatic",
-    "due_at": "2026-12-04T23:30:00+00:00"
+    "due_at": "2026-12-06T03:00:00+00:00"
+  },
+  {
+    "network": "youtube",
+    "date": "2026-12-05",
+    "video": "videos/09-ice-cream-man.mp4",
+    "posted_on": "2026-12-05",
+    "post_id": "6b140d85a0f36ef161dc1d30",
+    "status": "scheduled",
+    "scheduling": "automatic",
+    "due_at": "2026-12-06T02:00:00+00:00"
+  },
+  {
+    "network": "facebook",
+    "date": "2026-12-05",
+    "video": "videos/06-city-tour.mp4",
+    "posted_on": "2026-12-05",
+    "post_id": "6b140d8513cbf22499edcbb1",
+    "status": "scheduled",
+    "scheduling": "automatic",
+    "due_at": "2026-12-05T23:30:00+00:00"
   }
 ]
