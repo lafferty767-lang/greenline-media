@@ -1153,6 +1153,32 @@
     }
   },
   {
+    "network": "instagram",
+    "date": "2026-12-01",
+    "video": "42-this-zombie-can-fly.mp4",
+    "hours": 40,
+    "metrics": {
+      "like_count": 0,
+      "comments_count": 0
+    }
+  },
+  {
+    "network": "tiktok",
+    "date": "2026-12-01",
+    "video": "43-guess-ice-cream-man.mp4",
+    "hours": 33,
+    "metrics": {
+      "reactions": 2,
+      "comments": 0,
+      "engagementRate": 0.87,
+      "views": 229,
+      "shares": 0,
+      "reach": 0,
+      "totalTimeWatched": 25.72,
+      "averageTimeWatched": 5.96
+    }
+  },
+  {
     "network": "youtube",
     "date": "2026-12-01",
     "video": "41-boss-freed.mp4",
@@ -1184,6 +1210,33 @@
     "date": "2026-12-02",
     "video": "42-this-zombie-can-fly.mp4",
     "hours": 41,
+    "metrics": {
+      "reactions": 0,
+      "comments": 0,
+      "engagementRate": 0,
+      "views": 0
+    }
+  },
+  {
+    "network": "facebook",
+    "date": "2026-12-03",
+    "video": "43-guess-ice-cream-man.mp4",
+    "hours": 37,
+    "metrics": {
+      "reactions": 0,
+      "comments": 0,
+      "engagementRate": 0,
+      "impressions": 12,
+      "reach": 8,
+      "shares": 0,
+      "clicks": 0
+    }
+  },
+  {
+    "network": "youtube",
+    "date": "2026-12-03",
+    "video": "43-guess-ice-cream-man.mp4",
+    "hours": 42,
     "metrics": {
       "reactions": 0,
       "comments": 0,

@@ -1,6 +1,6 @@
 # Which videos get reach
 
-Updated Dec 4, 2026. Made by poster/stats.py every morning from stats/latest.json, stats/first-days.json and schedule/video-formats.json.
+Updated Dec 5, 2026. Made by poster/stats.py every morning from stats/latest.json, stats/first-days.json and schedule/video-formats.json.
 
 **How to read it.** *First 2 days* is each post's views 1.5 to 4 days after it went out, the fairest way to compare videos of different ages. *So far* is all views up to today. *Watched* is the average watch time as a share of the video's length (over 100% means people watched it again). Pick next week's videos so about 4 in 5 use the top formats and 1 in 5 tries something new. Signups per video can't be shown yet: that needs the signup form's answers sheet.
 
@@ -8,10 +8,10 @@ Updated Dec 4, 2026. Made by poster/stats.py every morning from stats/latest.jso
 
 | Format | Posts | Views, first 2 days | Views so far | Watched | Likes | Comments | Shares | Best video |
 | --- | --: | --: | --: | --: | --: | --: | --: | --- |
-| boss-story | 2 | 248 | 300 | 71% | 2 | 0 | 0 | 07-rat-king |
-| funny | 5 | 219 | 240 | 62% | 2 | 0 | 0 | 38-we-broke-our-zombies |
+| boss-story | 2 | 248 | 322 | 72% | 2 | 0 | 0 | 07-rat-king |
+| funny | 6 | 219 | 224 | 58% | 2 | 0 | 0 | 38-we-broke-our-zombies |
 | vote-pick | 7 | 204 | 217 | 52% | 1 | 1 | 0 | 39-pick-your-class |
-| guess-reveal | 8 | 182 | 259 | 68% | 2 | 1 | 0 | 33-secret-room |
+| guess-reveal | 8 | 192 | 278 | 68% | 2 | 1 | 0 | 33-secret-room |
 | feature-tour | 3 | 171 | 219 | 40% | 3 | 0 | 0 | 06-city-tour |
 | gameplay-moment | 2 | 152 | 152 | 37% | 0 | 0 | 0 | 35-medic-save |
 | dance | 2 | 111 | 113 | 29% | 0 | 0 | 0 | 25-glo-disco |
@@ -23,8 +23,8 @@ Updated Dec 4, 2026. Made by poster/stats.py every morning from stats/latest.jso
 | gameplay-moment | 3 | 252 | 219 | - | 1 | 0 | 0 | 35-medic-save |
 | vote-pick | 7 | 240 | 210 | - | 1 | 0 | 0 | 19-ice-cream-or-mall-cop |
 | boss-story | 3 | 237 | 211 | - | 0 | 0 | 0 | 41-boss-freed |
-| guess-reveal | 8 | 202 | 201 | - | 0 | 0 | 0 | 40-guess-the-coach |
-| funny | 5 | 196 | 196 | - | 0 | 0 | 0 | 31-big-head-mode |
+| funny | 6 | 196 | 200 | - | 0 | 0 | 0 | 31-big-head-mode |
+| guess-reveal | 8 | 170 | 201 | - | 0 | 0 | 0 | 40-guess-the-coach |
 | dance | 2 | 166 | 172 | - | 1 | 0 | 0 | 26-boss-dance-off |
 | feature-tour | 3 | 86 | 115 | - | 0 | 0 | 0 | 01-teaser |
 
@@ -32,9 +32,9 @@ Updated Dec 4, 2026. Made by poster/stats.py every morning from stats/latest.jso
 
 | Format | Posts | Views, first 2 days | Views so far | Watched | Likes | Comments | Shares | Best video |
 | --- | --: | --: | --: | --: | --: | --: | --: | --- |
-| guess-reveal | 7 | - | - | - | 0 | 0 | 0 | 37-who-is-hiding |
 | vote-pick | 7 | - | - | - | 0 | 0 | 0 | 19-ice-cream-or-mall-cop |
 | boss-story | 5 | - | - | - | 0 | 0 | 0 | 02-foreman-boss |
+| guess-reveal | 8 | - | - | - | 0 | 0 | 0 | 37-who-is-hiding |
 | feature-tour | 5 | - | - | - | 0 | 0 | 0 | 01-teaser |
 | funny | 5 | - | - | - | 0 | 0 | 0 | 38-we-broke-our-zombies |
 | gameplay-moment | 3 | - | - | - | 0 | 0 | 0 | 03-one-grenade |
@@ -49,8 +49,8 @@ Updated Dec 4, 2026. Made by poster/stats.py every morning from stats/latest.jso
 | guess-reveal | 8 | 0 | 0 | - | 0 | 0 | 0 | 18-guess-rat-king |
 | vote-pick | 7 | 0 | 0 | - | 0 | 0 | 0 | 27-noob-pro-hacker |
 | gameplay-moment | 3 | 0 | 1 | - | 0 | 0 | 0 | 35-medic-save |
+| funny | 6 | 0 | 0 | - | 0 | 0 | 0 | 44-giant-zombie-tiny-boss |
 | boss-story | 4 | 0 | 0 | - | 0 | 0 | 0 | 02-foreman-boss |
-| funny | 5 | 0 | 0 | - | 0 | 0 | 0 | 28-zombie-glitches |
 
 ## The formats
 
