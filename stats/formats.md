@@ -61,3 +61,4 @@ Updated Dec 6, 2026. Made by poster/stats.py every morning from stats/latest.jso
 - **gameplay-moment**: One satisfying play (one grenade, wait for the last one, medic save)
 - **dance**: Zombies or bosses dancing
 - **feature-tour**: A tour of a place or feature (teaser, hideout, city flyover, before/now)
+- **predict**: Guess what happens before it happens (will it fall?), then the answer
