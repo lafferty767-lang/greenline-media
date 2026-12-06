@@ -1206,6 +1206,16 @@
     }
   },
   {
+    "network": "instagram",
+    "date": "2026-12-02",
+    "video": "43-guess-ice-cream-man.mp4",
+    "hours": 43,
+    "metrics": {
+      "like_count": 0,
+      "comments_count": 0
+    }
+  },
+  {
     "network": "youtube",
     "date": "2026-12-02",
     "video": "42-this-zombie-can-fly.mp4",
@@ -1242,6 +1252,33 @@
       "comments": 0,
       "engagementRate": 0,
       "views": 0
+    }
+  },
+  {
+    "network": "facebook",
+    "date": "2026-12-04",
+    "video": "44-giant-zombie-tiny-boss.mp4",
+    "hours": 36,
+    "metrics": {
+      "reactions": 1,
+      "comments": 0,
+      "engagementRate": 0.46,
+      "impressions": 218,
+      "reach": 184,
+      "shares": 0,
+      "clicks": 0
+    }
+  },
+  {
+    "network": "youtube",
+    "date": "2026-12-04",
+    "video": "44-giant-zombie-tiny-boss.mp4",
+    "hours": 43,
+    "metrics": {
+      "reactions": 0,
+      "comments": 0,
+      "engagementRate": 0,
+      "views": 1
     }
   }
 ]
