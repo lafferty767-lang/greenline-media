@@ -7,7 +7,8 @@
     "boss-story": "Meet a boss and who they were before the Glo",
     "gameplay-moment": "One satisfying play (one grenade, wait for the last one, medic save)",
     "dance": "Zombies or bosses dancing",
-    "feature-tour": "A tour of a place or feature (teaser, hideout, city flyover, before/now)"
+    "feature-tour": "A tour of a place or feature (teaser, hideout, city flyover, before/now)",
+    "predict": "Guess what happens before it happens (will it fall?), then the answer"
   },
   "videos": {
     "01-teaser.mp4": {
@@ -185,6 +186,34 @@
     "44-giant-zombie-tiny-boss.mp4": {
       "format": "funny",
       "seconds": 7.2
+    },
+    "45-which-mannequin.mp4": {
+      "format": "guess-reveal",
+      "seconds": 6.1
+    },
+    "46-zombie-bowling.mp4": {
+      "format": "funny",
+      "seconds": 6.4
+    },
+    "47-which-bear.mp4": {
+      "format": "guess-reveal",
+      "seconds": 7.0
+    },
+    "48-zombie-limbo.mp4": {
+      "format": "funny",
+      "seconds": 7.1
+    },
+    "49-rat-king-freed.mp4": {
+      "format": "boss-story",
+      "seconds": 6.6
+    },
+    "50-who-is-in-the-gym.mp4": {
+      "format": "guess-reveal",
+      "seconds": 6.0
+    },
+    "51-zombie-tower.mp4": {
+      "format": "predict",
+      "seconds": 6.6
     }
   }
 }

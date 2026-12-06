@@ -94,5 +94,51 @@
     "ask": "Who wins?",
     "tag": "funny",
     "yt_title": "Giant zombie vs tiny boss 😂 Who wins?"
+  },
+  "45-which-mannequin.mp4": {
+    "hook": "One of these mannequins is a zombie 👀",
+    "ask": "Did you spot him before he moved?",
+    "detail": "The Mega Mall is closed, but the mannequins are still lined up.",
+    "tag": "zombies",
+    "yt_title": "One of these mannequins is a zombie 👀"
+  },
+  "46-zombie-bowling.mp4": {
+    "hook": "Zombie bowling 🎳 We set it up just for fun.",
+    "ask": "Should we add it to the game?",
+    "tag": "bowling",
+    "yt_title": "Zombie bowling 🎳 Strike!"
+  },
+  "47-which-bear.mp4": {
+    "hook": "One of these bears isn't a prize 🧸",
+    "ask": "Did you spot it before it moved?",
+    "detail": "Glo-Land's prize wall has one bear that walks.",
+    "tag": "carnival",
+    "yt_title": "One of these prize bears is not a prize 🧸"
+  },
+  "48-zombie-limbo.mp4": {
+    "hook": "Zombie limbo 😂 We set it up just for fun.",
+    "ask": "Who goes lowest: 1, 2 or 3?",
+    "tag": "limbo",
+    "yt_title": "Zombie limbo: who goes lowest? 😂"
+  },
+  "49-rat-king-freed.mp4": {
+    "hook": "What happens when you beat the Rat King? 💚",
+    "ask": "Who should we free next?",
+    "detail": "The Glo lets go, and he's a Greenline sewer inspector again.",
+    "tag": "bossfight",
+    "yt_title": "What happens when you beat the Rat King? 💚"
+  },
+  "50-who-is-in-the-gym.mp4": {
+    "hook": "Who is behind the gym doors? 👀",
+    "ask": "What should we name this survivor?",
+    "detail": "Greenline High's gym was locked, and someone was waiting inside.",
+    "tag": "guesswho",
+    "yt_title": "Who is behind the gym doors? 👀"
+  },
+  "51-zombie-tower.mp4": {
+    "hook": "We stacked 4 zombies on purpose 😂 Will it fall?",
+    "ask": "Did you call it?",
+    "tag": "funny",
+    "yt_title": "We stacked 4 zombies. Will it fall? 😂"
   }
 }

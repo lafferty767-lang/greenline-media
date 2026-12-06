@@ -128,14 +128,17 @@ def newest_videos(a, count=3):
     for e in json.load(open(os.path.join(REPO, "schedule", "buffer.json"))):
         if (e.get("youtube") or {}).get("title"):
             titles.setdefault(e["video"], e["youtube"]["title"])
-    # A video counts from the day it first posted, so a repeat of an old video never pushes a new one off the page.
+    # A video counts from the day it first posted anywhere (Buffer, its YouTube-only copy, or Instagram), so a
+    # repeat of an old video never pushes a new one off the page.
+    sent = [r for r in posted if r.get("status") == "sent"]
+    sent += json.load(open(os.path.join(REPO, "schedule", "posted.json")))
     first = {}
-    for r in posted:
-        if r.get("status") == "sent":
-            first[r["video"]] = min(first.get(r["video"], r["posted_on"]), r["posted_on"])
+    for r in sent:
+        v = "videos/" + os.path.basename(r["video"])
+        first[v] = min(first.get(v, r["posted_on"]), r["posted_on"])
     out = []
     for v in sorted(first, key=lambda v: first[v], reverse=True):
-        if not os.path.exists(os.path.join(REPO, v)) or v.startswith("videos/youtube/"):
+        if not os.path.exists(os.path.join(REPO, v)):
             continue
         base = os.path.splitext(os.path.basename(v))[0]
         mp4, jpg = os.path.join(a, f"v-{base}.mp4"), os.path.join(a, f"v-{base}.jpg")
@@ -146,7 +149,7 @@ def newest_videos(a, count=3):
             run("ffmpeg", "-loglevel", "error", "-y", "-ss", "1.5", "-i", os.path.join(REPO, v), "-frames:v", "1",
                 "-vf", "scale=540:960:flags=lanczos", "-q:v", "5", jpg)
         title = titles.get(v) or base.split("-", 1)[-1].replace("-", " ").capitalize()
-        title = "".join(ch for ch in title.split("#")[0] if ord(ch) < 0x2190).strip()  # no emoji in captions
+        title = " ".join("".join(ch for ch in title.split("#")[0] if ord(ch) < 0x2190).split())  # no emoji in captions
         out.append((os.path.basename(mp4), os.path.basename(jpg), title))
         if len(out) == count:
             break

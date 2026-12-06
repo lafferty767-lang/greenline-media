@@ -638,6 +638,7 @@ def montage(out, segs, hook=(), hook_y=1400, music=None, clip_gain=1.0, ask=None
 
 V3 = "greenline_v3_9x16_{}.mp4"
 V4 = "greenline_v4_9x16_{}.mp4"
+V5 = "greenline_v5_9x16_{}.mp4"
 PICK = ("PICK YOUR CLASS", 84, WHITE)
 DISCO = "greenline_music_disco_125_a.wav"  # 125 BPM, first beat at 0.02 s; the disco clips start in sync with it
 BAR = 4 * 60 / 125
@@ -891,6 +892,57 @@ SHORTS = {
         dict(src=V4.format("bug_tinyboss"), s0=3.4, length=3.8, punch=True, sfx=[("pop", 0.05, 0.5)],
              hook=[("GIANT ZOMBIE", 84, WHITE), ("TINY BOSS", 84, GREEN)]),
     ], hook_y=1690, beat=("hype", 0.55), clip_gain=0.7, ask="WHO WINS?"),
+    # Dec 6: from the Mac's v5 clips (drafts until Logan approves them). The format ranking (stats/formats.md) had
+    # boss stories, staged gags, pick-one and guess/reveal videos close together on top, so 6 of 7 use those and
+    # 51 tests a new "predict" format (will it fall?). Bowling, limbo and the tower are staged for the camera.
+    "45-which-mannequin": lambda o: montage(o, [
+        dict(src=V5.format("reveal_mannequin"), s0=0.0, length=1.7),
+        dict(src=V5.format("reveal_mannequin"), s0=2.75, length=1.65, sfx=[("riser", 0.2, 0.4)]),
+        dict(src=V5.format("reveal_mannequin"), s0=5.25, length=2.75, punch=True, sfx=[("reveal", 0.05, 0.5)],
+             hook=[("FOUND HIM", 96, GREEN)]),
+    ], hook=[("ONE MANNEQUIN", 84, WHITE), ("IS A ZOMBIE", 84, GREEN)], hook_y=1690, beat=("quiz", 0.45, 3.35),
+        clip_gain=0.45, ask="DID YOU SPOT HIM?"),  # loud clip: the draft was also turned down 1.6 dB (ffmpeg volume=-1.6dB) to about -14 LUFS
+    "46-zombie-bowling": lambda o: montage(o, [
+        dict(src=V5.format("gag_bowling"), s0=0.0, length=2.0),
+        dict(src=V5.format("gag_bowling"), s0=2.0, length=2.0, punch=True, sfx=[("impact", 0.0, 0.7)],
+             hook=[("ZOMBIE BOWLING", 84, WHITE), ("STRIKE!", 110, GREEN)]),
+        dict(src=V5.format("gag_bowling"), s0=1.0, length=2.4, flash=True,
+             hook=[("ZOMBIE BOWLING", 84, WHITE), ("ONE MORE TIME", 84, GREEN)]),
+    ], hook=[("ZOMBIE BOWLING", 84, WHITE), ("WE MADE IT FOR FUN", 72, GREEN)], hook_y=330, beat=("hype", 0.55),
+        clip_gain=0.7, ask="ADD IT? YES OR NO"),
+    "47-which-bear": lambda o: montage(o, [
+        dict(src=V5.format("reveal_prizebear"), s0=1.0, length=3.2, sfx=[("riser", 1.6, 0.4)]),
+        dict(src=V5.format("reveal_prizebear"), s0=4.2, length=3.8, punch=True, sfx=[("reveal", 0.3, 0.5)],
+             hook=[("THAT ONE", 96, GREEN)]),
+    ], hook=[("ONE OF THESE BEARS", 76, WHITE), ("IS NOT A PRIZE", 84, GREEN)], hook_y=300, beat=("quiz", 0.55, 3.2),
+        clip_gain=0.7, ask="DID YOU SPOT IT?"),
+    "48-zombie-limbo": lambda o: montage(o, [
+        dict(src=V5.format("gag_limbo"), s0=0.0, length=2.2, badge="1"),
+        dict(src=V5.format("gag_limbo"), s0=2.6, length=2.3, flash=True, badge="2"),
+        dict(src=V5.format("gag_limbo"), s0=5.4, length=2.6, flash=True, badge="3"),
+    ], hook=[("ZOMBIE LIMBO", 90, WHITE), ("WHO GOES LOWEST?", 76, GREEN)], hook_y=300, beat=("hype", 0.55),
+        clip_gain=0.7, ask="1, 2 OR 3?"),
+    "49-rat-king-freed": lambda o: montage(o, [
+        dict(src=V5.format("boss_rat_king"), s0=1.0, length=2.2),  # skips the clip's white flash at the start
+        dict(src=V5.format("boss_rat_king"), s0=3.3, length=2.4, sfx=[("reveal", 0.1, 0.45)],
+             hook=[("THE GLO LETS GO", 84, GREEN)]),
+        dict(src=V5.format("boss_rat_king"), s0=6.0, length=2.0, flash=True,
+             hook=[("HE WAS A GREENLINE", 72, WHITE), ("SEWER INSPECTOR", 80, GREEN)]),
+    ], hook=[("WHAT HAPPENS WHEN YOU", 66, WHITE), ("BEAT THE RAT KING?", 80, GREEN)], hook_y=1520,
+        beat=("quiz", 0.5, 2.3), clip_gain=0.8, ask="WHO SHOULD WE FREE NEXT?"),
+    "50-who-is-in-the-gym": lambda o: montage(o, [
+        dict(src=V5.format("reveal_gym"), s0=2.0, length=2.15, sfx=[("riser", 0.9, 0.4)]),
+        dict(src=V5.format("reveal_gym"), s0=4.15, length=3.85, punch=True, sfx=[("reveal", 0.1, 0.5)],
+             hook=[("A SURVIVOR!", 96, GREEN)]),
+    ], hook=[("WHO IS BEHIND", 84, WHITE), ("THE GYM DOORS?", 84, GREEN)], hook_y=1600, beat=("quiz", 0.55, 2.15),
+        clip_gain=0.7, ask="NAME THIS SURVIVOR"),
+    "51-zombie-tower": lambda o: montage(o, [
+        dict(src=V5.format("gag_tower"), s0=0.6, length=3.6),
+        dict(src=V5.format("gag_tower"), s0=4.2, length=1.0, punch=True, sfx=[("whoosh", 0.0, 0.5)],
+             hook=[("WHOA WHOA WHOA", 84, RED)]),
+        dict(src=V5.format("gag_tower"), s0=5.25, length=2.0, sfx=[("pop", 0.05, 0.5)], hook=[("IT HELD!", 110, GREEN)]),
+    ], hook=[("WE STACKED 4 ZOMBIES", 72, WHITE), ("WILL IT FALL?", 90, GREEN)], hook_y=1720, beat=("hype", 0.55),
+        clip_gain=0.7, ask="DID YOU CALL IT?"),
 }
 
 
