@@ -1216,6 +1216,22 @@
     }
   },
   {
+    "network": "tiktok",
+    "date": "2026-12-02",
+    "video": "44-giant-zombie-tiny-boss.mp4",
+    "hours": 74,
+    "metrics": {
+      "reactions": 1,
+      "comments": 0,
+      "engagementRate": 0.42,
+      "views": 240,
+      "shares": 0,
+      "reach": 238,
+      "totalTimeWatched": 20.2,
+      "averageTimeWatched": 4.41
+    }
+  },
+  {
     "network": "youtube",
     "date": "2026-12-02",
     "video": "42-this-zombie-can-fly.mp4",
@@ -1240,6 +1256,32 @@
       "reach": 8,
       "shares": 0,
       "clicks": 0
+    }
+  },
+  {
+    "network": "instagram",
+    "date": "2026-12-03",
+    "video": "44-giant-zombie-tiny-boss.mp4",
+    "hours": 50,
+    "metrics": {
+      "like_count": 0,
+      "comments_count": 0
+    }
+  },
+  {
+    "network": "tiktok",
+    "date": "2026-12-03",
+    "video": "09-ice-cream-man.mp4",
+    "hours": 50,
+    "metrics": {
+      "reactions": 1,
+      "comments": 2,
+      "engagementRate": 1.25,
+      "views": 240,
+      "shares": 0,
+      "reach": 232,
+      "totalTimeWatched": 28.83,
+      "averageTimeWatched": 6.25
     }
   },
   {
@@ -1279,6 +1321,33 @@
       "comments": 0,
       "engagementRate": 0,
       "views": 1
+    }
+  },
+  {
+    "network": "facebook",
+    "date": "2026-12-05",
+    "video": "06-city-tour.mp4",
+    "hours": 35,
+    "metrics": {
+      "reactions": 1,
+      "comments": 0,
+      "engagementRate": 0.65,
+      "impressions": 155,
+      "reach": 134,
+      "shares": 0,
+      "clicks": 0
+    }
+  },
+  {
+    "network": "youtube",
+    "date": "2026-12-05",
+    "video": "09-ice-cream-man.mp4",
+    "hours": 46,
+    "metrics": {
+      "reactions": 0,
+      "comments": 0,
+      "engagementRate": 0,
+      "views": 0
     }
   }
 ]
