@@ -1105,9 +1105,10 @@
     "video": "videos/45-which-mannequin.mp4",
     "posted_on": "2026-12-07",
     "post_id": "6b16ca21d4e0b52ed991e518",
-    "status": "scheduled",
+    "status": "sent",
     "scheduling": "automatic",
-    "due_at": "2026-12-08T03:00:00+00:00"
+    "due_at": "2026-12-08T03:00:00+00:00",
+    "link": "https://tiktok.com/@playgreenline/video/7716762668564057358"
   },
   {
     "network": "youtube",
@@ -1115,9 +1116,10 @@
     "video": "videos/45-which-mannequin.mp4",
     "posted_on": "2026-12-07",
     "post_id": "6b16ca2f35ee36147d152dae",
-    "status": "scheduled",
+    "status": "sent",
     "scheduling": "automatic",
-    "due_at": "2026-12-08T02:00:00+00:00"
+    "due_at": "2026-12-08T02:00:00+00:00",
+    "link": "https://www.youtube.com/shorts/Q2eC8NWavsI"
   },
   {
     "network": "facebook",
@@ -1125,8 +1127,39 @@
     "video": "videos/45-which-mannequin.mp4",
     "posted_on": "2026-12-07",
     "post_id": "6b16ca3361e966098b04816f",
+    "status": "sent",
+    "scheduling": "automatic",
+    "due_at": "2026-12-07T23:30:00+00:00",
+    "link": "https://www.facebook.com/reel/1729827955226863/"
+  },
+  {
+    "network": "tiktok",
+    "date": "2026-12-06",
+    "video": "videos/46-zombie-bowling.mp4",
+    "posted_on": "2026-12-08",
+    "post_id": "6b1846cd9f3cb7e0fdec5bcf",
     "status": "scheduled",
     "scheduling": "automatic",
-    "due_at": "2026-12-07T23:30:00+00:00"
+    "due_at": "2026-12-09T03:00:00+00:00"
+  },
+  {
+    "network": "youtube",
+    "date": "2026-12-08",
+    "video": "videos/46-zombie-bowling.mp4",
+    "posted_on": "2026-12-08",
+    "post_id": "6b1846ced5d2bab5ac5b498a",
+    "status": "scheduled",
+    "scheduling": "automatic",
+    "due_at": "2026-12-09T02:00:00+00:00"
+  },
+  {
+    "network": "facebook",
+    "date": "2026-12-08",
+    "video": "videos/46-zombie-bowling.mp4",
+    "posted_on": "2026-12-08",
+    "post_id": "6b1846d19f3cb7e0fdec6781",
+    "status": "scheduled",
+    "scheduling": "automatic",
+    "due_at": "2026-12-08T23:30:00+00:00"
   }
 ]
