@@ -1312,6 +1312,16 @@
     }
   },
   {
+    "network": "instagram",
+    "date": "2026-12-04",
+    "video": "10-eleven-kills.mp4",
+    "hours": 48,
+    "metrics": {
+      "like_count": 0,
+      "comments_count": 0
+    }
+  },
+  {
     "network": "youtube",
     "date": "2026-12-04",
     "video": "44-giant-zombie-tiny-boss.mp4",
@@ -1343,6 +1353,33 @@
     "date": "2026-12-05",
     "video": "09-ice-cream-man.mp4",
     "hours": 46,
+    "metrics": {
+      "reactions": 0,
+      "comments": 0,
+      "engagementRate": 0,
+      "views": 0
+    }
+  },
+  {
+    "network": "facebook",
+    "date": "2026-12-06",
+    "video": "07-rat-king.mp4",
+    "hours": 34,
+    "metrics": {
+      "reactions": 0,
+      "comments": 0,
+      "engagementRate": 0,
+      "impressions": 218,
+      "reach": 189,
+      "shares": 0,
+      "clicks": 0
+    }
+  },
+  {
+    "network": "youtube",
+    "date": "2026-12-06",
+    "video": "10-eleven-kills.mp4",
+    "hours": 47,
     "metrics": {
       "reactions": 0,
       "comments": 0,

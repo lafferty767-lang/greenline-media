@@ -1,6 +1,6 @@
 # Which videos get reach
 
-Updated Dec 8, 2026. Made by poster/stats.py every morning from stats/latest.json, stats/first-days.json and schedule/video-formats.json.
+Updated Dec 9, 2026. Made by poster/stats.py every morning from stats/latest.json, stats/first-days.json and schedule/video-formats.json.
 
 **How to read it.** *First 2 days* is each post's views 1.5 to 4 days after it went out, the fairest way to compare videos of different ages. *So far* is all views up to today. *Watched* is the average watch time as a share of the video's length (over 100% means people watched it again). Pick next week's videos so about 4 in 5 use the top formats and 1 in 5 tries something new. Signups per video can't be shown yet: that needs the signup form's answers sheet.
 
@@ -11,7 +11,7 @@ Updated Dec 8, 2026. Made by poster/stats.py every morning from stats/latest.jso
 | boss-story | 3 | 244 | 295 | 64% | 2 | 2 | 0 | 07-rat-king |
 | funny | 6 | 222 | 244 | 59% | 2 | 0 | 0 | 38-we-broke-our-zombies |
 | vote-pick | 7 | 204 | 217 | 51% | 1 | 1 | 0 | 39-pick-your-class |
-| guess-reveal | 8 | 192 | 292 | 67% | 2 | 1 | 0 | 33-secret-room |
+| guess-reveal | 9 | 192 | 286 | 67% | 2 | 1 | 0 | 33-secret-room |
 | feature-tour | 3 | 171 | 219 | 40% | 3 | 0 | 0 | 06-city-tour |
 | gameplay-moment | 3 | 152 | 165 | 36% | 0 | 0 | 0 | 10-eleven-kills |
 | dance | 2 | 111 | 113 | 29% | 0 | 0 | 0 | 25-glo-disco |
@@ -22,9 +22,9 @@ Updated Dec 8, 2026. Made by poster/stats.py every morning from stats/latest.jso
 | --- | --: | --: | --: | --: | --: | --: | --: | --- |
 | gameplay-moment | 3 | 252 | 219 | - | 1 | 0 | 0 | 35-medic-save |
 | vote-pick | 7 | 240 | 210 | - | 1 | 0 | 0 | 19-ice-cream-or-mall-cop |
-| boss-story | 4 | 237 | 213 | - | 0 | 0 | 0 | 41-boss-freed |
+| boss-story | 4 | 231 | 213 | - | 0 | 0 | 0 | 41-boss-freed |
 | funny | 6 | 200 | 200 | - | 0 | 0 | 0 | 31-big-head-mode |
-| guess-reveal | 8 | 170 | 201 | - | 0 | 0 | 0 | 40-guess-the-coach |
+| guess-reveal | 9 | 170 | 200 | - | 0 | 0 | 0 | 40-guess-the-coach |
 | dance | 2 | 166 | 172 | - | 1 | 0 | 0 | 26-boss-dance-off |
 | feature-tour | 4 | 109 | 125 | - | 0 | 0 | 0 | 01-teaser |
 
@@ -46,7 +46,7 @@ Updated Dec 8, 2026. Made by poster/stats.py every morning from stats/latest.jso
 | --- | --: | --: | --: | --: | --: | --: | --: | --- |
 | dance | 2 | 1 | 1 | - | 0 | 0 | 0 | 26-boss-dance-off |
 | feature-tour | 5 | 0 | 2 | - | 0 | 0 | 0 | 01-teaser |
-| guess-reveal | 8 | 0 | 0 | - | 0 | 0 | 0 | 18-guess-rat-king |
+| guess-reveal | 9 | 0 | 0 | - | 0 | 0 | 0 | 18-guess-rat-king |
 | vote-pick | 7 | 0 | 0 | - | 0 | 0 | 0 | 27-noob-pro-hacker |
 | funny | 6 | 0 | 0 | - | 0 | 0 | 0 | 44-giant-zombie-tiny-boss |
 | gameplay-moment | 4 | 0 | 0 | - | 0 | 0 | 0 | 35-medic-save |
