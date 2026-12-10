@@ -1322,6 +1322,22 @@
     }
   },
   {
+    "network": "tiktok",
+    "date": "2026-12-04",
+    "video": "10-eleven-kills.mp4",
+    "hours": 72,
+    "metrics": {
+      "reactions": 1,
+      "comments": 0,
+      "engagementRate": 0.52,
+      "views": 194,
+      "shares": 0,
+      "reach": 193,
+      "totalTimeWatched": 15.32,
+      "averageTimeWatched": 4
+    }
+  },
+  {
     "network": "youtube",
     "date": "2026-12-04",
     "video": "44-giant-zombie-tiny-boss.mp4",
@@ -1346,6 +1362,32 @@
       "reach": 134,
       "shares": 0,
       "clicks": 0
+    }
+  },
+  {
+    "network": "instagram",
+    "date": "2026-12-05",
+    "video": "45-which-mannequin.mp4",
+    "hours": 50,
+    "metrics": {
+      "like_count": 0,
+      "comments_count": 0
+    }
+  },
+  {
+    "network": "tiktok",
+    "date": "2026-12-05",
+    "video": "45-which-mannequin.mp4",
+    "hours": 48,
+    "metrics": {
+      "reactions": 3,
+      "comments": 0,
+      "engagementRate": 0.95,
+      "views": 317,
+      "shares": 0,
+      "reach": 253,
+      "totalTimeWatched": 27.05,
+      "averageTimeWatched": 4.48
     }
   },
   {
@@ -1385,6 +1427,33 @@
       "comments": 0,
       "engagementRate": 0,
       "views": 0
+    }
+  },
+  {
+    "network": "facebook",
+    "date": "2026-12-07",
+    "video": "45-which-mannequin.mp4",
+    "hours": 33,
+    "metrics": {
+      "reactions": 0,
+      "comments": 0,
+      "engagementRate": 0,
+      "impressions": 201,
+      "reach": 147,
+      "shares": 0,
+      "clicks": 0
+    }
+  },
+  {
+    "network": "youtube",
+    "date": "2026-12-07",
+    "video": "45-which-mannequin.mp4",
+    "hours": 49,
+    "metrics": {
+      "reactions": 0,
+      "comments": 0,
+      "engagementRate": 0,
+      "views": 1
     }
   }
 ]
