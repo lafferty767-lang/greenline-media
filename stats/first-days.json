@@ -1418,6 +1418,32 @@
     }
   },
   {
+    "network": "instagram",
+    "date": "2026-12-06",
+    "video": "46-zombie-bowling.mp4",
+    "hours": 52,
+    "metrics": {
+      "like_count": 0,
+      "comments_count": 0
+    }
+  },
+  {
+    "network": "tiktok",
+    "date": "2026-12-06",
+    "video": "46-zombie-bowling.mp4",
+    "hours": 47,
+    "metrics": {
+      "reactions": 1,
+      "comments": 0,
+      "engagementRate": 0.57,
+      "views": 174,
+      "shares": 0,
+      "reach": 155,
+      "totalTimeWatched": 18.17,
+      "averageTimeWatched": 5.22
+    }
+  },
+  {
     "network": "youtube",
     "date": "2026-12-06",
     "video": "10-eleven-kills.mp4",
@@ -1454,6 +1480,48 @@
       "comments": 0,
       "engagementRate": 0,
       "views": 1
+    }
+  },
+  {
+    "network": "facebook",
+    "date": "2026-12-08",
+    "video": "46-zombie-bowling.mp4",
+    "hours": 55,
+    "metrics": {
+      "reactions": 3,
+      "comments": 0,
+      "engagementRate": 0.93,
+      "impressions": 321,
+      "reach": 275,
+      "shares": 0,
+      "clicks": 0
+    }
+  },
+  {
+    "network": "youtube",
+    "date": "2026-12-08",
+    "video": "46-zombie-bowling.mp4",
+    "hours": 52,
+    "metrics": {
+      "reactions": 0,
+      "comments": 0,
+      "engagementRate": 0,
+      "views": 0
+    }
+  },
+  {
+    "network": "facebook",
+    "date": "2026-12-09",
+    "video": "47-which-bear.mp4",
+    "hours": 31,
+    "metrics": {
+      "reactions": 1,
+      "comments": 0,
+      "engagementRate": 0.33,
+      "impressions": 301,
+      "reach": 233,
+      "shares": 0,
+      "clicks": 0
     }
   }
 ]
