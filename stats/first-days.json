@@ -1471,6 +1471,32 @@
     }
   },
   {
+    "network": "instagram",
+    "date": "2026-12-07",
+    "video": "47-which-bear.mp4",
+    "hours": 54,
+    "metrics": {
+      "like_count": 0,
+      "comments_count": 0
+    }
+  },
+  {
+    "network": "tiktok",
+    "date": "2026-12-07",
+    "video": "47-which-bear.mp4",
+    "hours": 46,
+    "metrics": {
+      "reactions": 1,
+      "comments": 0,
+      "engagementRate": 0.44,
+      "views": 226,
+      "shares": 0,
+      "reach": 212,
+      "totalTimeWatched": 22.85,
+      "averageTimeWatched": 4.81
+    }
+  },
+  {
     "network": "youtube",
     "date": "2026-12-07",
     "video": "45-which-mannequin.mp4",
@@ -1522,6 +1548,18 @@
       "reach": 233,
       "shares": 0,
       "clicks": 0
+    }
+  },
+  {
+    "network": "youtube",
+    "date": "2026-12-09",
+    "video": "47-which-bear.mp4",
+    "hours": 53,
+    "metrics": {
+      "reactions": 0,
+      "comments": 0,
+      "engagementRate": 0,
+      "views": 0
     }
   }
 ]
