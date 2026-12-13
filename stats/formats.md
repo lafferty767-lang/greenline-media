@@ -9,7 +9,7 @@ Updated Dec 13, 2026. Made by poster/stats.py every morning from stats/latest.js
 | Format | Posts | Views, first 2 days | Views so far | Watched | Likes | Comments | Shares | Best video |
 | --- | --: | --: | --: | --: | --: | --: | --: | --- |
 | boss-story | 4 | 244 | 284 | 67% | 2 | 2 | 0 | 07-rat-king |
-| guess-reveal | 10 | 214 | 300 | 67% | 2 | 1 | 0 | 33-secret-room |
+| guess-reveal | 11 | 214 | 272 | 61% | 2 | 1 | 0 | 33-secret-room |
 | vote-pick | 7 | 204 | 217 | 51% | 1 | 1 | 0 | 39-pick-your-class |
 | funny | 8 | 198 | 218 | 65% | 2 | 1 | 0 | 38-we-broke-our-zombies |
 | feature-tour | 3 | 171 | 219 | 40% | 3 | 0 | 0 | 06-city-tour |
@@ -24,7 +24,7 @@ Updated Dec 13, 2026. Made by poster/stats.py every morning from stats/latest.js
 | vote-pick | 7 | 240 | 210 | - | 1 | 0 | 0 | 19-ice-cream-or-mall-cop |
 | boss-story | 5 | 231 | 217 | - | 0 | 0 | 0 | 41-boss-freed |
 | funny | 8 | 217 | 225 | - | 1 | 0 | 0 | 46-zombie-bowling |
-| guess-reveal | 10 | 191 | 211 | - | 0 | 0 | 0 | 40-guess-the-coach |
+| guess-reveal | 11 | 191 | 212 | - | 0 | 0 | 0 | 40-guess-the-coach |
 | dance | 2 | 166 | 172 | - | 1 | 0 | 0 | 26-boss-dance-off |
 | feature-tour | 4 | 109 | 125 | - | 0 | 0 | 0 | 01-teaser |
 
@@ -46,7 +46,7 @@ Updated Dec 13, 2026. Made by poster/stats.py every morning from stats/latest.js
 | --- | --: | --: | --: | --: | --: | --: | --: | --- |
 | dance | 2 | 1 | 1 | - | 0 | 0 | 0 | 26-boss-dance-off |
 | feature-tour | 5 | 0 | 2 | - | 0 | 0 | 0 | 01-teaser |
-| guess-reveal | 10 | 0 | 0 | - | 0 | 0 | 0 | 18-guess-rat-king |
+| guess-reveal | 11 | 0 | 0 | - | 0 | 0 | 0 | 18-guess-rat-king |
 | vote-pick | 7 | 0 | 0 | - | 0 | 0 | 0 | 27-noob-pro-hacker |
 | funny | 8 | 0 | 0 | - | 0 | 0 | 0 | 44-giant-zombie-tiny-boss |
 | gameplay-moment | 4 | 0 | 0 | - | 0 | 0 | 0 | 35-medic-save |

@@ -1577,10 +1577,44 @@
     }
   },
   {
+    "network": "instagram",
+    "date": "2026-12-09",
+    "video": "49-rat-king-freed.mp4",
+    "hours": 43,
+    "metrics": {
+      "like_count": 0,
+      "comments_count": 0
+    }
+  },
+  {
     "network": "youtube",
     "date": "2026-12-09",
     "video": "47-which-bear.mp4",
     "hours": 53,
+    "metrics": {
+      "reactions": 0,
+      "comments": 0,
+      "engagementRate": 0,
+      "views": 0
+    }
+  },
+  {
+    "network": "youtube",
+    "date": "2026-12-10",
+    "video": "48-zombie-limbo.mp4",
+    "hours": 55,
+    "metrics": {
+      "reactions": 0,
+      "comments": 0,
+      "engagementRate": 0,
+      "views": 0
+    }
+  },
+  {
+    "network": "youtube",
+    "date": "2026-12-11",
+    "video": "49-rat-king-freed.mp4",
+    "hours": 31,
     "metrics": {
       "reactions": 0,
       "comments": 0,
