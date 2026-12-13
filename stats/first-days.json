@@ -1524,6 +1524,32 @@
     }
   },
   {
+    "network": "instagram",
+    "date": "2026-12-08",
+    "video": "48-zombie-limbo.mp4",
+    "hours": 49,
+    "metrics": {
+      "like_count": 4,
+      "comments_count": 0
+    }
+  },
+  {
+    "network": "tiktok",
+    "date": "2026-12-08",
+    "video": "48-zombie-limbo.mp4",
+    "hours": 45,
+    "metrics": {
+      "reactions": 0,
+      "comments": 1,
+      "engagementRate": 1.32,
+      "views": 76,
+      "shares": 0,
+      "reach": 76,
+      "totalTimeWatched": 10.48,
+      "averageTimeWatched": 6.17
+    }
+  },
+  {
     "network": "youtube",
     "date": "2026-12-08",
     "video": "46-zombie-bowling.mp4",
