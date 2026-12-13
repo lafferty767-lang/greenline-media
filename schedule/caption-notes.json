@@ -140,5 +140,47 @@
     "ask": "Did you call it?",
     "tag": "funny",
     "yt_title": "We stacked 4 zombies. Will it fall? 😂"
+  },
+  "52-glo-bro-freed.mp4": {
+    "hook": "What happens when you beat Glo-Bro? 💚",
+    "ask": "Who should we free next?",
+    "detail": "The Glo lets go, and he's Glo-Land's strongman again.",
+    "tag": "bossfight",
+    "yt_title": "What happens when you beat Glo-Bro? 💚"
+  },
+  "53-level-1-vs-max-smg.mp4": {
+    "hook": "Level 1 SMG on top, max SMG on the bottom ⚡",
+    "ask": "Is the upgrade worth it?",
+    "detail": "Every gun in the armory levels up as you play.",
+    "tag": "upgrade",
+    "yt_title": "Level 1 vs max SMG: worth the upgrade? ⚡"
+  },
+  "54-ice-cream-man-freed.mp4": {
+    "hook": "What happens when you beat the Ice Cream Man? 🍦",
+    "ask": "Who should we free next?",
+    "detail": "The Glo lets go, and he's back to selling ice cream in the Suburbs.",
+    "tag": "bossfight",
+    "yt_title": "What happens when you beat the Ice Cream Man? 🍦"
+  },
+  "55-scout-dash.mp4": {
+    "hook": "The Scout dashes right through the horde 💨",
+    "ask": "Would you play Scout?",
+    "detail": "The Scout is one of six classes. Unlock it with 100 gems you earn by playing.",
+    "tag": "zombies",
+    "yt_title": "The Scout dashes right through the horde 💨"
+  },
+  "56-coach-freed.mp4": {
+    "hook": "What happens when you beat the Coach? 📣",
+    "ask": "Who should we free next?",
+    "detail": "The Glo lets go, and he's Greenline High's coach again.",
+    "tag": "bossfight",
+    "yt_title": "What happens when you beat the Coach? 📣"
+  },
+  "57-real-iphone.mp4": {
+    "hook": "This is GREENLINE on a real iPhone 📱",
+    "ask": "Would you play it?",
+    "detail": "One real run: a wave of zombies, then the Foreman boss fight.",
+    "tag": "iphone",
+    "yt_title": "Our zombie game on a real iPhone 📱"
   }
 }

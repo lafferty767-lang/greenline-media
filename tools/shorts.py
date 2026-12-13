@@ -546,12 +546,25 @@ def faded(x, ms=12):
 TITLE_BOX = (40, 196, W - 40, 500)  # where the v3 glitch clip shows its own title and "blooper" number
 
 
+WIDE_H = 608  # a 16:9 clip shown whole, full width, in the middle of the 9:16 frame
+
+
+def wide_canvas(fr):
+    """A whole 16:9 frame (W x WIDE_H) in the middle of a 9:16 frame, over a dark blurred copy of its centre."""
+    x = (W - WIDE_H * 9 // 16) // 2
+    bg = fr.crop((x, 0, W - x, WIDE_H)).resize((90, 160)).filter(ImageFilter.GaussianBlur(3)).resize((W, H), Image.BILINEAR)
+    bg = Image.blend(bg, Image.new("RGBA", (W, H), (6, 10, 14, 255)), 0.6)
+    bg.alpha_composite(fr, (0, (H - WIDE_H) // 2))
+    return bg
+
+
 def montage(out, segs, hook=(), hook_y=1400, music=None, clip_gain=1.0, ask=None, beat=None):
     """Vertical 1080x1920 clips played back to back (the Mac's v3 and v4 clips).
 
-    segs: [dict(src, s0, length, punch=False, flash=False, badge=None, hook=None, sfx=(), title=None)], each played
+    segs: [dict(src, s0, length, punch=False, flash=False, badge=None, hook=None, sfx=(), title=None, wide=False)], each played
           from clip time s0. A segment's own hook replaces the main one while it plays; sfx is [(name, seconds after
-          the cut, gain)]; title=(big line, small line) covers the title burned into the Mac's v3 glitch clip.
+          the cut, gain)]; title=(big line, small line) covers the title burned into the Mac's v3 glitch clip;
+          wide=True shows a 16:9 clip whole in the middle of the frame (Logan's own phone recording).
     hook: text lines shown on a dark plate centred at hook_y. A line pops in again only when its words change.
     music: (wav path, start s) played under everything; clip_gain sets the clips' own sound.
     beat: (style, gain) or (style, gain, drop s) adds a beat from tools/sound.py instead of a music file.
@@ -584,13 +597,16 @@ def montage(out, segs, hook=(), hook_y=1400, music=None, clip_gain=1.0, ask=None
         if i not in cache:
             cache.clear()  # keep one segment in memory
             sg = segs[i]
-            cache[i] = Clip(sg["src"], sg["s0"], sg["s0"] + sg["length"] + 0.1, (0, 0, 1080, 1920), (W, H), fps=FPS)
+            box, size = ((0, 0, 1920, 1080), (W, WIDE_H)) if sg.get("wide") else ((0, 0, 1080, 1920), (W, H))
+            cache[i] = Clip(sg["src"], sg["s0"], sg["s0"] + sg["length"] + 0.1, box, size, fps=FPS)
         return cache[i]
 
     def draw(t):
         i = int(np.searchsorted(starts, t, side="right") - 1)
         sg, t0 = segs[i], starts[i]
         img = frames_for(i).at(t - t0)
+        if sg.get("wide"):
+            img = wide_canvas(img)
         if sg.get("punch"):
             img = punch(img, 1 + 0.08 * decay(t, t0, 0.3))
         c = flash(img, 0.8 * decay(t, t0, 0.2)) if sg.get("flash") else img
@@ -639,6 +655,7 @@ def montage(out, segs, hook=(), hook_y=1400, music=None, clip_gain=1.0, ask=None
 V3 = "greenline_v3_9x16_{}.mp4"
 V4 = "greenline_v4_9x16_{}.mp4"
 V5 = "greenline_v5_9x16_{}.mp4"
+TRAILER = "GREENLINE-demo-trailer.mp4"  # 16:9, cut Dec 11 from Logan's own iPhone screen recording
 PICK = ("PICK YOUR CLASS", 84, WHITE)
 DISCO = "greenline_music_disco_125_a.wav"  # 125 BPM, first beat at 0.02 s; the disco clips start in sync with it
 BAR = 4 * 60 / 125
@@ -943,7 +960,43 @@ SHORTS = {
         dict(src=V5.format("gag_tower"), s0=5.25, length=2.0, sfx=[("pop", 0.05, 0.5)], hook=[("IT HELD!", 110, GREEN)]),
     ], hook=[("WE STACKED 4 ZOMBIES", 72, WHITE), ("WILL IT FALL?", 90, GREEN)], hook_y=1720, beat=("hype", 0.55),
         clip_gain=0.7, ask="DID YOU CALL IT?"),
+    # Dec 13: the last v5 clips plus Logan's own iPhone recording (the Dec 11 pitch trailer). Boss stories led TikTok
+    # (244 views in 2 days, 67% watched; 49 Rat King freed 85%), so three more bosses get freed; pick-one videos fill in;
+    # 57 tests a new "real-phone" format: the game as it looks on a real iPhone, HUD and all.
+    "52-glo-bro-freed": lambda o: freed(o, "glo_bro", "GLO-BRO", ("HE WAS GLO-LAND'S", "STRONGMAN")),
+    "53-level-1-vs-max-smg": lambda o: montage(o, [
+        dict(src=V5.format("level1_vs_max_smg"), s0=0.0, length=8.0),
+    ], hook=[("TOP: LEVEL 1 SMG", 64, WHITE), ("BOTTOM: MAX SMG", 64, GREEN)], hook_y=960, beat=("hype", 0.5),
+        clip_gain=0.7, ask="WORTH THE UPGRADE?"),
+    "54-ice-cream-man-freed": lambda o: freed(o, "ice_cream_man", "THE ICE CREAM MAN", ("HE SOLD ICE CREAM", "IN THE SUBURBS")),
+    "55-scout-dash": lambda o: montage(o, [
+        dict(src=V5.format("ability_scout_dash"), s0=0.8, length=3.2),
+        dict(src=V5.format("ability_scout_dash"), s0=4.0, length=3.8, punch=True, sfx=[("whoosh", 0.0, 0.5)],
+             hook=[("THE SCOUT DASHES", 80, WHITE), ("RIGHT THROUGH", 84, GREEN)]),
+    ], hook=[("A WHOLE HORDE?", 90, WHITE), ("NO PROBLEM", 84, GREEN)], hook_y=1690, beat=("hype", 0.55),
+        clip_gain=0.7, ask="WOULD YOU PLAY SCOUT?"),
+    "56-coach-freed": lambda o: freed(o, "coach", "THE COACH", ("HE COACHED", "GREENLINE HIGH")),
+    "57-real-iphone": lambda o: montage(o, [
+        dict(src=TRAILER, s0=25.0, length=2.5, wide=True),
+        dict(src=TRAILER, s0=47.0, length=2.0, wide=True, flash=True, sfx=[("impact", 0.05, 0.6)],
+             hook=[("THEN THE FOREMAN", 76, WHITE), ("SHOWED UP", 84, RED)]),
+        dict(src=TRAILER, s0=55.0, length=1.5, wide=True, punch=True,
+             hook=[("THEN THE FOREMAN", 76, WHITE), ("SHOWED UP", 84, RED)]),
+        dict(src=TRAILER, s0=65.0, length=1.5, wide=True, sfx=[("reveal", 0.1, 0.45)], hook=[("THE GLO LETS GO", 84, GREEN)]),
+        dict(src=TRAILER, s0=69.0, length=1.5, wide=True, hook=[("HUNT WON!", 96, GREEN)]),
+    ], hook=[("PLAYED ON A", 76, WHITE), ("REAL iPHONE", 84, GREEN)], hook_y=330, beat=("hype", 0.4),
+        clip_gain=0.8, ask="WOULD YOU PLAY IT?"),
 }
+
+
+def freed(out, key, name, was):
+    """A v5 'boss freed' clip: the boss staggers, the Glo beam lets go, then the badge card. Like 49 (Rat King)."""
+    return montage(out, [
+        dict(src=V5.format("boss_" + key), s0=1.0, length=2.2),  # skips the clip's white flash at the start
+        dict(src=V5.format("boss_" + key), s0=3.3, length=2.4, sfx=[("reveal", 0.1, 0.45)], hook=[("THE GLO LETS GO", 84, GREEN)]),
+        dict(src=V5.format("boss_" + key), s0=6.0, length=2.0, flash=True, hook=[(was[0], 72, WHITE), (was[1], 80, GREEN)]),
+    ], hook=[("WHAT HAPPENS WHEN YOU", 66, WHITE), (f"BEAT {name}?", 80, GREEN)], hook_y=1520,
+        beat=("quiz", 0.5, 2.3), clip_gain=0.8, ask="WHO SHOULD WE FREE NEXT?")
 
 
 def main():

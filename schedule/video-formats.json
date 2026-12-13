@@ -8,7 +8,8 @@
     "gameplay-moment": "One satisfying play (one grenade, wait for the last one, medic save)",
     "dance": "Zombies or bosses dancing",
     "feature-tour": "A tour of a place or feature (teaser, hideout, city flyover, before/now)",
-    "predict": "Guess what happens before it happens (will it fall?), then the answer"
+    "predict": "Guess what happens before it happens (will it fall?), then the answer",
+    "real-phone": "The game as it looks on a real phone, HUD and all (Logan's own screen recording)"
   },
   "videos": {
     "01-teaser.mp4": {
@@ -214,6 +215,30 @@
     "51-zombie-tower.mp4": {
       "format": "predict",
       "seconds": 6.6
+    },
+    "52-glo-bro-freed.mp4": {
+      "format": "boss-story",
+      "seconds": 6.6
+    },
+    "53-level-1-vs-max-smg.mp4": {
+      "format": "vote-pick",
+      "seconds": 8.0
+    },
+    "54-ice-cream-man-freed.mp4": {
+      "format": "boss-story",
+      "seconds": 6.6
+    },
+    "55-scout-dash.mp4": {
+      "format": "vote-pick",
+      "seconds": 7.0
+    },
+    "56-coach-freed.mp4": {
+      "format": "boss-story",
+      "seconds": 6.6
+    },
+    "57-real-iphone.mp4": {
+      "format": "real-phone",
+      "seconds": 9.0
     }
   }
 }
