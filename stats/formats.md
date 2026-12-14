@@ -1,6 +1,6 @@
 # Which videos get reach
 
-Updated Dec 13, 2026. Made by poster/stats.py every morning from stats/latest.json, stats/first-days.json and schedule/video-formats.json.
+Updated Dec 14, 2026. Made by poster/stats.py every morning from stats/latest.json, stats/first-days.json and schedule/video-formats.json.
 
 **How to read it.** *First 2 days* is each post's views 1.5 to 4 days after it went out, the fairest way to compare videos of different ages. *So far* is all views up to today. *Watched* is the average watch time as a share of the video's length (over 100% means people watched it again). Pick next week's videos so about 4 in 5 use the top formats and 1 in 5 tries something new. Signups per video can't be shown yet: that needs the signup form's answers sheet.
 
@@ -8,10 +8,10 @@ Updated Dec 13, 2026. Made by poster/stats.py every morning from stats/latest.js
 
 | Format | Posts | Views, first 2 days | Views so far | Watched | Likes | Comments | Shares | Best video |
 | --- | --: | --: | --: | --: | --: | --: | --: | --- |
-| boss-story | 4 | 244 | 284 | 67% | 2 | 2 | 0 | 07-rat-king |
-| guess-reveal | 11 | 214 | 272 | 61% | 2 | 1 | 0 | 33-secret-room |
+| boss-story | 4 | 244 | 288 | 67% | 2 | 2 | 0 | 07-rat-king |
+| guess-reveal | 11 | 214 | 297 | 67% | 2 | 2 | 0 | 33-secret-room |
 | vote-pick | 7 | 204 | 217 | 51% | 1 | 1 | 0 | 39-pick-your-class |
-| funny | 8 | 198 | 218 | 65% | 2 | 1 | 0 | 38-we-broke-our-zombies |
+| funny | 8 | 198 | 218 | 64% | 2 | 1 | 0 | 38-we-broke-our-zombies |
 | feature-tour | 3 | 171 | 219 | 40% | 3 | 0 | 0 | 06-city-tour |
 | gameplay-moment | 3 | 166 | 166 | 36% | 0 | 0 | 0 | 10-eleven-kills |
 | dance | 2 | 111 | 114 | 29% | 0 | 0 | 0 | 25-glo-disco |
@@ -22,9 +22,9 @@ Updated Dec 13, 2026. Made by poster/stats.py every morning from stats/latest.js
 | --- | --: | --: | --: | --: | --: | --: | --: | --- |
 | gameplay-moment | 3 | 252 | 219 | - | 1 | 0 | 0 | 35-medic-save |
 | vote-pick | 7 | 240 | 210 | - | 1 | 0 | 0 | 19-ice-cream-or-mall-cop |
-| boss-story | 5 | 231 | 217 | - | 0 | 0 | 0 | 41-boss-freed |
+| boss-story | 5 | 230 | 217 | - | 0 | 0 | 0 | 41-boss-freed |
 | funny | 8 | 217 | 225 | - | 1 | 0 | 0 | 46-zombie-bowling |
-| guess-reveal | 11 | 191 | 212 | - | 0 | 0 | 0 | 40-guess-the-coach |
+| guess-reveal | 11 | 191 | 214 | - | 0 | 0 | 0 | 40-guess-the-coach |
 | dance | 2 | 166 | 172 | - | 1 | 0 | 0 | 26-boss-dance-off |
 | feature-tour | 4 | 109 | 125 | - | 0 | 0 | 0 | 01-teaser |
 
@@ -32,6 +32,7 @@ Updated Dec 13, 2026. Made by poster/stats.py every morning from stats/latest.js
 
 | Format | Posts | Views, first 2 days | Views so far | Watched | Likes | Comments | Shares | Best video |
 | --- | --: | --: | --: | --: | --: | --: | --: | --- |
+| predict | 1 | - | - | - | 1 | 0 | 0 | 51-zombie-tower |
 | funny | 8 | - | - | - | 1 | 0 | 0 | 48-zombie-limbo |
 | vote-pick | 7 | - | - | - | 0 | 0 | 0 | 19-ice-cream-or-mall-cop |
 | boss-story | 6 | - | - | - | 0 | 0 | 0 | 02-foreman-boss |
@@ -62,3 +63,4 @@ Updated Dec 13, 2026. Made by poster/stats.py every morning from stats/latest.js
 - **dance**: Zombies or bosses dancing
 - **feature-tour**: A tour of a place or feature (teaser, hideout, city flyover, before/now)
 - **predict**: Guess what happens before it happens (will it fall?), then the answer
+- **real-phone**: The game as it looks on a real phone, HUD and all (Logan's own screen recording)
