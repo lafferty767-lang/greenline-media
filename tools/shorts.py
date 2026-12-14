@@ -993,7 +993,8 @@ def freed(out, key, name, was):
     """A v5 'boss freed' clip: the boss staggers, the Glo beam lets go, then the badge card. Like 49 (Rat King)."""
     return montage(out, [
         dict(src=V5.format("boss_" + key), s0=1.0, length=2.2),  # skips the clip's white flash at the start
-        dict(src=V5.format("boss_" + key), s0=3.3, length=2.4, sfx=[("reveal", 0.1, 0.45)], hook=[("THE GLO LETS GO", 84, GREEN)]),
+        # the game already shows "THE GLO LET GO" here, so the overlay says what it means
+        dict(src=V5.format("boss_" + key), s0=3.3, length=2.4, sfx=[("reveal", 0.1, 0.45)], hook=[("HE'S FREE!", 96, GREEN)]),
         dict(src=V5.format("boss_" + key), s0=6.0, length=2.0, flash=True, hook=[(was[0], 72, WHITE), (was[1], 80, GREEN)]),
     ], hook=[("WHAT HAPPENS WHEN YOU", 66, WHITE), (f"BEAT {name}?", 80, GREEN)], hook_y=1520,
         beat=("quiz", 0.5, 2.3), clip_gain=0.8, ask="WHO SHOULD WE FREE NEXT?")
