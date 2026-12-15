@@ -199,6 +199,31 @@ def sfx(name):
         f = 200 * 2 ** (3 * t / t[-1])
         s = np.sin(2 * np.pi * np.cumsum(f) / SR) * 0.25 * (t / t[-1]) ** 2
         s += highpass(rng.standard_normal(n), 2000) * 0.25 * (t / t[-1]) ** 3
+    elif name == "boing":  # cartoon spring: a wobbling tone that bends up
+        n = int(0.55 * SR)
+        t = np.arange(n) / SR
+        f = 180 * (1 + 1.4 * t / t[-1]) * (1 + 0.18 * np.sin(2 * np.pi * 16 * t))
+        s = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t / 0.22)
+        s += 0.3 * np.sin(4 * np.pi * np.cumsum(f) / SR) * np.exp(-t / 0.12)
+    elif name == "fall":  # slide whistle going down
+        n = int(0.9 * SR)
+        t = np.arange(n) / SR
+        f = 1800 * 2 ** (-2.2 * t / t[-1]) * (1 + 0.01 * np.sin(2 * np.pi * 6 * t))
+        s = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.minimum(1, t / 0.05) * np.minimum(1, (t[-1] - t) / 0.08) * 0.6
+    elif name == "ding":  # quiz-show "correct" chime, two notes
+        n = int(0.9 * SR)
+        t = np.arange(n) / SR
+        s = np.zeros(n)
+        for m, at in ((84, 0.0), (91, 0.11)):
+            tt = np.clip(t - at, 0, None)
+            s += (t >= at) * (np.sin(2 * np.pi * hz(m) * tt) + 0.25 * np.sin(2 * np.pi * hz(m) * 3 * tt)) * np.exp(-tt / 0.3)
+        s *= 0.5
+    elif name == "boom":  # deep cinematic hit for a big reveal
+        n = int(1.6 * SR)
+        t = np.arange(n) / SR
+        s = np.sin(2 * np.pi * np.cumsum(30 + 70 * np.exp(-t / 0.08)) / SR) * np.exp(-t / 0.6)
+        s += lowpass(rng.standard_normal(n), 900) * np.exp(-t / 0.09) * 0.8
+        s = np.tanh(2.5 * s)
     else:
         raise ValueError(name)
     s = s / (np.abs(s).max() + 1e-9) * 0.8
