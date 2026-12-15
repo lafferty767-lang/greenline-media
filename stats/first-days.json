@@ -1615,6 +1615,32 @@
     }
   },
   {
+    "network": "instagram",
+    "date": "2026-12-10",
+    "video": "50-who-is-in-the-gym.mp4",
+    "hours": 55,
+    "metrics": {
+      "like_count": 0,
+      "comments_count": 0
+    }
+  },
+  {
+    "network": "tiktok",
+    "date": "2026-12-10",
+    "video": "50-who-is-in-the-gym.mp4",
+    "hours": 43,
+    "metrics": {
+      "reactions": 3,
+      "comments": 1,
+      "engagementRate": 1.42,
+      "views": 281,
+      "shares": 0,
+      "reach": 0,
+      "totalTimeWatched": 22.62,
+      "averageTimeWatched": 4.3
+    }
+  },
+  {
     "network": "youtube",
     "date": "2026-12-10",
     "video": "48-zombie-limbo.mp4",
@@ -1642,10 +1668,47 @@
     }
   },
   {
+    "network": "instagram",
+    "date": "2026-12-11",
+    "video": "51-zombie-tower.mp4",
+    "hours": 34,
+    "metrics": {
+      "like_count": 1,
+      "comments_count": 0
+    }
+  },
+  {
     "network": "youtube",
     "date": "2026-12-11",
     "video": "49-rat-king-freed.mp4",
     "hours": 31,
+    "metrics": {
+      "reactions": 0,
+      "comments": 0,
+      "engagementRate": 0,
+      "views": 0
+    }
+  },
+  {
+    "network": "facebook",
+    "date": "2026-12-12",
+    "video": "50-who-is-in-the-gym.mp4",
+    "hours": 51,
+    "metrics": {
+      "reactions": 0,
+      "comments": 0,
+      "engagementRate": 0,
+      "impressions": 243,
+      "reach": 190,
+      "shares": 0,
+      "clicks": 0
+    }
+  },
+  {
+    "network": "youtube",
+    "date": "2026-12-12",
+    "video": "50-who-is-in-the-gym.mp4",
+    "hours": 33,
     "metrics": {
       "reactions": 0,
       "comments": 0,
