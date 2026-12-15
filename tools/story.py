@@ -18,6 +18,12 @@ voice-over, captions and style that don't look AI-made. So every story short has
   tricks     freeze-frame character intros with a name tag, a countdown to make people guess, a boom and
              flash on the reveal, a whoosh on every cut, a punchline, and a question that is easy to answer
   safe zone  all text between y 220 and 1400 and clear of the right-hand buttons
+  music      its own track per video (tools/music.py: quiz, sneaky, sad, phonk or chip, key and hook picked by
+             seed), with the drop landing on the video's big moment. Logan, Dec 15: the old beat was the same in
+             every video and not catchy. Played with the free GeneralUser GS SoundFont; get it once with
+  curl -L -o ~/.cache/sf2/GeneralUser-GS.sf2 \\
+    https://raw.githubusercontent.com/mrbumpy409/GeneralUser-GS/main/GeneralUser-GS.sf2
+  pip install tinysoundfont --no-deps
 
 The voice model files live in ~/.cache/kokoro (KOKORO_DIR). Get them once with:
   pip install kokoro-onnx soundfile librosa
@@ -39,6 +45,7 @@ from PIL import Image, ImageDraw
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+import music  # noqa: E402
 import shorts as S  # noqa: E402
 import sound  # noqa: E402
 
@@ -247,7 +254,7 @@ class Shot:
         return S.faded(np.frombuffer(raw, np.float32).reshape(-1, 2))
 
 
-def duck(voice, others, depth=0.28):
+def duck(voice, others, depth=0.45):
     """Gain curve for the other sounds: down to `depth` while the voice talks, with soft edges."""
     lvl = np.abs(voice).max(axis=1)
     win = int(0.12 * sound.SR)
@@ -256,11 +263,12 @@ def duck(voice, others, depth=0.28):
     return others * (1 - (1 - depth) * talk)[:, None]
 
 
-def story(out, shots, lines, hook=(), tags=(), count=None, beat=("quiz", 0.16), clip_gain=0.6, sfx=(), cap_y=CAP_Y,
+def story(out, shots, lines, hook=(), tags=(), count=None, song=None, clip_gain=0.6, sfx=(), cap_y=CAP_Y,
           hook_until=None):
     """shots: [Shot]; lines: [(output second, text)] for the narrator; hook: text-box lines on frame 1 (kept until
     hook_until, default the whole video); tags: [(text, x, y, from s, to s)] name tags; count: (start s, n) counts
-    n..1 a second apart; sfx: [(name, second, gain)]; cap_y: caption centre (use empty space such as sky)."""
+    n..1 a second apart; song: music.track() arguments plus "gain" (style, drop, seed, bpm, cut, accents);
+    sfx: [(name, second, gain)]; cap_y: caption centre (use empty space such as sky)."""
     T = sum(s.length for s in shots)
     starts = np.cumsum([0] + [s.length for s in shots])[:-1]
     voice_parts, cards = [], []
@@ -317,8 +325,10 @@ def story(out, shots, lines, hook=(), tags=(), count=None, beat=("quiz", 0.16), 
 
     voice = sound.mix(T, voice_parts)
     bed = []
-    if beat:
-        bed.append((0, sound.beat(T, style=beat[0], drop=beat[2] if len(beat) > 2 else None), beat[1]))
+    if song:
+        song = dict(song)
+        gain = song.pop("gain", 0.55)
+        bed.append((0, music.track(song.pop("style"), T, song.pop("drop"), **song), gain))
     for s, t0 in zip(shots, starts):
         if clip_gain:
             bed.append((t0, s.audio(), clip_gain * s.gain))
@@ -352,7 +362,8 @@ STORIES = {
         (2.35, "You have three seconds."),
         (7.5, "Number 54!"),
         (8.65, "Did you spot him? Be honest."),
-    ], hook=["Only 1 of these statues", "is a zombie"], count=(3.45, 3), beat=("quiz", 0.16, 6.9), cap_y=1320),
+    ], hook=["Only 1 of these statues", "is a zombie"], count=(3.45, 3), cap_y=1320,
+        song=dict(style="quiz", drop=7.45, seed=58, bpm=120)),  # 120 bpm: the countdown ticks land on beats
 
     # freeze-frame character intro, setup, launch, a dry pause, the payback, a question
     "59-kevin-seesaw": lambda o: story(o, [
@@ -370,8 +381,10 @@ STORIES = {
         (5.05, "For two whole seconds."),
         (6.75, "Then came payback."),
         (8.2, "Who rides next?"),
-    ], hook=["Kevin wanted to fly"], tags=[("Kevin", 140, 870, 0.15, 1.4)], beat=("hype", 0.13), cap_y=600,
-        sfx=[("boing", 3.15, 0.6), ("fall", 5.5, 0.5), ("boing", 6.4, 0.6), ("thunk", 7.85, 0.6)]),
+    ], hook=["Kevin wanted to fly"], tags=[("Kevin", 140, 870, 0.15, 1.4)], cap_y=600,
+        # the band joins on the launch (3.15 s), stops dead for the "two whole seconds" (crickets), drops on the landing
+        song=dict(style="sneaky", drop=6.4, seed=59, bpm=music.bpm_between(3.15, 6.4, 6), accents=[-6], cut=(4.75, 6.4)),
+        sfx=[("boing", 3.15, 0.6), ("scratch", 4.72, 0.4), ("fall", 5.5, 0.5), ("boing", 6.4, 0.6), ("thunk", 7.85, 0.6)]),
 
     # a boss "sad backstory", ending on his OFF DUTY badge and a question
     "60-mall-cop-story": lambda o: story(o, [
@@ -383,7 +396,9 @@ STORIES = {
         (2.75, "Then the Glo got him."),
         (4.2, "Beat him, and the Glo lets go."),
         (6.5, "Who should we free next?"),
-    ], hook=["The Mall Cop's sad backstory"], hook_until=5.9, beat=("quiz", 0.16, 4.0), sfx=[("reveal", 4.05, 0.35)]),
+    ], hook=["The Mall Cop's sad backstory"], hook_until=5.9, sfx=[("reveal", 4.05, 0.2)],
+        # sad piano, the dark turn on "the Glo got him" (2.86 s), the epic drop on "Beat him" (4.0 s)
+        song=dict(style="sad", drop=4.0, seed=60, bpm=music.bpm_between(2.86, 4.0, 2), accents=[-2])),
 }
 
 
