@@ -224,6 +224,17 @@ def sfx(name):
         s = np.sin(2 * np.pi * np.cumsum(30 + 70 * np.exp(-t / 0.08)) / SR) * np.exp(-t / 0.6)
         s += lowpass(rng.standard_normal(n), 900) * np.exp(-t / 0.09) * 0.8
         s = np.tanh(2.5 * s)
+    elif name == "scratch":  # record-scratch style freeze-frame stop: noise swept up then down
+        n = int(0.32 * SR)
+        t = np.arange(n) / SR
+        noise = rng.standard_normal(n)
+        cut = 600 + 3200 * np.abs(np.sin(2 * np.pi * 3.2 * t))
+        y, acc = np.empty(n), 0.0
+        for i in range(n):
+            a = np.exp(-2 * np.pi * cut[i] / SR)
+            acc = (1 - a) * noise[i] + a * acc
+            y[i] = acc
+        s = highpass(y, 300) * np.minimum(1, t / 0.01) * np.exp(-t / 0.18) * 2
     else:
         raise ValueError(name)
     s = s / (np.abs(s).max() + 1e-9) * 0.8

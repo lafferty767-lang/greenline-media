@@ -1,22 +1,26 @@
 #!/usr/bin/env python3
-"""Story shorts for GREENLINE: a voice, word-by-word captions, zooms and fast cuts (1080x1920, 30 fps).
+"""Story shorts for GREENLINE: a voice-over, captions locked to the voice, zooms and fast cuts (1080x1920, 30 fps).
 
 Usage: python3 tools/story.py OUT_DIR [name ...]
 
-Why this style (Dec 15, 2026): our 6-8 s text-on-gameplay videos stall at 100-450 views. The indie
-game videos that took off had a voice explaining what is happening, a hook in the first second,
-faster edits (shorter shots, sped-up footage) and something to comment on. So every story short has:
+Why this style (Dec 15, 2026): our 6-8 s text-on-gameplay videos stall at 80-460 views. The indie game
+videos that took off had a voice telling you what is happening, a hook in the first second, faster edits
+and something worth commenting on. Logan's notes on the first samples: more engaging, a better
+voice-over, captions and style that don't look AI-made. So every story short has:
 
-  hook       a headline on the first frame and a voice line starting at 0 s
-  voice      a narrator and/or characters, made on this machine with the free Kokoro voice model
-             (Apache 2.0, kokoro-onnx). Nothing is sampled from anyone else.
-  captions   2-3 words at a time, the spoken word lit up, inside the TikTok/Reels safe zone
-             (y 300-1400, clear of the right-hand buttons) so the app's own text never covers them
-  edit       per-shot speed, zoom from/to, a punch-in on each cut, shake and flash on the big moment
-  sound      the clip's own sound and a quiet beat, both turned down while someone talks
+  hook       a native-looking text box (white box, black text, like the apps' own text tool) on frame 1,
+             and the voice starting at 0 s with a curiosity line
+  voice      one narrator voice for the channel (Kokoro "af_heart", its best-rated voice; free, Apache 2.0,
+             made on this machine, not a real person). No pitch tricks: they made the first samples sound fake.
+  captions   1-3 words at a time in heavy Montserrat with a thick outline, the spoken word in Glo green.
+             Word times come from aligning the line with the same words spoken one by one (DTW on MFCCs),
+             so the captions follow the real voice instead of a guess.
+  tricks     freeze-frame character intros with a name tag, a countdown to make people guess, a boom and
+             flash on the reveal, a whoosh on every cut, a punchline, and a question that is easy to answer
+  safe zone  all text between y 220 and 1400 and clear of the right-hand buttons
 
 The voice model files live in ~/.cache/kokoro (KOKORO_DIR). Get them once with:
-  pip install kokoro-onnx soundfile
+  pip install kokoro-onnx soundfile librosa
   curl -L -o ~/.cache/kokoro/kokoro-v1.0.int8.onnx \\
     https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/kokoro-v1.0.int8.onnx
   curl -L -o ~/.cache/kokoro/voices-v1.0.bin \\
@@ -24,13 +28,14 @@ The voice model files live in ~/.cache/kokoro (KOKORO_DIR). Get them once with:
 """
 
 import hashlib
+import json
 import os
 import re
 import subprocess
 import sys
 
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageDraw
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -40,72 +45,89 @@ import sound  # noqa: E402
 W, H, FPS = S.W, S.H, S.FPS
 KOKORO_DIR = os.environ.get("KOKORO_DIR", os.path.expanduser("~/.cache/kokoro"))
 VOICE_CACHE = os.path.expanduser("~/.cache/greenline-voice")
+S.FONTS["Montserrat.ttf"] = "ofl/montserrat/Montserrat%5Bwght%5D.ttf"
 
-# who: (Kokoro voice, speaking speed, pitch). Pitch above 1 makes a small, quick voice; below 1 a big, slow one.
-CAST = {
-    "narrator": ("bm_george", 1.12, 1.0),
-    "kid": ("am_puck", 1.05, 1.32),     # a small zombie (Kevin)
-    "big": ("am_onyx", 1.0, 0.82),      # a big zombie
-    "boss": ("am_fenrir", 1.0, 0.9),
-}
-COLORS = {"narrator": S.WHITE, "kid": S.GREEN, "big": (255, 178, 64, 255), "boss": (255, 178, 64, 255)}
-CAP_X, CAP_Y, CAP_W = 510, 1215, 840  # caption centre and width: inside the safe zone, clear of the right-hand buttons
-HEAD_Y = 330                      # headline centre: below the app's top tabs
-YELLOW = (255, 226, 74, 255)
+NARRATOR = ("af_heart", 1.1)       # Kokoro voice and speaking speed
+CAP_X, CAP_Y, CAP_W = 510, 1180, 820  # caption centre and width: safe zone, clear of the right-hand buttons
+HOOK_Y = 300                       # hook box centre: below the apps' top tabs
+GLO = (150, 255, 70, 255)
 
 _tts = None
 
 
-def tts(text, who):
-    """Speech for one line as stereo float32 at sound.SR, cached on disk."""
-    voice, speed, pitch = CAST[who]
+def _kokoro():
+    global _tts
+    if _tts is None:
+        from kokoro_onnx import Kokoro
+        _tts = Kokoro(os.path.join(KOKORO_DIR, "kokoro-v1.0.int8.onnx"), os.path.join(KOKORO_DIR, "voices-v1.0.bin"))
+    return _tts
+
+
+def _trim(x, sr, thr=0.006):
+    loud = np.nonzero(np.abs(x) > thr)[0]
+    if not len(loud):
+        return x
+    pad = int(0.012 * sr)
+    return x[max(0, loud[0] - pad): loud[-1] + pad]
+
+
+def _speak(text):
+    samples, sr = _kokoro().create(text, voice=NARRATOR[0], speed=NARRATOR[1], lang="en-us")
+    return _trim(np.asarray(samples, np.float32), sr), sr
+
+
+def _align(line, sr, words):
+    """When each word starts and ends in `line`: speak the words one by one, then warp that onto the line."""
+    import librosa
+    hop = int(0.01 * sr)
+    gap = np.zeros(int(0.04 * sr), np.float32)
+    pieces, bounds, pos = [], [], 0
+    for w in words:
+        piece, _ = _speak(re.sub(r"[^\w'-]", "", w) or w)
+        bounds.append((pos, pos + len(piece)))
+        pieces += [piece, gap]
+        pos += len(piece) + len(gap)
+    ref = np.concatenate(pieces)
+
+    def feats(x):
+        return librosa.feature.mfcc(y=x, sr=sr, n_mfcc=20, hop_length=hop, n_fft=int(0.025 * sr))
+
+    A, B = feats(ref), feats(line)
+    _, path = librosa.sequence.dtw(X=A, Y=B, metric="cosine")
+    first = {}
+    for i, j in path[::-1]:
+        first.setdefault(int(i), int(j))
+
+    def when(sample):
+        return first[min(sample // hop, A.shape[1] - 1)] * hop / sr
+
+    out, last = [], 0.0
+    for w, (a, b) in zip(words, bounds):
+        start = max(last, when(a))
+        end = max(start + 0.05, when(b))
+        out.append((w, round(start, 3), round(end, 3)))
+        last = start
+    return out
+
+
+def tts(text):
+    """(stereo float32 at sound.SR, [(word, start s, end s)]) for one narrator line, cached on disk."""
     os.makedirs(VOICE_CACHE, exist_ok=True)
-    key = hashlib.sha1(f"{voice}|{speed}|{pitch}|{text}".encode()).hexdigest()[:16]
-    path = os.path.join(VOICE_CACHE, key + ".wav")
-    if not os.path.exists(path):
-        global _tts
-        if _tts is None:
-            from kokoro_onnx import Kokoro
-            _tts = Kokoro(os.path.join(KOKORO_DIR, "kokoro-v1.0.int8.onnx"), os.path.join(KOKORO_DIR, "voices-v1.0.bin"))
+    key = hashlib.sha1(f"v2|{NARRATOR}|{text}".encode()).hexdigest()[:16]
+    wav, meta = (os.path.join(VOICE_CACHE, key + ext) for ext in (".wav", ".json"))
+    if not (os.path.exists(wav) and os.path.exists(meta)):
         import soundfile as sf
-        samples, sr = _tts.create(text, voice=voice, speed=speed, lang="en-us")
-        raw = path + ".raw.wav"
-        sf.write(raw, samples, sr)
-        af = f"asetrate={int(sr * pitch)},aresample={sound.SR}" if pitch != 1 else f"aresample={sound.SR}"
-        # trim the model's silence at both ends so the words land where the timeline says
-        af += ",silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse"
-        subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", raw, "-af", af, "-ac", "2", path], check=True)
-        os.remove(raw)
-    out = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", path, "-f", "f32le", "-ac", "2", "-ar", str(sound.SR), "-"],
+        line, sr = _speak(text)
+        times = _align(line, sr, text.split())
+        sf.write(wav, line, sr)
+        json.dump(times, open(meta, "w"))
+    out = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", wav, "-f", "f32le", "-ac", "2", "-ar", str(sound.SR), "-"],
                          capture_output=True, check=True).stdout
-    return np.frombuffer(out, np.float32).reshape(-1, 2)
-
-
-def syllables(word):
-    w = re.sub(r"[^a-z]", "", word.lower())
-    if not w:
-        return 1
-    n = len(re.findall(r"[aeiouy]+", w))
-    if w.endswith("e") and n > 1 and not w.endswith("le"):
-        n -= 1
-    return max(1, n) + (1 if re.search(r"\d", word) else 0)
-
-
-def word_times(text, seconds):
-    """Spread a line's words over its audio by syllables (punctuation adds a short pause)."""
-    words = text.split()
-    weights = [syllables(w) + (0.8 if w[-1] in ".,!?" else 0) for w in words]
-    total = sum(weights)
-    t, times = 0.0, []
-    for w, k in zip(words, weights):
-        d = seconds * k / total
-        times.append((w, t, t + d))
-        t += d
-    return times
+    return np.frombuffer(out, np.float32).reshape(-1, 2), [tuple(x) for x in json.load(open(meta))]
 
 
 def chunks(times, most=3):
-    """Group words into caption cards of up to `most` words, breaking after punctuation."""
+    """Caption cards of up to `most` words, breaking after punctuation."""
     out, cur = [], []
     for item in times:
         cur.append(item)
@@ -117,59 +139,87 @@ def chunks(times, most=3):
     return out
 
 
-def caption_card(words, lit, color, size=92):
-    """One caption card: the words side by side, the spoken one in yellow and a little bigger."""
-    sprites = []
-    for i, w in enumerate(words):
-        txt = w.upper()
-        sprites.append(S.label(txt, size + (8 if i == lit else 0), YELLOW if i == lit else color, max_w=CAP_W))
-    gap, pad = 22, 34
-    width = sum(sp.width - 2 * pad for sp in sprites) + gap * (len(sprites) - 1)
-    scale = min(1.0, CAP_W / max(1, width))
-    hgt = max(sp.height for sp in sprites)
-    card = Image.new("RGBA", (int(width + 2 * pad), hgt))
-    x = pad
-    for sp in sprites:
-        card.alpha_composite(sp, (int(x - pad), (hgt - sp.height) // 2))
-        x += sp.width - 2 * pad + gap
-    if scale < 1:
-        card = card.resize((int(card.width * scale), int(card.height * scale)), Image.LANCZOS)
-    return card
+def caption(words, lit, size=92):
+    """A caption card: heavy white words with a thick black outline and a hard shadow; the spoken word in green."""
+    txt = [w.upper() for w in words]
+    while True:
+        f = S.font("Montserrat.ttf", size, "Black")
+        space = f.getlength(" ") + max(6, size // 8) * 1.2  # the outline eats into the gap
+        widths = [f.getlength(w) for w in txt]
+        total = sum(widths) + space * (len(txt) - 1)
+        if total <= CAP_W or size <= 44:
+            break
+        size -= 4
+    stroke = max(6, size // 8)
+    asc, desc = f.getmetrics()
+    img = Image.new("RGBA", (int(total + 2 * stroke + 20), asc + desc + 2 * stroke + 20))
+    d = ImageDraw.Draw(img)
+    for layer in ("shadow", "text"):
+        x = stroke + 10
+        for i, (w, wd) in enumerate(zip(txt, widths)):
+            if layer == "shadow":
+                d.text((x, stroke + 9), w, font=f, fill=(0, 0, 0, 150), stroke_width=stroke, stroke_fill=(0, 0, 0, 150))
+            else:
+                d.text((x, stroke + 2), w, font=f, fill=GLO if i == lit else S.WHITE, stroke_width=stroke, stroke_fill=S.INK)
+            x += wd + space
+    return img
+
+
+def text_box(lines, size=66, weight="ExtraBold"):
+    """Text in white rounded boxes, one per line, like the apps' own text tool (sentence case reads as human)."""
+    f = S.font("Montserrat.ttf", size, weight)
+    asc, desc = f.getmetrics()
+    lh, padx, pady = asc + desc, 26, 12
+    widths = [f.getlength(t) for t in lines]
+    img = Image.new("RGBA", (int(max(widths) + 2 * padx + 8), len(lines) * (lh + 2 * pady) + 8))
+    d = ImageDraw.Draw(img)
+    y = 4
+    for t, w in zip(lines, widths):
+        x = (img.width - w) / 2
+        d.rounded_rectangle((x - padx, y, x + w + padx, y + lh + 2 * pady), radius=18, fill=(255, 255, 255, 255))
+        d.text((x, y + pady), t, font=f, fill=(12, 12, 14, 255))
+        y += lh + 2 * pady - 2
+    return img
+
+
+def name_tag(text):
+    """A small text box with a pointer under it, for freeze-frame character intros."""
+    box = text_box([text], size=62)
+    img = Image.new("RGBA", (box.width, box.height + 26))
+    img.alpha_composite(box)
+    cx = img.width // 2
+    ImageDraw.Draw(img).polygon([(cx - 20, box.height - 6), (cx + 20, box.height - 6), (cx, box.height + 22)],
+                                fill=(255, 255, 255, 255))
+    return img
 
 
 class Shot:
-    """A piece of a clip: src from clip second s0 for `length` output seconds at `speed`, zooming z0 -> z1
-    around (cx, cy) in clip pixels. punch: a quick push-in on the cut; hit: output second of a big moment
-    (flash + shake + boom); wide: show a 16:9 clip whole."""
+    """A piece of a clip: src from clip second s0 for `length` output seconds at `speed` (0 = freeze frame),
+    zooming z0 -> z1 around (cx, cy) in clip pixels. punch: a quick push-in on the cut; hit: output second of
+    a big moment (flash + shake + boom)."""
 
-    def __init__(self, src, s0, length, speed=1.0, z0=1.0, z1=None, cx=540, cy=960, punch=True, hit=None, wide=False,
-                 gain=1.0):
+    def __init__(self, src, s0, length, speed=1.0, z0=1.0, z1=None, cx=540, cy=960, punch=True, hit=None, gain=1.0):
         self.src, self.s0, self.length, self.speed = src, s0, length, speed
         self.z0, self.z1 = z0, (z0 if z1 is None else z1)
-        self.cx, self.cy, self.punch, self.hit, self.wide, self.gain = cx, cy, punch, hit, wide, gain
+        self.cx, self.cy, self.punch, self.hit, self.gain = cx, cy, punch, hit, gain
         self.frames = None
 
     def load(self):
         if self.frames is None:
-            box, size = ((0, 0, 1920, 1080), (W, S.WIDE_H)) if self.wide else ((0, 0, 1080, 1920), (W, H))
-            self.frames = S.Clip(self.src, self.s0, self.s0 + self.length * self.speed + 0.15, box, size, fps=FPS)
+            self.frames = S.Clip(self.src, self.s0, self.s0 + self.length * self.speed + 0.15, (0, 0, 1080, 1920), (W, H), fps=FPS)
         return self.frames
 
     def unload(self):
         self.frames = None
 
     def frame(self, u):
-        """Output frame at u seconds into the shot."""
         img = self.load().at(u * self.speed)
-        if self.wide:
-            img = S.wide_canvas(img)
-        k = u / max(1e-6, self.length)
-        z = self.z0 + (self.z1 - self.z0) * S.smooth(k)
+        z = self.z0 + (self.z1 - self.z0) * S.smooth(u / max(1e-6, self.length))
         if self.punch:
-            z *= 1 + 0.07 * S.decay(u, 0, 0.25)
+            z *= 1 + 0.06 * S.decay(u, 0, 0.22)
         dx = dy = 0.0
         if self.hit is not None and u >= self.hit:
-            a = 26 * S.decay(u, self.hit, 0.35)
+            a = 24 * S.decay(u, self.hit, 0.35)
             dx, dy = a * np.sin(u * 91), a * np.cos(u * 77)
             z *= 1 + 0.06 * S.decay(u, self.hit, 0.4)
         if z > 1.001 or dx or dy:
@@ -178,11 +228,12 @@ class Shot:
             y = min(max(self.cy - ch / 2 + dy, 0), H - ch)
             img = img.resize((W, H), Image.BILINEAR, box=(x, y, x + cw, y + ch))
         if self.hit is not None and u >= self.hit:
-            img = S.flash(img, 0.75 * S.decay(u, self.hit, 0.18))
+            img = S.flash(img, 0.7 * S.decay(u, self.hit, 0.18))
         return img
 
     def audio(self):
-        path = os.path.join(S.ROOT, self.src)
+        if self.speed <= 0:
+            return np.zeros((int(self.length * sound.SR), 2), np.float32)
         af = f"aresample={sound.SR}"
         if self.speed != 1:  # atempo takes 0.5-2.0 per step, so chain it for slower or faster
             k, steps = self.speed, []
@@ -191,11 +242,12 @@ class Shot:
                 k /= steps[-1]
             af = ",".join(f"atempo={x:.4f}" for x in steps + [k]) + "," + af
         raw = subprocess.run(["ffmpeg", "-loglevel", "error", "-ss", f"{self.s0:.3f}", "-t", f"{self.length * self.speed:.3f}",
-                              "-i", path, "-vn", "-af", af, "-ac", "2", "-f", "f32le", "-"], capture_output=True, check=True).stdout
+                              "-i", os.path.join(S.ROOT, self.src), "-vn", "-af", af, "-ac", "2", "-f", "f32le", "-"],
+                             capture_output=True, check=True).stdout
         return S.faded(np.frombuffer(raw, np.float32).reshape(-1, 2))
 
 
-def duck(voice, others, depth=0.3):
+def duck(voice, others, depth=0.28):
     """Gain curve for the other sounds: down to `depth` while the voice talks, with soft edges."""
     lvl = np.abs(voice).max(axis=1)
     win = int(0.12 * sound.SR)
@@ -204,40 +256,40 @@ def duck(voice, others, depth=0.3):
     return others * (1 - (1 - depth) * talk)[:, None]
 
 
-def story(out, shots, lines, head=(), count=None, beat=("quiz", 0.22), clip_gain=0.65, sfx=(), cap_y=CAP_Y):
-    """shots: [Shot]; lines: [(output second, who, text)]; head: headline lines [(text, size, color)] shown all the
-    way through; count: (start s, n) shows n, n-1 ... 1 a second apart above the action; sfx: [(name, second, gain)];
-    cap_y: caption centre (put it where the clip has empty space, e.g. the sky)."""
+def story(out, shots, lines, hook=(), tags=(), count=None, beat=("quiz", 0.16), clip_gain=0.6, sfx=(), cap_y=CAP_Y,
+          hook_until=None):
+    """shots: [Shot]; lines: [(output second, text)] for the narrator; hook: text-box lines on frame 1 (kept until
+    hook_until, default the whole video); tags: [(text, x, y, from s, to s)] name tags; count: (start s, n) counts
+    n..1 a second apart; sfx: [(name, second, gain)]; cap_y: caption centre (use empty space such as sky)."""
     T = sum(s.length for s in shots)
     starts = np.cumsum([0] + [s.length for s in shots])[:-1]
-    # voice track and caption cards
     voice_parts, cards = [], []
-    for at, who, text in lines:
-        v = tts(text, who)
+    for at, text in lines:
+        v, times = tts(text)
+        if at + len(v) / sound.SR > T + 0.05:
+            print(f"warning: '{text}' runs past the end ({at + len(v) / sound.SR:.2f} s > {T:.2f} s)")
         voice_parts.append((at, v, 1.0))
-        for group in chunks(word_times(text, len(v) / sound.SR)):
-            cards.append((at + group[0][1], at + group[-1][2], who, [w for w, _, _ in group],
-                          [(at + a, at + b) for _, a, b in group]))
-    for k in range(len(cards) - 1):  # hold each card until the next one, unless there is a long gap
-        a, b, who, words, wt = cards[k]
-        nxt = cards[k + 1][0]
-        cards[k] = (a, min(nxt, b + 0.6), who, words, wt)
+        for group in chunks(times):
+            cards.append([at + group[0][1], at + group[-1][2] + 0.35, [w for w, _, _ in group],
+                          [(at + a, at + b) for _, a, b in group]])
+    for k in range(len(cards) - 1):
+        cards[k][1] = min(cards[k][1], cards[k + 1][0])
     if cards:
-        a, b, who, words, wt = cards[-1]
-        cards[-1] = (a, max(b + 0.6, T), who, words, wt)
-    card_cache = {}
+        cards[-1][1] = max(cards[-1][1], T)
+    cache = {}
 
     def card_at(t):
-        for a, b, who, words, wt in cards:
-            if a - 0.03 <= t < b:
-                lit = next((i for i, (x, y) in enumerate(wt) if x - 0.03 <= t < y), -1)
-                key = (tuple(words), lit, who)
-                if key not in card_cache:
-                    card_cache[key] = caption_card(words, lit, COLORS[who])
-                return card_cache[key], a
+        for a, b, words, wt in cards:
+            if a - 0.04 <= t < b:
+                lit = max([i for i, (x, _) in enumerate(wt) if x - 0.04 <= t] or [0])
+                key = (tuple(words), lit)
+                if key not in cache:
+                    cache[key] = caption(words, lit)
+                return cache[key], a
         return None, None
 
-    head_spr = [S.label(txt, size, col, glow=S.GLOW_G if col == S.GREEN else None, max_w=W - 140) for txt, size, col in head]
+    hook_spr = text_box(list(hook)) if hook else None
+    tag_spr = [(name_tag(txt), x, y, a, b) for txt, x, y, a, b in tags]
     count_spr = {}
 
     def draw(t):
@@ -246,27 +298,21 @@ def story(out, shots, lines, head=(), count=None, beat=("quiz", 0.22), clip_gain
             if abs(j - i) > 1:
                 s.unload()
         c = shots[i].frame(t - starts[i])
-        if head_spr:
-            hh = sum(sp.height - 60 for sp in head_spr)
-            y = HEAD_Y - hh / 2
-            plate = Image.new("RGBA", (W, H))
-            from PIL import ImageDraw
-            ImageDraw.Draw(plate).rounded_rectangle((70, y - 24, W - 70, y + hh + 24), radius=28, fill=(6, 10, 14, 185))
-            c.alpha_composite(plate)
-            for sp in head_spr:
-                h = sp.height - 60
-                S.put(c, sp, W / 2, y + h / 2)
-                y += h
+        if hook_spr is not None and (hook_until is None or t < hook_until):
+            S.put(c, hook_spr, W / 2, HOOK_Y, S.pop(t, 0, 0.14) if t > 0.02 else 1.0)
+        for spr, x, y, a, b in tag_spr:
+            if a <= t < b:
+                S.put(c, spr, x, y, S.pop(t, a, 0.14))
         if count:
             c0, n = count
             if c0 <= t < c0 + n:
                 k = n - int(t - c0)
                 if k not in count_spr:
-                    count_spr[k] = S.label(str(k), 200, S.WHITE, glow=S.GLOW_G)
-                S.put(c, count_spr[k], W / 2, 610, S.pop(t, c0 + (n - k), 0.16) * (1.0 - 0.15 * ((t - c0) % 1)))
+                    count_spr[k] = caption([str(k)], 0, size=230)
+                S.put(c, count_spr[k], W / 2, 640, S.pop(t, c0 + (n - k), 0.14) * (1.0 - 0.12 * ((t - c0) % 1)))
         spr, since = card_at(t)
         if spr is not None:
-            S.put(c, spr, CAP_X, cap_y, S.pop(t, since, 0.12) if t > 0.05 else 1.0)
+            S.put(c, spr, CAP_X, cap_y, 0.88 + 0.12 * S.pop(t, since, 0.1) if t > 0.05 else 1.0)
         return c
 
     voice = sound.mix(T, voice_parts)
@@ -276,64 +322,68 @@ def story(out, shots, lines, head=(), count=None, beat=("quiz", 0.22), clip_gain
     for s, t0 in zip(shots, starts):
         if clip_gain:
             bed.append((t0, s.audio(), clip_gain * s.gain))
-        if t0 > 0:
-            bed.append((t0, S.sfx("whoosh"), 0.22))
+        if t0 > 0 and s.speed > 0:
+            bed.append((t0, S.sfx("whoosh"), 0.2))
+        if s.speed == 0:
+            bed.append((t0, S.sfx("scratch"), 0.45))
         if s.hit is not None:
             bed.append((t0 + s.hit, S.sfx("boom"), 0.7))
     for name, at, gain in sfx:
         bed.append((at, S.sfx(name), gain))
     if count:
         for k in range(count[1]):
-            bed.append((count[0] + k, S.sfx("tick"), 0.5))
-    audio = duck(voice, sound.mix(T, bed)) + voice * 1.15
+            bed.append((count[0] + k, S.sfx("tick"), 0.55))
+    audio = duck(voice, sound.mix(T, bed)) + voice * 1.2
     return S.render(out, T, draw, audio)
 
 
 V6 = "greenline_v6_9x16_{}.mp4"
+STATUES, SEESAW, MALLCOP = V6.format("reveal_statues"), V6.format("gag_seesaw"), V6.format("boss_mall_cop")
 
 STORIES = {
-    # spot-the-zombie quiz with a countdown, then the statue wakes up
+    # spot-the-zombie quiz: a curiosity line, 3 seconds to look, the statue wakes up, an honest-answer question
     "58-statue-54": lambda o: story(o, [
-        Shot(V6.format("reveal_statues"), 0.0, 3.0, speed=0.6, z0=1.0, z1=1.12, cy=900, punch=False),
-        Shot(V6.format("reveal_statues"), 1.8, 1.1, speed=1.6, z0=1.0, z1=1.1, cy=900),
-        Shot(V6.format("reveal_statues"), 4.4, 2.2, speed=1.0, z0=1.15, z1=1.3, cx=560, cy=900, hit=0.75),
-        Shot(V6.format("reveal_statues"), 6.6, 1.4, speed=0.8, z0=1.35, z1=1.45, cx=560, cy=860),
+        Shot(STATUES, 0.5, 6.0, speed=0, z0=1.0, z1=1.18, cy=1000, punch=False),
+        Shot(STATUES, 1.8, 0.9, speed=1.7, z0=1.0, z1=1.1, cy=900),
+        Shot(STATUES, 4.6, 1.9, speed=1.0, z0=1.15, z1=1.3, cx=560, cy=900, hit=0.55),
+        Shot(STATUES, 6.5, 1.5, speed=0.8, z0=1.35, z1=1.45, cx=560, cy=860),
     ], [
-        (0.05, "narrator", "One of these statues isn't stone."),
-        (2.2, "narrator", "Can you spot it?"),
-        (4.85, "narrator", "Number 54!"),
-        (6.25, "narrator", "Did you get it?"),
-    ], head=[("ONE STATUE", 74, S.WHITE), ("IS A ZOMBIE", 84, S.GREEN)], count=(1.0, 3), beat=("quiz", 0.2, 4.1)),
+        (0.05, "Only one of these statues is a zombie."),
+        (2.35, "You have three seconds."),
+        (7.5, "Number 54!"),
+        (8.65, "Did you spot him? Be honest."),
+    ], hook=["Only 1 of these statues", "is a zombie"], count=(3.45, 3), beat=("quiz", 0.16, 6.9), cap_y=1320),
 
-    # a slapstick skit with two zombie voices and a narrator
+    # freeze-frame character intro, setup, launch, a dry pause, the payback, a question
     "59-kevin-seesaw": lambda o: story(o, [
-        Shot(V6.format("gag_seesaw"), 0.0, 1.75, z0=1.3, z1=1.2, cx=450, cy=1020, punch=False),
-        Shot(V6.format("gag_seesaw"), 1.75, 1.55, z0=1.0, z1=1.0),
-        Shot(V6.format("gag_seesaw"), 3.3, 1.5, z0=1.2, z1=1.2, cx=560, cy=1020),
-        Shot(V6.format("gag_seesaw"), 4.8, 1.8, z0=1.0, z1=1.1, cy=1080),
-        Shot(V6.format("gag_seesaw"), 6.6, 1.4, z0=1.35, z1=1.45, cx=560, cy=1080),
+        Shot(SEESAW, 0.0, 1.4, speed=0, z0=1.55, z1=1.65, cx=260, cy=1180, punch=False),
+        Shot(SEESAW, 0.0, 1.75, z0=1.25, z1=1.2, cx=450, cy=1020),
+        Shot(SEESAW, 1.75, 1.55),
+        Shot(SEESAW, 3.3, 1.5, z0=1.2, z1=1.2, cx=560, cy=1020),
+        Shot(SEESAW, 4.8, 1.8, z0=1.0, z1=1.1, cy=1080),
+        Shot(SEESAW, 6.6, 1.4, z0=1.35, z1=1.45, cx=560, cy=1080),
     ], [
-        (0.05, "kid", "Okay! I'm ready!"),
-        (1.05, "big", "Here I come!"),
-        (2.05, "kid", "Wheeeee!"),
-        (3.35, "narrator", "Kevin did not come back."),
-        (4.95, "big", "Whoa whoa whoa!"),
-        (6.75, "kid", "Now we're even."),
-    ], head=[("KEVIN VS", 74, S.WHITE), ("THE SEESAW", 84, S.GREEN)], beat=("hype", 0.16), cap_y=600,
-        sfx=[("boing", 1.75, 0.6), ("fall", 4.0, 0.5), ("boing", 5.0, 0.6), ("thunk", 6.45, 0.6)]),
+        (0.1, "This is Kevin."),
+        (1.45, "Kevin wanted to fly."),
+        (2.6, "So Gary helped."),
+        (3.5, "Kevin did not come back."),
+        (5.05, "For two whole seconds."),
+        (6.75, "Then came payback."),
+        (8.2, "Who rides next?"),
+    ], hook=["Kevin wanted to fly"], tags=[("Kevin", 140, 870, 0.15, 1.4)], beat=("hype", 0.13), cap_y=600,
+        sfx=[("boing", 3.15, 0.6), ("fall", 5.5, 0.5), ("boing", 6.4, 0.6), ("thunk", 7.85, 0.6)]),
 
-    # a boss "sad backstory" told by the narrator, ending on the boss's ID badge
+    # a boss "sad backstory", ending on his OFF DUTY badge and a question
     "60-mall-cop-story": lambda o: story(o, [
-        Shot(V6.format("boss_mall_cop"), 1.0, 4.0, speed=0.7, z0=1.12, z1=1.0, cy=900, punch=False, hit=2.86),
-        Shot(V6.format("boss_mall_cop"), 3.9, 2.1, speed=1.0, z0=1.0, z1=1.2, cx=540, cy=960),
-        Shot(V6.format("boss_mall_cop"), 6.0, 2.35, speed=0.85, z0=1.0, z1=1.12, cx=540, cy=900),
+        Shot(MALLCOP, 1.0, 4.0, speed=0.7, z0=1.12, z1=1.0, cy=900, punch=False, hit=2.86),
+        Shot(MALLCOP, 3.9, 2.1, speed=1.0, z0=1.0, z1=1.2, cx=540, cy=960),
+        Shot(MALLCOP, 6.0, 2.3, speed=0.87, z0=1.0, z1=1.12, cx=540, cy=900),
     ], [
-        (0.05, "narrator", "He guarded the Mega Mall for twenty years."),
-        (2.75, "narrator", "Then the Glo got him."),
-        (4.25, "narrator", "Beat him, and the Glo lets go."),
-        (6.3, "narrator", "Who should we free next?"),
-    ], head=[("THE MALL COP'S", 80, S.WHITE), ("SAD BACKSTORY", 80, S.GREEN)], beat=("quiz", 0.2, 4.0),
-        sfx=[("reveal", 4.05, 0.4)]),
+        (0.05, "He guarded the Mega Mall for twenty years."),
+        (2.75, "Then the Glo got him."),
+        (4.2, "Beat him, and the Glo lets go."),
+        (6.5, "Who should we free next?"),
+    ], hook=["The Mall Cop's sad backstory"], hook_until=5.9, beat=("quiz", 0.16, 4.0), sfx=[("reveal", 4.05, 0.35)]),
 }
 
 
