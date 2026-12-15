@@ -182,5 +182,26 @@
     "detail": "One real run: a wave of zombies, then the Foreman boss fight.",
     "tag": "iphone",
     "yt_title": "Our zombie game on a real iPhone 📱"
+  },
+  "58-statue-54.mp4": {
+    "hook": "One of these statues is a zombie 👀",
+    "ask": "Did you spot him before the countdown ended?",
+    "detail": "Number 54 was standing there the whole time.",
+    "tag": "zombies",
+    "yt_title": "One of these statues is a zombie 👀"
+  },
+  "59-kevin-seesaw.mp4": {
+    "hook": "Kevin vs the seesaw 🚀",
+    "ask": "Who should ride next?",
+    "detail": "Two zombies, one seesaw, and Kevin gets his payback.",
+    "tag": "funny",
+    "yt_title": "Kevin vs the seesaw 🚀"
+  },
+  "60-mall-cop-story.mp4": {
+    "hook": "The Mall Cop's sad backstory 😢",
+    "ask": "Who should we free next?",
+    "detail": "He guarded the Mega Mall for twenty years, then the Glo got him. Beat him and the Glo lets go.",
+    "tag": "bossfight",
+    "yt_title": "The Mall Cop's sad backstory 😢"
   }
 }

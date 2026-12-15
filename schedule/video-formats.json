@@ -9,7 +9,10 @@
     "dance": "Zombies or bosses dancing",
     "feature-tour": "A tour of a place or feature (teaser, hideout, city flyover, before/now)",
     "predict": "Guess what happens before it happens (will it fall?), then the answer",
-    "real-phone": "The game as it looks on a real phone, HUD and all (Logan's own screen recording)"
+    "real-phone": "The game as it looks on a real phone, HUD and all (Logan's own screen recording)",
+    "story-quiz": "New story style (Dec 15): voice + word-by-word captions on a guess-before-the-reveal quiz",
+    "story-skit": "New story style (Dec 15): zombie characters with voices in a short slapstick skit",
+    "story-boss": "New story style (Dec 15): a narrator tells a boss's backstory, then the Glo lets go"
   },
   "videos": {
     "01-teaser.mp4": {
@@ -239,6 +242,18 @@
     "57-real-iphone.mp4": {
       "format": "real-phone",
       "seconds": 9.0
+    },
+    "58-statue-54.mp4": {
+      "format": "story-quiz",
+      "seconds": 7.7
+    },
+    "59-kevin-seesaw.mp4": {
+      "format": "story-skit",
+      "seconds": 8.0
+    },
+    "60-mall-cop-story.mp4": {
+      "format": "story-boss",
+      "seconds": 8.4
     }
   }
 }
