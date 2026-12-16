@@ -1358,5 +1358,35 @@
     "status": "sent",
     "scheduling": "automatic",
     "link": "https://facebook.com/1405412902654023_122118406629540488"
+  },
+  {
+    "network": "tiktok",
+    "date": "2026-12-13",
+    "video": "videos/52-glo-bro-freed.mp4",
+    "posted_on": "2026-12-15",
+    "post_id": "6b21f34511a78920f85cd20d",
+    "status": "scheduled",
+    "scheduling": "automatic",
+    "due_at": "2026-12-16T03:00:00+00:00"
+  },
+  {
+    "network": "youtube",
+    "date": "2026-12-15",
+    "video": "videos/52-glo-bro-freed.mp4",
+    "posted_on": "2026-12-15",
+    "post_id": "6b21f346ff6a69206462f951",
+    "status": "error",
+    "scheduling": "automatic",
+    "error": "The daily posting limit for this channel has been reached! Please try reducing the amount of times per day in your schedule and try again later. (https://support.buffer.com/articles/daily-posting-limits-kJ0JtpsdvD?utm_source=buffer&utm_medium=error-message-link&utm_campaign=error-message)"
+  },
+  {
+    "network": "facebook",
+    "date": "2026-12-15",
+    "video": "videos/52-glo-bro-freed.mp4",
+    "posted_on": "2026-12-15",
+    "post_id": "6b21f3473bd148c2c9a13e37",
+    "status": "sent",
+    "scheduling": "automatic",
+    "link": "https://facebook.com/1405412902654023_122118649773540488"
   }
 ]
