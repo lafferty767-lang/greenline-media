@@ -1678,6 +1678,22 @@
     }
   },
   {
+    "network": "tiktok",
+    "date": "2026-12-11",
+    "video": "51-zombie-tower.mp4",
+    "hours": 42,
+    "metrics": {
+      "reactions": 1,
+      "comments": 0,
+      "engagementRate": 0.96,
+      "views": 104,
+      "shares": 0,
+      "reach": 0,
+      "totalTimeWatched": 8.55,
+      "averageTimeWatched": 3.83
+    }
+  },
+  {
     "network": "youtube",
     "date": "2026-12-11",
     "video": "49-rat-king-freed.mp4",
@@ -1709,6 +1725,33 @@
     "date": "2026-12-12",
     "video": "50-who-is-in-the-gym.mp4",
     "hours": 33,
+    "metrics": {
+      "reactions": 0,
+      "comments": 0,
+      "engagementRate": 0,
+      "views": 0
+    }
+  },
+  {
+    "network": "facebook",
+    "date": "2026-12-13",
+    "video": "51-zombie-tower.mp4",
+    "hours": 50,
+    "metrics": {
+      "reactions": 1,
+      "comments": 0,
+      "engagementRate": 0.42,
+      "impressions": 239,
+      "reach": 196,
+      "shares": 0,
+      "clicks": 0
+    }
+  },
+  {
+    "network": "youtube",
+    "date": "2026-12-13",
+    "video": "51-zombie-tower.mp4",
+    "hours": 36,
     "metrics": {
       "reactions": 0,
       "comments": 0,
