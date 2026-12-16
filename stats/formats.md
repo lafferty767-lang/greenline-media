@@ -8,14 +8,14 @@ Updated Dec 16, 2026. Made by poster/stats.py every morning from stats/latest.js
 
 | Format | Posts | Views, first 2 days | Views so far | Watched | Likes | Comments | Shares | Best video |
 | --- | --: | --: | --: | --: | --: | --: | --: | --- |
-| boss-story | 5 | 244 | 272 | 59% | 2 | 3 | 0 | 07-rat-king |
-| guess-reveal | 11 | 223 | 302 | 67% | 2 | 3 | 0 | 33-secret-room |
+| boss-story | 6 | 244 | 260 | 59% | 2 | 3 | 0 | 07-rat-king |
+| guess-reveal | 11 | 223 | 302 | 66% | 2 | 3 | 0 | 33-secret-room |
 | vote-pick | 7 | 204 | 217 | 51% | 1 | 1 | 0 | 39-pick-your-class |
 | funny | 8 | 198 | 218 | 64% | 2 | 1 | 0 | 38-we-broke-our-zombies |
 | feature-tour | 3 | 171 | 219 | 40% | 3 | 0 | 0 | 06-city-tour |
 | gameplay-moment | 3 | 166 | 166 | 34% | 0 | 0 | 0 | 10-eleven-kills |
 | dance | 2 | 111 | 114 | 29% | 0 | 0 | 0 | 25-glo-disco |
-| predict | 1 | 104 | 104 | 58% | 1 | 0 | 0 | 51-zombie-tower |
+| predict | 1 | 104 | 106 | 59% | 1 | 0 | 0 | 51-zombie-tower |
 
 ## Facebook
 
