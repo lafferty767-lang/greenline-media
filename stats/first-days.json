@@ -1758,6 +1758,32 @@
     }
   },
   {
+    "network": "instagram",
+    "date": "2026-12-13",
+    "video": "52-glo-bro-freed.mp4",
+    "hours": 41,
+    "metrics": {
+      "like_count": 0,
+      "comments_count": 0
+    }
+  },
+  {
+    "network": "tiktok",
+    "date": "2026-12-13",
+    "video": "52-glo-bro-freed.mp4",
+    "hours": 40,
+    "metrics": {
+      "reactions": 1,
+      "comments": 0,
+      "engagementRate": 0.5,
+      "views": 201,
+      "shares": 0,
+      "reach": 0,
+      "totalTimeWatched": 15.7,
+      "averageTimeWatched": 3.93
+    }
+  },
+  {
     "network": "youtube",
     "date": "2026-12-13",
     "video": "51-zombie-tower.mp4",
