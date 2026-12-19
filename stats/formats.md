@@ -1,6 +1,6 @@
 # Which videos get reach
 
-Updated Dec 18, 2026. Made by poster/stats.py every morning from stats/latest.json, stats/first-days.json and schedule/video-formats.json.
+Updated Dec 19, 2026. Made by poster/stats.py every morning from stats/latest.json, stats/first-days.json and schedule/video-formats.json.
 
 **How to read it.** *First 2 days* is each post's views 1.5 to 4 days after it went out, the fairest way to compare videos of different ages. *So far* is all views up to today. *Watched* is the average watch time as a share of the video's length (over 100% means people watched it again). Pick next week's videos so about 4 in 5 use the top formats and 1 in 5 tries something new. Signups per video can't be shown yet: that needs the signup form's answers sheet.
 
@@ -8,12 +8,12 @@ Updated Dec 18, 2026. Made by poster/stats.py every morning from stats/latest.js
 
 | Format | Posts | Views, first 2 days | Views so far | Watched | Likes | Comments | Shares | Best video |
 | --- | --: | --: | --: | --: | --: | --: | --: | --- |
-| boss-story | 7 | 233 | 261 | 62% | 2 | 3 | 0 | 07-rat-king |
-| guess-reveal | 11 | 223 | 306 | 66% | 2 | 3 | 0 | 33-secret-room |
+| boss-story | 7 | 231 | 264 | 62% | 2 | 3 | 0 | 07-rat-king |
+| guess-reveal | 11 | 223 | 307 | 65% | 2 | 3 | 0 | 33-secret-room |
 | funny | 8 | 198 | 218 | 62% | 2 | 1 | 0 | 38-we-broke-our-zombies |
-| vote-pick | 8 | 183 | 199 | 51% | 1 | 1 | 0 | 39-pick-your-class |
+| vote-pick | 9 | 183 | 200 | 51% | 1 | 1 | 0 | 39-pick-your-class |
 | feature-tour | 3 | 171 | 219 | 40% | 3 | 0 | 0 | 06-city-tour |
-| gameplay-moment | 3 | 166 | 166 | 34% | 0 | 0 | 0 | 10-eleven-kills |
+| gameplay-moment | 3 | 166 | 167 | 34% | 0 | 0 | 0 | 10-eleven-kills |
 | dance | 2 | 111 | 114 | 29% | 0 | 0 | 0 | 25-glo-disco |
 | predict | 1 | 104 | 107 | 59% | 1 | 0 | 0 | 51-zombie-tower |
 
@@ -21,10 +21,10 @@ Updated Dec 18, 2026. Made by poster/stats.py every morning from stats/latest.js
 
 | Format | Posts | Views, first 2 days | Views so far | Watched | Likes | Comments | Shares | Best video |
 | --- | --: | --: | --: | --: | --: | --: | --: | --- |
+| vote-pick | 9 | 252 | 198 | - | 1 | 0 | 0 | 53-level-1-vs-max-smg |
 | gameplay-moment | 3 | 252 | 219 | - | 1 | 0 | 0 | 35-medic-save |
-| vote-pick | 8 | 240 | 222 | - | 1 | 0 | 0 | 53-level-1-vs-max-smg |
 | predict | 1 | 239 | 240 | - | 1 | 0 | 0 | 51-zombie-tower |
-| boss-story | 7 | 230 | 198 | - | 0 | 0 | 0 | 52-glo-bro-freed |
+| boss-story | 7 | 230 | 229 | - | 0 | 0 | 0 | 52-glo-bro-freed |
 | funny | 8 | 217 | 225 | - | 1 | 0 | 0 | 46-zombie-bowling |
 | guess-reveal | 11 | 196 | 214 | - | 0 | 0 | 0 | 40-guess-the-coach |
 | dance | 2 | 166 | 172 | - | 1 | 0 | 0 | 26-boss-dance-off |
@@ -37,7 +37,7 @@ Updated Dec 18, 2026. Made by poster/stats.py every morning from stats/latest.js
 | predict | 1 | - | - | - | 1 | 0 | 0 | 51-zombie-tower |
 | funny | 8 | - | - | - | 1 | 0 | 0 | 48-zombie-limbo |
 | boss-story | 9 | - | - | - | 0 | 0 | 0 | 54-ice-cream-man-freed |
-| vote-pick | 8 | - | - | - | 0 | 0 | 0 | 19-ice-cream-or-mall-cop |
+| vote-pick | 9 | - | - | - | 0 | 0 | 0 | 19-ice-cream-or-mall-cop |
 | guess-reveal | 11 | - | - | - | 0 | 0 | 0 | 37-who-is-hiding |
 | feature-tour | 5 | - | - | - | 0 | 0 | 0 | 01-teaser |
 | gameplay-moment | 4 | - | - | - | 0 | 0 | 0 | 03-one-grenade |
