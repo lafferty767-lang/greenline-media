@@ -254,6 +254,30 @@
     "60-mall-cop-story.mp4": {
       "format": "story-boss",
       "seconds": 8.4
+    },
+    "61-locker-disguise.mp4": {
+      "format": "story-skit",
+      "seconds": 9.7
+    },
+    "62-dr-verde-story.mp4": {
+      "format": "story-boss",
+      "seconds": 8.3
+    },
+    "63-dave-crowd.mp4": {
+      "format": "story-quiz",
+      "seconds": 9.7
+    },
+    "64-scrap-titan-story.mp4": {
+      "format": "story-boss",
+      "seconds": 8.3
+    },
+    "65-zombie-dominoes.mp4": {
+      "format": "story-skit",
+      "seconds": 9.7
+    },
+    "66-ron-jump-rope.mp4": {
+      "format": "story-skit",
+      "seconds": 9.6
     }
   }
 }

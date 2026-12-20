@@ -203,5 +203,47 @@
     "detail": "He guarded the Mega Mall for twenty years, then the Glo got him. Beat him and the Glo lets go.",
     "tag": "bossfight",
     "yt_title": "The Mall Cop's sad backstory 😢"
+  },
+  "61-locker-disguise.mp4": {
+    "hook": "This zombie thinks he's a locker 🔒",
+    "ask": "Did his disguise fool you?",
+    "detail": "He's been a locker for three days. Nobody suspects a thing.",
+    "tag": "funny",
+    "yt_title": "This zombie thinks he's a locker 🔒"
+  },
+  "62-dr-verde-story.mp4": {
+    "hook": "Dr. Verde's sad backstory 😢",
+    "ask": "Would you trust her with the Glo again?",
+    "detail": "She made the Glo, then the Glo got her too. Beat her and the Glo lets go.",
+    "tag": "bossfight",
+    "yt_title": "Dr. Verde's sad backstory 😢"
+  },
+  "63-dave-crowd.mp4": {
+    "hook": "1 of these 4 is a zombie 👀",
+    "ask": "Would you hug Dave?",
+    "detail": "It's Dave. It's always Dave.",
+    "tag": "zombies",
+    "yt_title": "1 of these 4 is a zombie 👀"
+  },
+  "64-scrap-titan-story.mp4": {
+    "hook": "Why the Scrap Titan falls apart 🤖",
+    "ask": "What should the reactor build next?",
+    "detail": "The Glo Reactor built a giant out of junk. Beat him and he falls to pieces.",
+    "tag": "bossfight",
+    "yt_title": "Why the Scrap Titan falls apart 🤖"
+  },
+  "65-zombie-dominoes.mp4": {
+    "hook": "Zombie dominoes, take one 🧱",
+    "ask": "Is Steve okay? Wrong answers only.",
+    "detail": "They got stuck, so Big Mike pushed. Everyone bounced back. Except Steve.",
+    "tag": "funny",
+    "yt_title": "Zombie dominoes, take one 🧱"
+  },
+  "66-ron-jump-rope.mp4": {
+    "hook": "Ron needs 1 more jump 🪢",
+    "ask": "Should Ron try again?",
+    "detail": "Ninety-nine jumps in a row. One more for a hundred.",
+    "tag": "funny",
+    "yt_title": "Ron needs 1 more jump 🪢"
   }
 }

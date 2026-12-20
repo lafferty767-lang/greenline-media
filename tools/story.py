@@ -349,6 +349,8 @@ def story(out, shots, lines, hook=(), tags=(), count=None, song=None, clip_gain=
 
 V6 = "greenline_v6_9x16_{}.mp4"
 STATUES, SEESAW, MALLCOP = V6.format("reveal_statues"), V6.format("gag_seesaw"), V6.format("boss_mall_cop")
+LOCKERS, CROWD, VERDE = V6.format("reveal_lockers"), V6.format("reveal_crowd"), V6.format("boss_dr_verde")
+TITAN, DOMINOES, JUMPROPE = V6.format("boss_scrap_titan"), V6.format("gag_dominoes"), V6.format("gag_jumprope")
 
 STORIES = {
     # spot-the-zombie quiz: a curiosity line, 3 seconds to look, the statue wakes up, an honest-answer question
@@ -399,6 +401,101 @@ STORIES = {
     ], hook=["The Mall Cop's sad backstory"], hook_until=5.9, sfx=[("reveal", 4.05, 0.2)],
         # sad piano, the dark turn on "the Glo got him" (2.86 s), the epic drop on "Beat him" (4.0 s)
         song=dict(style="sad", drop=4.0, seed=60, bpm=music.bpm_between(2.86, 4.0, 2), accents=[-2])),
+
+    # ---- Dec 20 batch (v6 clips). Speed 0.03 = a still with a slow push-in and no record scratch.
+    # skit: the camouflaged locker zombie, the band drops when he steps out of the row (clip 3.45 s)
+    "61-locker-disguise": lambda o: story(o, [
+        Shot(LOCKERS, 0.0, 2.4, speed=0.6, z0=1.0, z1=1.1, cx=480, cy=960, punch=False),
+        Shot(LOCKERS, 1.44, 2.0, speed=0.6, z0=1.3, z1=1.4, cx=520, cy=820),
+        Shot(LOCKERS, 2.64, 1.3, speed=0.54, z0=1.05, z1=1.0, cy=960),
+        Shot(LOCKERS, 3.34, 2.6, speed=1.0, z0=1.0, z1=1.12, cy=960, hit=0.12),
+        Shot(LOCKERS, 5.94, 1.4, speed=0.03, z0=1.12, z1=1.22, cy=900, punch=False),
+    ], [
+        (0.05, "This zombie is a master of disguise."),
+        (2.45, "He's been a locker for three days."),
+        (4.45, "Nobody suspects a thing."),
+        (6.5, "Oh no. He saw us."),
+        (8.25, "Did his disguise fool you?"),
+    ], hook=["He thinks he's a locker"], hook_until=5.7, cap_y=1250,
+        song=dict(style="sneaky", drop=5.82, seed=61)),
+
+    # boss "sad backstory" (same series as 60): two stills, her fall, freed under the game's own banner
+    "62-dr-verde-story": lambda o: story(o, [
+        Shot(VERDE, 0.62, 2.2, speed=0.03, z0=1.0, z1=1.12, cx=540, cy=640, punch=False),
+        Shot(VERDE, 0.95, 1.4, speed=0.03, z0=1.08, z1=1.18, cx=440, cy=1050),
+        Shot(VERDE, 2.5, 1.4, speed=0.46, z0=1.25, z1=1.3, cx=420, cy=820, hit=0.2),
+        Shot(VERDE, 3.2, 3.3, speed=0.76, z0=1.0, z1=1.18, cx=540, cy=1150),
+    ], [
+        (0.05, "Dr. Verde made the Glo."),
+        (1.75, "Then the Glo got her too."),
+        (3.8, "Beat her, and the Glo lets go."),
+        (6.1, "Would you trust her with the Glo again?"),
+    ], hook=["Dr. Verde's sad backstory"], hook_until=5.0, cap_y=1330, sfx=[("reveal", 5.05, 0.2)],
+        # dark turn on "got her" (2.55 s), the epic drop on "Beat her" (3.8 s)
+        song=dict(style="sad", drop=3.8, seed=62, bpm=music.bpm_between(2.55, 3.8, 2), accents=[-2])),
+
+    # easy spot-it with a punchline: freeze-frame name tag on the reveal, then Dave walks up to the camera
+    "63-dave-crowd": lambda o: story(o, [
+        Shot(CROWD, 0.0, 3.0, speed=0.8, z0=1.0, z1=1.08, cy=960, punch=False),
+        Shot(CROWD, 2.4, 1.6, speed=0, z0=1.45, z1=1.6, cx=820, cy=950),
+        Shot(CROWD, 2.4, 2.0, speed=1.2, cy=960),
+        Shot(CROWD, 4.8, 3.15, speed=1.0, z0=1.0, z1=1.1, cy=1000),
+    ], [
+        (0.05, "One of these four is a zombie."),
+        (3.05, "It's Dave. It's always Dave."),
+        (5.3, "His friends left him."),
+        (7.0, "Dave just wants a hug."),
+        (8.55, "Would you hug Dave?"),
+    ], hook=["1 of these 4 is a zombie"], hook_until=3.0, tags=[("Dave", 760, 520, 3.05, 4.6)], cap_y=1330,
+        song=dict(style="quiz", drop=3.0, seed=63, bpm=120)),
+
+    # boss backstory: a still, the Titan swinging, then the pieces on the floor after the game's flash
+    "64-scrap-titan-story": lambda o: story(o, [
+        Shot(TITAN, 0.6, 2.6, speed=0.03, z0=1.0, z1=1.15, cx=540, cy=760, punch=False),
+        Shot(TITAN, 0.95, 1.5, speed=0.73, z0=1.1, z1=1.2, cx=420, cy=900),
+        Shot(TITAN, 3.17, 4.2, speed=0.6, z0=1.0, z1=1.12, cy=1000),
+    ], [
+        (0.05, "The Glo Reactor built a giant out of junk."),
+        (2.6, "Meet the Scrap Titan."),
+        (4.2, "Beat him, and he falls to pieces."),
+        (6.3, "What should the reactor build next?"),
+    ], hook=["Why the Scrap Titan", "falls apart"], hook_until=4.1, sfx=[("reveal", 4.15, 0.2)],
+        song=dict(style="phonk", drop=4.15, seed=64)),
+
+    # skit: the line gets stuck, Big Mike pushes, they bounce back, Steve doesn't (music stops for him)
+    "65-zombie-dominoes": lambda o: story(o, [
+        Shot(DOMINOES, 0.2, 2.0, speed=0.8, z0=1.3, z1=1.35, cx=470, cy=940, punch=False),
+        Shot(DOMINOES, 2.0, 1.5, speed=1.0, z0=1.35, z1=1.45, cx=470, cy=960),
+        Shot(DOMINOES, 4.1, 1.7, speed=0.7, z0=1.3, z1=1.3, cx=520, cy=960),
+        Shot(DOMINOES, 5.29, 1.8, speed=0.45, z0=1.45, z1=1.55, cx=330, cy=1000, hit=0.69),
+        Shot(DOMINOES, 6.3, 2.7, speed=0.55, z0=1.3, z1=1.38, cx=415, cy=960),
+    ], [
+        (0.05, "Zombie dominoes. Take one."),
+        (2.1, "They got stuck."),
+        (3.55, "So Big Mike pushed."),
+        (4.75, "Everyone bounced back."),
+        (6.2, "Except Steve."),
+        (7.6, "Is Steve okay? Wrong answers only."),
+    ], hook=["Zombie dominoes"], tags=[("Steve", 160, 930, 7.0, 8.4)], cap_y=560,
+        sfx=[("boing", 4.64, 0.5), ("fall", 5.45, 0.45), ("thunk", 5.89, 0.6)],
+        song=dict(style="chip", drop=3.64, seed=65, bpm=music.bpm_between(3.64, 5.89, 6, near=150), cut=(5.89, 7.45))),
+
+    # skit: one jump from a hundred, slow-mo trip, the music stops, "back to zero"
+    "66-ron-jump-rope": lambda o: story(o, [
+        Shot(JUMPROPE, 0.0, 2.4, speed=1.0, z0=1.25, z1=1.3, cx=540, cy=900, punch=False),
+        Shot(JUMPROPE, 2.4, 1.8, speed=1.0, z0=1.3, z1=1.4, cx=560, cy=940),
+        Shot(JUMPROPE, 4.2, 1.4, speed=1.0, z0=1.4, z1=1.5, cx=560, cy=960),
+        Shot(JUMPROPE, 5.6, 2.0, speed=0.4, z0=1.5, z1=1.6, cx=560, cy=980, hit=1.2),
+        Shot(JUMPROPE, 6.4, 2.0, speed=0.6, z0=1.25, z1=1.2, cx=540, cy=900),
+    ], [
+        (0.05, "This is Ron. Jump rope champion."),
+        (2.4, "Ninety-nine jumps in a row."),
+        (4.2, "One more for a hundred."),
+        (7.1, "Back to zero."),
+        (8.3, "Should Ron try again?"),
+    ], hook=["Ron needs 1 more jump"], hook_until=5.6, tags=[("Ron", 580, 800, 0.1, 2.4)], cap_y=560,
+        sfx=[("fall", 6.45, 0.3)],
+        song=dict(style="quiz", drop=2.4, seed=66, bpm=music.bpm_between(2.4, 6.8, 9, near=120), cut=(6.8, 8.2))),
 }
 
 
