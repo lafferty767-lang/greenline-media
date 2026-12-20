@@ -1,6 +1,6 @@
 # Which videos get reach
 
-Updated Dec 19, 2026. Made by poster/stats.py every morning from stats/latest.json, stats/first-days.json and schedule/video-formats.json.
+Updated Dec 20, 2026. Made by poster/stats.py every morning from stats/latest.json, stats/first-days.json and schedule/video-formats.json.
 
 **How to read it.** *First 2 days* is each post's views 1.5 to 4 days after it went out, the fairest way to compare videos of different ages. *So far* is all views up to today. *Watched* is the average watch time as a share of the video's length (over 100% means people watched it again). Pick next week's videos so about 4 in 5 use the top formats and 1 in 5 tries something new. Signups per video can't be shown yet: that needs the signup form's answers sheet.
 
@@ -21,10 +21,10 @@ Updated Dec 19, 2026. Made by poster/stats.py every morning from stats/latest.js
 
 | Format | Posts | Views, first 2 days | Views so far | Watched | Likes | Comments | Shares | Best video |
 | --- | --: | --: | --: | --: | --: | --: | --: | --- |
-| vote-pick | 9 | 252 | 198 | - | 1 | 0 | 0 | 53-level-1-vs-max-smg |
+| vote-pick | 9 | 252 | 225 | - | 1 | 0 | 0 | 53-level-1-vs-max-smg |
 | gameplay-moment | 3 | 252 | 219 | - | 1 | 0 | 0 | 35-medic-save |
 | predict | 1 | 239 | 240 | - | 1 | 0 | 0 | 51-zombie-tower |
-| boss-story | 7 | 230 | 229 | - | 0 | 0 | 0 | 52-glo-bro-freed |
+| boss-story | 7 | 229 | 229 | - | 0 | 0 | 0 | 52-glo-bro-freed |
 | funny | 8 | 217 | 225 | - | 1 | 0 | 0 | 46-zombie-bowling |
 | guess-reveal | 11 | 196 | 214 | - | 0 | 0 | 0 | 40-guess-the-coach |
 | dance | 2 | 166 | 172 | - | 1 | 0 | 0 | 26-boss-dance-off |

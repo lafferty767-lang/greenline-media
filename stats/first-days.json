@@ -1873,5 +1873,32 @@
       "shares": 0,
       "clicks": 0
     }
+  },
+  {
+    "network": "youtube",
+    "date": "2026-12-16",
+    "video": "53-level-1-vs-max-smg.mp4",
+    "hours": 48,
+    "metrics": {
+      "reactions": 0,
+      "comments": 0,
+      "engagementRate": 0,
+      "views": 0
+    }
+  },
+  {
+    "network": "facebook",
+    "date": "2026-12-17",
+    "video": "54-ice-cream-man-freed.mp4",
+    "hours": 46,
+    "metrics": {
+      "reactions": 0,
+      "comments": 0,
+      "engagementRate": 0,
+      "impressions": 222,
+      "reach": 193,
+      "shares": 0,
+      "clicks": 0
+    }
   }
 ]
