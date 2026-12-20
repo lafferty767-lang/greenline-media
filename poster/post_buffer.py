@@ -28,6 +28,15 @@ Env:
                   (schedule/post-times.json sets each network's time, and single days)
   POST_NOW        "true" publishes right away (manual runs)
   YOUTUBE_MADE_FOR_KIDS  "true" or "false", YouTube's audience setting
+  YOUTUBE_GAP_MINUTES    minutes past 24 hours between YouTube posts, default 15 (see below)
+  YOUTUBE_LATEST         latest Pacific time (HH:MM) a pushed-back YouTube post may go out, default 22:00
+
+Buffer's free plan allows 1 YouTube Short per channel per 24 hours (a rolling 24 hours, not a calendar day).
+Posting at the same time every day puts posts exactly 24 hours apart, so any delay on Buffer's side made the
+next one "reach the daily posting limit" and fail (Dec 15 and Dec 18, 2026). Now each YouTube post goes out
+at least 24 hours + YOUTUBE_GAP_MINUTES after the last one. That pushes YouTube a little later each day; once
+it would pass YOUTUBE_LATEST, YouTube waits one day and starts again at its normal time. A daily-limit error is
+retried the next day and no longer turns the run red.
   BUFFER_URL / MEDIA_URL / POLL_SECONDS / POLL_TRIES  optional overrides, for local tests
 """
 
@@ -53,6 +62,8 @@ POLL_SECONDS = int(os.environ.get("POLL_SECONDS", "15"))
 POLL_TRIES = int(os.environ.get("POLL_TRIES", "16"))
 MADE_FOR_KIDS = os.environ.get("YOUTUBE_MADE_FOR_KIDS", "true").lower() == "true"
 NETWORKS = {"tiktok": "TikTok", "youtube": "YouTube", "facebook": "Facebook"}
+YT_GAP = datetime.timedelta(hours=24, minutes=int(os.environ.get("YOUTUBE_GAP_MINUTES", "15") or 15))
+YT_LATEST = os.environ.get("YOUTUBE_LATEST", "22:00") or "22:00"
 # "notification": at post time Buffer sends the TikTok video to the Buffer phone app, and Logan finishes it in TikTok
 # with a trending sound. "automatic": Buffer posts it with nobody acting. Instagram, YouTube and Facebook stay automatic.
 TIKTOK_SCHEDULING = os.environ.get("TIKTOK_SCHEDULING", "automatic").strip() or "automatic"
@@ -157,10 +168,35 @@ def report(rec, problems):
         print(f"{label}: the reminder for {rec['video']} went to the Buffer phone app.")
     elif rec["status"] == "sent":
         print(f"{label}: {rec['video']} is live" + (f" at {rec['link']}" if rec.get("link") else "") + ".")
+    elif rec["status"] == "error" and "daily posting limit" in rec.get("error", "").lower():
+        # Buffer's 1-a-day YouTube limit: retried tomorrow, and posts now keep more than 24 hours apart.
+        print(f"::warning::{label}: Buffer's daily limit stopped {rec['video']}. It goes out on the next day's run.")
     elif rec["status"] == "error":
         problems.append(f"{label}: Buffer couldn't publish {rec['video']}: {rec.get('error', 'no reason given')}. It will be tried again on the next run.")
     else:
         print(f"{label}: {rec['video']} is still publishing ({rec['status']}); the next run checks on it.")
+
+
+def last_youtube(posted):
+    """When the newest YouTube post that didn't fail was due (or handed over, for a right-away post)."""
+    times = [datetime.datetime.fromisoformat(r.get("due_at") or r["handed_at"]) for r in posted
+             if r["network"] == "youtube" and r.get("status") != "error" and (r.get("due_at") or r.get("handed_at"))]
+    return max(times) if times else None
+
+
+def youtube_time(posted, publish_at, now):
+    """(publish time or None for right away, wait) for today's YouTube post, keeping it more than 24 hours
+    after the last one. wait=True means it would land after YT_LATEST, so YouTube skips today."""
+    last = last_youtube(posted)
+    if not last:
+        return publish_at, False
+    earliest = (last + YT_GAP).astimezone(PACIFIC)
+    if earliest <= (publish_at or now):
+        return publish_at, False
+    h, m = map(int, YT_LATEST.split(":"))
+    if earliest > now.replace(hour=h, minute=m, second=0, microsecond=0):
+        return None, True
+    return max(earliest, now + datetime.timedelta(minutes=2)), False
 
 
 def build_input(net, entry, channel_id):
@@ -271,10 +307,17 @@ def main():
             print(f"{label}: nothing due on {day}.")
             continue
         entry = due[0]
+        publish_at = publish_time(net)
+        if net == "youtube" and not dry:
+            publish_at, wait = youtube_time(posted, publish_at, now)
+            if wait:
+                last = last_youtube(posted).astimezone(PACIFIC)
+                print(f"::notice::YouTube: the last post was due {last:%b %-d %-I:%M %p} Pacific and Buffer's free plan allows "
+                      f"1 YouTube post per 24 hours, so {entry['video']} waits until tomorrow.")
+                continue
         print(f"{label} ({channel['name']}): posting {entry['video']} (scheduled {entry['date']})" + ("  (dry run)" if dry else ""))
 
         inp = build_input(net, entry, channel["id"])
-        publish_at = publish_time(net)
         if dry:
             inp.update(mode="addToQueue", saveToDraft=True)
         elif publish_at:
@@ -299,6 +342,8 @@ def main():
                "post_id": post["id"], "status": post["status"], "scheduling": inp["schedulingType"]}
         if publish_at:
             rec["due_at"] = publish_at.astimezone(datetime.timezone.utc).isoformat()
+        else:
+            rec["handed_at"] = datetime.datetime.now(datetime.timezone.utc).isoformat()
         posted.append(rec)
         save(posted)
         if not publish_at:
