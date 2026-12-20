@@ -8,27 +8,29 @@ Updated Dec 20, 2026. Made by poster/stats.py every morning from stats/latest.js
 
 | Format | Posts | Views, first 2 days | Views so far | Watched | Likes | Comments | Shares | Best video |
 | --- | --: | --: | --: | --: | --: | --: | --: | --- |
-| boss-story | 7 | 231 | 264 | 62% | 2 | 3 | 0 | 07-rat-king |
+| boss-story | 7 | 231 | 265 | 61% | 2 | 3 | 0 | 07-rat-king |
 | guess-reveal | 11 | 223 | 307 | 65% | 2 | 3 | 0 | 33-secret-room |
-| funny | 8 | 198 | 218 | 62% | 2 | 1 | 0 | 38-we-broke-our-zombies |
-| vote-pick | 9 | 183 | 200 | 51% | 1 | 1 | 0 | 39-pick-your-class |
+| funny | 8 | 198 | 219 | 59% | 2 | 1 | 0 | 38-we-broke-our-zombies |
+| vote-pick | 9 | 188 | 202 | 51% | 1 | 1 | 0 | 39-pick-your-class |
 | feature-tour | 3 | 171 | 219 | 40% | 3 | 0 | 0 | 06-city-tour |
 | gameplay-moment | 3 | 166 | 167 | 34% | 0 | 0 | 0 | 10-eleven-kills |
 | dance | 2 | 111 | 114 | 29% | 0 | 0 | 0 | 25-glo-disco |
 | predict | 1 | 104 | 107 | 59% | 1 | 0 | 0 | 51-zombie-tower |
+| story-quiz | 1 | - | 259 | 67% | 4 | 0 | 0 | 58-statue-54 |
 
 ## Facebook
 
 | Format | Posts | Views, first 2 days | Views so far | Watched | Likes | Comments | Shares | Best video |
 | --- | --: | --: | --: | --: | --: | --: | --: | --- |
-| vote-pick | 9 | 252 | 225 | - | 1 | 0 | 0 | 53-level-1-vs-max-smg |
 | gameplay-moment | 3 | 252 | 219 | - | 1 | 0 | 0 | 35-medic-save |
-| predict | 1 | 239 | 240 | - | 1 | 0 | 0 | 51-zombie-tower |
+| vote-pick | 9 | 251 | 226 | - | 1 | 0 | 0 | 53-level-1-vs-max-smg |
+| predict | 1 | 239 | 241 | - | 1 | 0 | 0 | 51-zombie-tower |
 | boss-story | 7 | 229 | 229 | - | 0 | 0 | 0 | 52-glo-bro-freed |
 | funny | 8 | 217 | 225 | - | 1 | 0 | 0 | 46-zombie-bowling |
 | guess-reveal | 11 | 196 | 214 | - | 0 | 0 | 0 | 40-guess-the-coach |
 | dance | 2 | 166 | 172 | - | 1 | 0 | 0 | 26-boss-dance-off |
 | feature-tour | 5 | 109 | 158 | - | 0 | 0 | 0 | 08-demolitionist |
+| story-quiz | 1 | - | 201 | - | 1 | 0 | 0 | 58-statue-54 |
 
 ## Instagram
 
@@ -42,6 +44,7 @@ Updated Dec 20, 2026. Made by poster/stats.py every morning from stats/latest.js
 | feature-tour | 5 | - | - | - | 0 | 0 | 0 | 01-teaser |
 | gameplay-moment | 4 | - | - | - | 0 | 0 | 0 | 03-one-grenade |
 | dance | 2 | - | - | - | 0 | 0 | 0 | 25-glo-disco |
+| story-quiz | 1 | - | - | - | 0 | 0 | 0 | 58-statue-54 |
 
 ## YouTube Shorts
 
@@ -53,7 +56,7 @@ Updated Dec 20, 2026. Made by poster/stats.py every morning from stats/latest.js
 | vote-pick | 8 | 0 | 0 | - | 0 | 0 | 0 | 27-noob-pro-hacker |
 | funny | 8 | 0 | 0 | - | 0 | 0 | 0 | 44-giant-zombie-tiny-boss |
 | gameplay-moment | 4 | 0 | 0 | - | 0 | 0 | 0 | 35-medic-save |
-| boss-story | 8 | 0 | 0 | - | 0 | 0 | 0 | 02-foreman-boss |
+| boss-story | 9 | 0 | 0 | - | 0 | 0 | 0 | 02-foreman-boss |
 | predict | 1 | 0 | 0 | - | 0 | 0 | 0 | 51-zombie-tower |
 
 ## The formats

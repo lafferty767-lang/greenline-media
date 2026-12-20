@@ -1875,6 +1875,32 @@
     }
   },
   {
+    "network": "instagram",
+    "date": "2026-12-16",
+    "video": "55-scout-dash.mp4",
+    "hours": 42,
+    "metrics": {
+      "like_count": 0,
+      "comments_count": 0
+    }
+  },
+  {
+    "network": "tiktok",
+    "date": "2026-12-16",
+    "video": "55-scout-dash.mp4",
+    "hours": 42,
+    "metrics": {
+      "reactions": 1,
+      "comments": 0,
+      "engagementRate": 0.46,
+      "views": 217,
+      "shares": 0,
+      "reach": 213,
+      "totalTimeWatched": 16.1,
+      "averageTimeWatched": 4.08
+    }
+  },
+  {
     "network": "youtube",
     "date": "2026-12-16",
     "video": "53-level-1-vs-max-smg.mp4",
@@ -1897,6 +1923,21 @@
       "engagementRate": 0,
       "impressions": 222,
       "reach": 193,
+      "shares": 0,
+      "clicks": 0
+    }
+  },
+  {
+    "network": "facebook",
+    "date": "2026-12-18",
+    "video": "55-scout-dash.mp4",
+    "hours": 45,
+    "metrics": {
+      "reactions": 0,
+      "comments": 0,
+      "engagementRate": 0,
+      "impressions": 248,
+      "reach": 201,
       "shares": 0,
       "clicks": 0
     }
