@@ -1941,5 +1941,46 @@
       "shares": 0,
       "clicks": 0
     }
+  },
+  {
+    "network": "facebook",
+    "date": "2026-12-19",
+    "video": "58-statue-54.mp4",
+    "hours": 44,
+    "metrics": {
+      "reactions": 1,
+      "comments": 0,
+      "engagementRate": 0.47,
+      "impressions": 214,
+      "reach": 186,
+      "shares": 0,
+      "clicks": 0
+    }
+  },
+  {
+    "network": "instagram",
+    "date": "2026-12-19",
+    "video": "58-statue-54.mp4",
+    "hours": 45,
+    "metrics": {
+      "like_count": 0,
+      "comments_count": 0
+    }
+  },
+  {
+    "network": "tiktok",
+    "date": "2026-12-19",
+    "video": "58-statue-54.mp4",
+    "hours": 37,
+    "metrics": {
+      "reactions": 4,
+      "comments": 0,
+      "engagementRate": 1.54,
+      "views": 259,
+      "shares": 0,
+      "reach": 0,
+      "totalTimeWatched": 31.77,
+      "averageTimeWatched": 6.84
+    }
   }
 ]
