@@ -1928,6 +1928,18 @@
     }
   },
   {
+    "network": "youtube",
+    "date": "2026-12-17",
+    "video": "54-ice-cream-man-freed.mp4",
+    "hours": 55,
+    "metrics": {
+      "reactions": 0,
+      "comments": 0,
+      "engagementRate": 0,
+      "views": 0
+    }
+  },
+  {
     "network": "facebook",
     "date": "2026-12-18",
     "video": "55-scout-dash.mp4",
@@ -1981,6 +1993,59 @@
       "reach": 0,
       "totalTimeWatched": 31.77,
       "averageTimeWatched": 6.84
+    }
+  },
+  {
+    "network": "youtube",
+    "date": "2026-12-19",
+    "video": "58-statue-54.mp4",
+    "hours": 31,
+    "metrics": {
+      "reactions": 0,
+      "comments": 0,
+      "engagementRate": 0,
+      "views": 0
+    }
+  },
+  {
+    "network": "facebook",
+    "date": "2026-12-20",
+    "video": "59-kevin-seesaw.mp4",
+    "hours": 43,
+    "metrics": {
+      "reactions": 1,
+      "comments": 0,
+      "engagementRate": 0.45,
+      "impressions": 222,
+      "reach": 186,
+      "shares": 0,
+      "clicks": 0
+    }
+  },
+  {
+    "network": "instagram",
+    "date": "2026-12-20",
+    "video": "59-kevin-seesaw.mp4",
+    "hours": 43,
+    "metrics": {
+      "like_count": 0,
+      "comments_count": 0
+    }
+  },
+  {
+    "network": "tiktok",
+    "date": "2026-12-20",
+    "video": "59-kevin-seesaw.mp4",
+    "hours": 36,
+    "metrics": {
+      "reactions": 2,
+      "comments": 0,
+      "engagementRate": 1,
+      "views": 200,
+      "shares": 0,
+      "reach": 0,
+      "totalTimeWatched": 22.72,
+      "averageTimeWatched": 6.4
     }
   }
 ]

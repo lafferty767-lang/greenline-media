@@ -1,6 +1,6 @@
 # Which videos get reach
 
-Updated Dec 21, 2026. Made by poster/stats.py every morning from stats/latest.json, stats/first-days.json and schedule/video-formats.json.
+Updated Dec 22, 2026. Made by poster/stats.py every morning from stats/latest.json, stats/first-days.json and schedule/video-formats.json.
 
 **How to read it.** *First 2 days* is each post's views 1.5 to 4 days after it went out, the fairest way to compare videos of different ages. *So far* is all views up to today. *Watched* is the average watch time as a share of the video's length (over 100% means people watched it again). Pick next week's videos so about 4 in 5 use the top formats and 1 in 5 tries something new. Signups per video can't be shown yet: that needs the signup form's answers sheet.
 
@@ -10,14 +10,15 @@ Updated Dec 21, 2026. Made by poster/stats.py every morning from stats/latest.js
 | --- | --: | --: | --: | --: | --: | --: | --: | --- |
 | story-quiz | 1 | 259 | 259 | 66% | 4 | 0 | 0 | 58-statue-54 |
 | boss-story | 7 | 231 | 265 | 61% | 2 | 3 | 0 | 07-rat-king |
-| guess-reveal | 11 | 223 | 307 | 65% | 2 | 3 | 0 | 33-secret-room |
+| guess-reveal | 11 | 223 | 307 | 64% | 2 | 3 | 0 | 33-secret-room |
+| story-skit | 1 | 200 | 200 | 68% | 2 | 0 | 0 | 59-kevin-seesaw |
 | funny | 8 | 198 | 219 | 59% | 2 | 1 | 0 | 38-we-broke-our-zombies |
 | vote-pick | 9 | 188 | 202 | 51% | 1 | 1 | 0 | 39-pick-your-class |
 | feature-tour | 3 | 171 | 219 | 40% | 3 | 0 | 0 | 06-city-tour |
 | gameplay-moment | 3 | 166 | 167 | 34% | 0 | 0 | 0 | 10-eleven-kills |
 | dance | 2 | 111 | 114 | 29% | 0 | 0 | 0 | 25-glo-disco |
 | predict | 1 | 104 | 107 | 59% | 1 | 0 | 0 | 51-zombie-tower |
-| story-skit | 1 | - | 133 | 66% | 1 | 0 | 0 | 59-kevin-seesaw |
+| story-boss | 1 | - | 225 | 78% | 0 | 0 | 0 | 60-mall-cop-story |
 
 ## Facebook
 
@@ -27,18 +28,20 @@ Updated Dec 21, 2026. Made by poster/stats.py every morning from stats/latest.js
 | vote-pick | 9 | 251 | 226 | - | 1 | 0 | 0 | 53-level-1-vs-max-smg |
 | predict | 1 | 239 | 241 | - | 1 | 0 | 0 | 51-zombie-tower |
 | boss-story | 7 | 229 | 229 | - | 0 | 0 | 0 | 52-glo-bro-freed |
-| funny | 8 | 217 | 225 | - | 1 | 0 | 0 | 46-zombie-bowling |
+| story-skit | 1 | 222 | 222 | - | 1 | 0 | 0 | 59-kevin-seesaw |
+| funny | 8 | 217 | 226 | - | 1 | 0 | 0 | 46-zombie-bowling |
 | story-quiz | 1 | 214 | 214 | - | 1 | 0 | 0 | 58-statue-54 |
 | guess-reveal | 11 | 196 | 214 | - | 0 | 0 | 0 | 40-guess-the-coach |
 | dance | 2 | 166 | 172 | - | 1 | 0 | 0 | 26-boss-dance-off |
 | feature-tour | 5 | 109 | 158 | - | 0 | 0 | 0 | 08-demolitionist |
-| story-skit | 1 | - | 221 | - | 1 | 0 | 0 | 59-kevin-seesaw |
+| story-boss | 1 | - | 228 | - | 1 | 0 | 0 | 60-mall-cop-story |
 
 ## Instagram
 
 | Format | Posts | Views, first 2 days | Views so far | Watched | Likes | Comments | Shares | Best video |
 | --- | --: | --: | --: | --: | --: | --: | --: | --- |
 | predict | 1 | - | - | - | 1 | 0 | 0 | 51-zombie-tower |
+| story-boss | 1 | - | - | - | 1 | 0 | 0 | 60-mall-cop-story |
 | funny | 8 | - | - | - | 1 | 0 | 0 | 48-zombie-limbo |
 | boss-story | 9 | - | - | - | 0 | 0 | 0 | 54-ice-cream-man-freed |
 | vote-pick | 9 | - | - | - | 0 | 0 | 0 | 19-ice-cream-or-mall-cop |
@@ -61,7 +64,8 @@ Updated Dec 21, 2026. Made by poster/stats.py every morning from stats/latest.js
 | gameplay-moment | 4 | 0 | 0 | - | 0 | 0 | 0 | 35-medic-save |
 | boss-story | 9 | 0 | 0 | - | 0 | 0 | 0 | 02-foreman-boss |
 | predict | 1 | 0 | 0 | - | 0 | 0 | 0 | 51-zombie-tower |
-| story-quiz | 1 | - | 0 | - | 0 | 0 | 0 | 58-statue-54 |
+| story-quiz | 1 | 0 | 0 | - | 0 | 0 | 0 | 58-statue-54 |
+| story-skit | 1 | - | 0 | - | 0 | 0 | 0 | 59-kevin-seesaw |
 
 ## The formats
 
