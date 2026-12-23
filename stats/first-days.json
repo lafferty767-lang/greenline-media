@@ -2047,5 +2047,58 @@
       "totalTimeWatched": 22.72,
       "averageTimeWatched": 6.4
     }
+  },
+  {
+    "network": "youtube",
+    "date": "2026-12-20",
+    "video": "59-kevin-seesaw.mp4",
+    "hours": 34,
+    "metrics": {
+      "reactions": 0,
+      "comments": 0,
+      "engagementRate": 0,
+      "views": 0
+    }
+  },
+  {
+    "network": "facebook",
+    "date": "2026-12-21",
+    "video": "60-mall-cop-story.mp4",
+    "hours": 42,
+    "metrics": {
+      "reactions": 1,
+      "comments": 0,
+      "engagementRate": 0.87,
+      "impressions": 229,
+      "reach": 194,
+      "shares": 0,
+      "clicks": 1
+    }
+  },
+  {
+    "network": "instagram",
+    "date": "2026-12-21",
+    "video": "60-mall-cop-story.mp4",
+    "hours": 43,
+    "metrics": {
+      "like_count": 1,
+      "comments_count": 0
+    }
+  },
+  {
+    "network": "tiktok",
+    "date": "2026-12-21",
+    "video": "60-mall-cop-story.mp4",
+    "hours": 35,
+    "metrics": {
+      "reactions": 0,
+      "comments": 0,
+      "engagementRate": 0,
+      "views": 245,
+      "shares": 0,
+      "reach": 0,
+      "totalTimeWatched": 29.53,
+      "averageTimeWatched": 6.79
+    }
   }
 ]
