@@ -2100,5 +2100,17 @@
       "totalTimeWatched": 29.53,
       "averageTimeWatched": 6.79
     }
+  },
+  {
+    "network": "youtube",
+    "date": "2026-12-21",
+    "video": "60-mall-cop-story.mp4",
+    "hours": 38,
+    "metrics": {
+      "reactions": 0,
+      "comments": 0,
+      "engagementRate": 0,
+      "views": 0
+    }
   }
 ]
