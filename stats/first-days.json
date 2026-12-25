@@ -2112,5 +2112,58 @@
       "engagementRate": 0,
       "views": 0
     }
+  },
+  {
+    "network": "facebook",
+    "date": "2026-12-23",
+    "video": "61-locker-disguise.mp4",
+    "hours": 40,
+    "metrics": {
+      "reactions": 3,
+      "comments": 0,
+      "engagementRate": 1.26,
+      "impressions": 239,
+      "reach": 187,
+      "shares": 0,
+      "clicks": 0
+    }
+  },
+  {
+    "network": "instagram",
+    "date": "2026-12-23",
+    "video": "61-locker-disguise.mp4",
+    "hours": 43,
+    "metrics": {
+      "like_count": 1,
+      "comments_count": 0
+    }
+  },
+  {
+    "network": "tiktok",
+    "date": "2026-12-23",
+    "video": "61-locker-disguise.mp4",
+    "hours": 33,
+    "metrics": {
+      "reactions": 5,
+      "comments": 0,
+      "engagementRate": 2.08,
+      "views": 240,
+      "shares": 0,
+      "reach": 0,
+      "totalTimeWatched": 93.97,
+      "averageTimeWatched": 20.28
+    }
+  },
+  {
+    "network": "youtube",
+    "date": "2026-12-23",
+    "video": "61-locker-disguise.mp4",
+    "hours": 43,
+    "metrics": {
+      "reactions": 0,
+      "comments": 0,
+      "engagementRate": 0,
+      "views": 0
+    }
   }
 ]
