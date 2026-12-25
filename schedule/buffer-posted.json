@@ -1638,9 +1638,10 @@
     "video": "videos/62-dr-verde-story.mp4",
     "posted_on": "2026-12-24",
     "post_id": "6b2d20c32880381f195d1868",
-    "status": "scheduled",
+    "status": "sent",
     "scheduling": "automatic",
-    "due_at": "2026-12-25T03:00:00+00:00"
+    "due_at": "2026-12-25T03:00:00+00:00",
+    "link": "https://tiktok.com/@playgreenline/video/7723071307436363022"
   },
   {
     "network": "youtube",
@@ -1648,9 +1649,10 @@
     "video": "videos/62-dr-verde-story.mp4",
     "posted_on": "2026-12-24",
     "post_id": "6b2d20c3610abbf9523bcb6c",
-    "status": "scheduled",
+    "status": "sent",
     "scheduling": "automatic",
-    "due_at": "2026-12-25T03:15:00+00:00"
+    "due_at": "2026-12-25T03:15:00+00:00",
+    "link": "https://www.youtube.com/shorts/dweQ5UL9bYs"
   },
   {
     "network": "facebook",
@@ -1658,8 +1660,39 @@
     "video": "videos/62-dr-verde-story.mp4",
     "posted_on": "2026-12-24",
     "post_id": "6b2d20c4cf4001168b7e086c",
+    "status": "sent",
+    "scheduling": "automatic",
+    "due_at": "2026-12-24T23:30:00+00:00",
+    "link": "https://www.facebook.com/reel/29339726705729421/"
+  },
+  {
+    "network": "tiktok",
+    "date": "2026-12-25",
+    "video": "videos/63-dave-crowd.mp4",
+    "posted_on": "2026-12-25",
+    "post_id": "6b2e70051190b2fe84995812",
     "status": "scheduled",
     "scheduling": "automatic",
-    "due_at": "2026-12-24T23:30:00+00:00"
+    "due_at": "2026-12-26T03:00:00+00:00"
+  },
+  {
+    "network": "youtube",
+    "date": "2026-12-25",
+    "video": "videos/63-dave-crowd.mp4",
+    "posted_on": "2026-12-25",
+    "post_id": "6b2e7006b153ef714d2ce3d2",
+    "status": "scheduled",
+    "scheduling": "automatic",
+    "due_at": "2026-12-26T03:30:00+00:00"
+  },
+  {
+    "network": "facebook",
+    "date": "2026-12-25",
+    "video": "videos/63-dave-crowd.mp4",
+    "posted_on": "2026-12-25",
+    "post_id": "6b2e700720526577bb5b0075",
+    "status": "scheduled",
+    "scheduling": "automatic",
+    "due_at": "2026-12-25T23:30:00+00:00"
   }
 ]
