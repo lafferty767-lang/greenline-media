@@ -2165,5 +2165,46 @@
       "engagementRate": 0,
       "views": 0
     }
+  },
+  {
+    "network": "facebook",
+    "date": "2026-12-24",
+    "video": "62-dr-verde-story.mp4",
+    "hours": 39,
+    "metrics": {
+      "reactions": 0,
+      "comments": 0,
+      "engagementRate": 0,
+      "impressions": 219,
+      "reach": 195,
+      "shares": 0,
+      "clicks": 0
+    }
+  },
+  {
+    "network": "instagram",
+    "date": "2026-12-24",
+    "video": "62-dr-verde-story.mp4",
+    "hours": 42,
+    "metrics": {
+      "like_count": 0,
+      "comments_count": 0
+    }
+  },
+  {
+    "network": "tiktok",
+    "date": "2026-12-24",
+    "video": "62-dr-verde-story.mp4",
+    "hours": 32,
+    "metrics": {
+      "reactions": 1,
+      "comments": 0,
+      "engagementRate": 0.46,
+      "views": 218,
+      "shares": 0,
+      "reach": 0,
+      "totalTimeWatched": 23.98,
+      "averageTimeWatched": 5.71
+    }
   }
 ]
