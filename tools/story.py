@@ -351,6 +351,9 @@ V6 = "greenline_v6_9x16_{}.mp4"
 STATUES, SEESAW, MALLCOP = V6.format("reveal_statues"), V6.format("gag_seesaw"), V6.format("boss_mall_cop")
 LOCKERS, CROWD, VERDE = V6.format("reveal_lockers"), V6.format("reveal_crowd"), V6.format("boss_dr_verde")
 TITAN, DOMINOES, JUMPROPE = V6.format("boss_scrap_titan"), V6.format("gag_dominoes"), V6.format("gag_jumprope")
+V5 = "greenline_v5_9x16_{}.mp4"
+COACH, ICECREAM, RATKING = V5.format("boss_coach"), V5.format("boss_ice_cream_man"), V5.format("boss_rat_king")
+MANNEQUIN, PRIZEBEAR = V5.format("reveal_mannequin"), V5.format("reveal_prizebear")
 
 STORIES = {
     # spot-the-zombie quiz: a curiosity line, 3 seconds to look, the statue wakes up, an honest-answer question
@@ -496,6 +499,72 @@ STORIES = {
     ], hook=["Ron needs 1 more jump"], hook_until=5.6, tags=[("Ron", 580, 800, 0.1, 2.4)], cap_y=560,
         sfx=[("fall", 6.45, 0.3)],
         song=dict(style="quiz", drop=2.4, seed=66, bpm=music.bpm_between(2.4, 6.8, 9, near=120), cut=(6.8, 8.2))),
+
+    # ---- Dec 27 batch. No new Mac clips yet, so: the v5 Coach clip (never posted) plus story-style re-tells of
+    # v5 clips that posted in the old style (45 mannequin, 47 prize bear, 49 Rat King, 54 Ice Cream Man).
+    # v5 boss clips: close-up 0.3-0.7 s, the fall 0.75-3.1, game flash 3.17, freed (small, far) 3.25-5.7, badge after 5.8.
+    "67-coach-story": lambda o: story(o, [
+        Shot(COACH, 0.6, 2.4, speed=0.03, z0=1.0, z1=1.12, cx=540, cy=700, punch=False),
+        Shot(COACH, 0.8, 2.3, speed=1.0, z0=1.05, z1=1.15, cy=900),
+        Shot(COACH, 3.2, 3.9, speed=0.635, z0=1.5, z1=1.6, cx=560, cy=1080),
+    ], [
+        (0.05, "The Coach never missed a single game."),
+        (2.4, "Then the Glo leak reached the stadium."),
+        (4.75, "Beat him, and the Glo lets go."),
+        (6.8, "What sport should he coach next?"),
+    ], hook=["The Coach's sad backstory"], hook_until=4.7, cap_y=1330, sfx=[("reveal", 4.8, 0.2)],
+        song=dict(style="sad", drop=4.75, seed=67, bpm=music.bpm_between(2.4, 4.75, 4), accents=[-4])),
+
+    # the 58 formula (best watch time): freeze, 3-second countdown, the one that steps out, close-up reveal
+    "68-mannequin-quiz": lambda o: story(o, [
+        Shot(MANNEQUIN, 0.8, 6.0, speed=0, z0=1.0, z1=1.18, cy=960, punch=False),
+        Shot(MANNEQUIN, 2.75, 1.4, speed=1.0, z0=1.0, z1=1.1, cy=960),
+        Shot(MANNEQUIN, 5.25, 3.0, speed=0.77, z0=1.0, z1=1.1, cy=900, hit=0.05),
+    ], [
+        (0.05, "Only one of these mannequins is a zombie."),
+        (2.35, "You have three seconds."),
+        (7.55, "The crack gave him away."),
+        (9.1, "Did you get it in time?"),
+    ], hook=["Only 1 of these mannequins", "is a zombie"], count=(3.45, 3), cap_y=1320,
+        song=dict(style="quiz", drop=7.45, seed=68, bpm=120)),
+
+    "69-ice-cream-man-story": lambda o: story(o, [
+        Shot(ICECREAM, 0.6, 2.2, speed=0.03, z0=1.0, z1=1.12, cx=540, cy=720, punch=False),
+        Shot(ICECREAM, 0.8, 1.9, speed=1.0, z0=1.05, z1=1.15, cy=900),
+        Shot(ICECREAM, 3.2, 4.1, speed=0.61, z0=1.5, z1=1.6, cx=560, cy=1040),
+    ], [
+        (0.05, "Every kid on the street knew his song."),
+        (2.2, "Then the Glo changed his tune."),
+        (4.2, "Beat him, and the Glo lets go."),
+        (6.3, "What's your favorite ice cream?"),
+    ], hook=["The Ice Cream Man's", "sad backstory"], hook_until=4.1, cap_y=1330, sfx=[("reveal", 4.2, 0.2)],
+        song=dict(style="sad", drop=4.15, seed=69, bpm=music.bpm_between(2.2, 4.15, 3), accents=[-3])),
+
+    # test format "story-pov": a POV hook box, a freeze on the bear while we hear his name, then he walks toward you
+    "70-pov-prize-bear": lambda o: story(o, [
+        Shot(PRIZEBEAR, 0.3, 3.6, speed=1.0, z0=1.0, z1=1.05, cy=960, punch=False),
+        Shot(PRIZEBEAR, 5.0, 1.6, speed=0, z0=1.5, z1=1.6, cx=540, cy=1000),
+        Shot(PRIZEBEAR, 5.0, 4.3, speed=0.49, z0=1.0, z1=1.08, cy=1000, hit=1.0),
+    ], [
+        (0.05, "You finally won the giant bear at Glo-Land."),
+        (2.6, "You pick the cutest one."),
+        (3.7, "His name is Mr. Snuggles."),
+        (6.3, "Mr. Snuggles has other plans."),
+        (7.9, "Would you still take him home?"),
+    ], hook=["POV: you won the giant bear"], hook_until=5.2, cap_y=560,  # no name tag: it would sit on the caption, and the narrator says his name
+        song=dict(style="chip", drop=6.2, seed=70)),
+
+    "71-rat-king-story": lambda o: story(o, [
+        Shot(RATKING, 0.6, 2.2, speed=0.03, z0=1.0, z1=1.12, cx=540, cy=680, punch=False),
+        Shot(RATKING, 1.0, 2.1, speed=1.0, z0=1.0, z1=1.1, cy=900),
+        Shot(RATKING, 3.2, 3.9, speed=0.64, z0=1.6, z1=1.7, cx=560, cy=1024),
+    ], [
+        (0.05, "Deep under the city lives the Rat King."),
+        (2.25, "The Glo made him a king."),
+        (4.35, "Beat him, and he's just a guy again."),
+        (6.35, "Would you rather be a king or a rat?"),
+    ], hook=["How the Rat King", "got his crown"], hook_until=4.3, cap_y=1330, sfx=[("reveal", 4.4, 0.2)],
+        song=dict(style="phonk", drop=4.35, seed=71)),
 }
 
 

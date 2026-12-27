@@ -245,5 +245,40 @@
     "detail": "Ninety-nine jumps in a row. One more for a hundred.",
     "tag": "funny",
     "yt_title": "Ron needs 1 more jump 🪢"
+  },
+  "67-coach-story.mp4": {
+    "hook": "The Coach's sad backstory 😢",
+    "ask": "What sport should he coach next?",
+    "detail": "He never missed a single game, then the Glo leak reached the stadium. Beat him and the Glo lets go.",
+    "tag": "bossfight",
+    "yt_title": "The Coach's sad backstory 😢"
+  },
+  "68-mannequin-quiz.mp4": {
+    "hook": "Only 1 of these mannequins is a zombie 👀",
+    "ask": "Did you get it in time?",
+    "detail": "The crack gave him away.",
+    "tag": "zombies",
+    "yt_title": "Only 1 of these mannequins is a zombie 👀"
+  },
+  "69-ice-cream-man-story.mp4": {
+    "hook": "The Ice Cream Man's sad backstory 🍦",
+    "ask": "What's your favorite ice cream?",
+    "detail": "Every kid on the street knew his song, then the Glo changed his tune. Beat him and the Glo lets go.",
+    "tag": "bossfight",
+    "yt_title": "The Ice Cream Man's sad backstory 🍦"
+  },
+  "70-pov-prize-bear.mp4": {
+    "hook": "POV: you won the giant bear at Glo-Land 🧸",
+    "ask": "Would you still take him home?",
+    "detail": "His name is Mr. Snuggles. Mr. Snuggles has other plans.",
+    "tag": "funny",
+    "yt_title": "POV: you won the giant bear at Glo-Land 🧸"
+  },
+  "71-rat-king-story.mp4": {
+    "hook": "How the Rat King got his crown 👑",
+    "ask": "Would you rather be a king or a rat?",
+    "detail": "Deep under the city, the Glo made him a king. Beat him and he's just a guy again.",
+    "tag": "bossfight",
+    "yt_title": "How the Rat King got his crown 👑"
   }
 }

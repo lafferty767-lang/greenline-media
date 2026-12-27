@@ -278,6 +278,26 @@
     "66-ron-jump-rope.mp4": {
       "format": "story-skit",
       "seconds": 9.6
+    },
+    "67-coach-story.mp4": {
+      "format": "story-boss",
+      "seconds": 8.6
+    },
+    "68-mannequin-quiz.mp4": {
+      "format": "story-quiz",
+      "seconds": 10.4
+    },
+    "69-ice-cream-man-story.mp4": {
+      "format": "story-boss",
+      "seconds": 8.2
+    },
+    "70-pov-prize-bear.mp4": {
+      "format": "story-pov",
+      "seconds": 9.5
+    },
+    "71-rat-king-story.mp4": {
+      "format": "story-boss",
+      "seconds": 8.2
     }
   }
 }
