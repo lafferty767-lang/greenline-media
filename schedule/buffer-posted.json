@@ -1704,9 +1704,10 @@
     "video": "videos/64-scrap-titan-story.mp4",
     "posted_on": "2026-12-26",
     "post_id": "6b2fb7f51190b2fe8406c90a",
-    "status": "scheduled",
+    "status": "sent",
     "scheduling": "automatic",
-    "due_at": "2026-12-27T03:00:00+00:00"
+    "due_at": "2026-12-27T03:00:00+00:00",
+    "link": "https://tiktok.com/@playgreenline/video/7723813433241554207"
   },
   {
     "network": "youtube",
@@ -1714,9 +1715,10 @@
     "video": "videos/64-scrap-titan-story.mp4",
     "posted_on": "2026-12-26",
     "post_id": "6b2fb7f53b7750b7eafc891d",
-    "status": "scheduled",
+    "status": "sent",
     "scheduling": "automatic",
-    "due_at": "2026-12-27T03:45:00+00:00"
+    "due_at": "2026-12-27T03:45:00+00:00",
+    "link": "https://www.youtube.com/shorts/uWByehaLEhE"
   },
   {
     "network": "facebook",
@@ -1724,8 +1726,39 @@
     "video": "videos/64-scrap-titan-story.mp4",
     "posted_on": "2026-12-26",
     "post_id": "6b2fb7f69150bd720aaeaca9",
+    "status": "sent",
+    "scheduling": "automatic",
+    "due_at": "2026-12-26T23:30:00+00:00",
+    "link": "https://www.facebook.com/reel/2126490554646224/"
+  },
+  {
+    "network": "tiktok",
+    "date": "2026-12-27",
+    "video": "videos/65-zombie-dominoes.mp4",
+    "posted_on": "2026-12-27",
+    "post_id": "6b310be33e18cd5004add24e",
     "status": "scheduled",
     "scheduling": "automatic",
-    "due_at": "2026-12-26T23:30:00+00:00"
+    "due_at": "2026-12-28T03:00:00+00:00"
+  },
+  {
+    "network": "youtube",
+    "date": "2026-12-27",
+    "video": "videos/65-zombie-dominoes.mp4",
+    "posted_on": "2026-12-27",
+    "post_id": "6b310be5099bea9d03040a39",
+    "status": "scheduled",
+    "scheduling": "automatic",
+    "due_at": "2026-12-28T04:00:00+00:00"
+  },
+  {
+    "network": "facebook",
+    "date": "2026-12-27",
+    "video": "videos/65-zombie-dominoes.mp4",
+    "posted_on": "2026-12-27",
+    "post_id": "6b310be7e1a66c0620c12784",
+    "status": "scheduled",
+    "scheduling": "automatic",
+    "due_at": "2026-12-27T23:30:00+00:00"
   }
 ]
