@@ -2206,5 +2206,58 @@
       "totalTimeWatched": 23.98,
       "averageTimeWatched": 5.71
     }
+  },
+  {
+    "network": "youtube",
+    "date": "2026-12-24",
+    "video": "62-dr-verde-story.mp4",
+    "hours": 47,
+    "metrics": {
+      "reactions": 0,
+      "comments": 0,
+      "engagementRate": 0,
+      "views": 0
+    }
+  },
+  {
+    "network": "facebook",
+    "date": "2026-12-25",
+    "video": "63-dave-crowd.mp4",
+    "hours": 38,
+    "metrics": {
+      "reactions": 0,
+      "comments": 0,
+      "engagementRate": 0,
+      "impressions": 250,
+      "reach": 171,
+      "shares": 0,
+      "clicks": 0
+    }
+  },
+  {
+    "network": "instagram",
+    "date": "2026-12-25",
+    "video": "63-dave-crowd.mp4",
+    "hours": 42,
+    "metrics": {
+      "like_count": 1,
+      "comments_count": 0
+    }
+  },
+  {
+    "network": "tiktok",
+    "date": "2026-12-25",
+    "video": "63-dave-crowd.mp4",
+    "hours": 31,
+    "metrics": {
+      "reactions": 1,
+      "comments": 0,
+      "engagementRate": 0.42,
+      "views": 237,
+      "shares": 0,
+      "reach": 0,
+      "totalTimeWatched": 35.15,
+      "averageTimeWatched": 7.96
+    }
   }
 ]
