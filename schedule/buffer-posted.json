@@ -1737,9 +1737,10 @@
     "video": "videos/65-zombie-dominoes.mp4",
     "posted_on": "2026-12-27",
     "post_id": "6b310be33e18cd5004add24e",
-    "status": "scheduled",
+    "status": "sent",
     "scheduling": "automatic",
-    "due_at": "2026-12-28T03:00:00+00:00"
+    "due_at": "2026-12-28T03:00:00+00:00",
+    "link": "https://tiktok.com/@playgreenline/video/7724184564205210894"
   },
   {
     "network": "youtube",
@@ -1747,9 +1748,10 @@
     "video": "videos/65-zombie-dominoes.mp4",
     "posted_on": "2026-12-27",
     "post_id": "6b310be5099bea9d03040a39",
-    "status": "scheduled",
+    "status": "error",
     "scheduling": "automatic",
-    "due_at": "2026-12-28T04:00:00+00:00"
+    "due_at": "2026-12-28T04:00:00+00:00",
+    "error": "Buffer has temporarily reached its limit for publishing to YouTube, so this post wasn't published. Please try again in a few hours. (https://support.buffer.com/en-us/articles/temporary-youtube-shorts-limits-Ao73PFhXaG)"
   },
   {
     "network": "facebook",
@@ -1757,8 +1759,39 @@
     "video": "videos/65-zombie-dominoes.mp4",
     "posted_on": "2026-12-27",
     "post_id": "6b310be7e1a66c0620c12784",
+    "status": "error",
+    "scheduling": "automatic",
+    "due_at": "2026-12-27T23:30:00+00:00",
+    "error": "Facebook was unable to process the media for this post. This can happen if the media URL is unreachable or the file format isn't supported. Try re-uploading the media and publishing again."
+  },
+  {
+    "network": "tiktok",
+    "date": "2026-12-28",
+    "video": "videos/66-ron-jump-rope.mp4",
+    "posted_on": "2026-12-28",
+    "post_id": "6b328b73fc98c3714237362f",
     "status": "scheduled",
     "scheduling": "automatic",
-    "due_at": "2026-12-27T23:30:00+00:00"
+    "due_at": "2026-12-29T03:00:00+00:00"
+  },
+  {
+    "network": "youtube",
+    "date": "2026-12-27",
+    "video": "videos/65-zombie-dominoes.mp4",
+    "posted_on": "2026-12-28",
+    "post_id": "6b328b85b3ada339866b77da",
+    "status": "scheduled",
+    "scheduling": "automatic",
+    "due_at": "2026-12-29T02:00:00+00:00"
+  },
+  {
+    "network": "facebook",
+    "date": "2026-12-27",
+    "video": "videos/65-zombie-dominoes.mp4",
+    "posted_on": "2026-12-28",
+    "post_id": "6b328b9226472f34b866a868",
+    "status": "scheduled",
+    "scheduling": "automatic",
+    "due_at": "2026-12-28T23:30:00+00:00"
   }
 ]
