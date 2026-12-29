@@ -2296,5 +2296,43 @@
       "like_count": 0,
       "comments_count": 0
     }
+  },
+  {
+    "network": "tiktok",
+    "date": "2026-12-26",
+    "video": "64-scrap-titan-story.mp4",
+    "hours": 53,
+    "metrics": {
+      "reactions": 0,
+      "comments": 0,
+      "engagementRate": 0,
+      "views": 39,
+      "shares": 0,
+      "reach": 38,
+      "totalTimeWatched": 3.97,
+      "averageTimeWatched": 5.43
+    }
+  },
+  {
+    "network": "youtube",
+    "date": "2026-12-26",
+    "video": "64-scrap-titan-story.mp4",
+    "hours": 58,
+    "metrics": {
+      "reactions": 0,
+      "comments": 0,
+      "engagementRate": 0,
+      "views": 0
+    }
+  },
+  {
+    "network": "instagram",
+    "date": "2026-12-27",
+    "video": "65-zombie-dominoes.mp4",
+    "hours": 44,
+    "metrics": {
+      "like_count": 1,
+      "comments_count": 0
+    }
   }
 ]
