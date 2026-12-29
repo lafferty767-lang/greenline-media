@@ -2259,5 +2259,42 @@
       "totalTimeWatched": 35.15,
       "averageTimeWatched": 7.96
     }
+  },
+  {
+    "network": "youtube",
+    "date": "2026-12-25",
+    "video": "63-dave-crowd.mp4",
+    "hours": 52,
+    "metrics": {
+      "reactions": 0,
+      "comments": 0,
+      "engagementRate": 0,
+      "views": 0
+    }
+  },
+  {
+    "network": "facebook",
+    "date": "2026-12-26",
+    "video": "64-scrap-titan-story.mp4",
+    "hours": 37,
+    "metrics": {
+      "reactions": 0,
+      "comments": 0,
+      "engagementRate": 0,
+      "impressions": 156,
+      "reach": 127,
+      "shares": 0,
+      "clicks": 0
+    }
+  },
+  {
+    "network": "instagram",
+    "date": "2026-12-26",
+    "video": "64-scrap-titan-story.mp4",
+    "hours": 46,
+    "metrics": {
+      "like_count": 0,
+      "comments_count": 0
+    }
   }
 ]

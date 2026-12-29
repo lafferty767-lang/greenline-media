@@ -1,6 +1,6 @@
 # Which videos get reach
 
-Updated Dec 27, 2026. Made by poster/stats.py every morning from stats/latest.json, stats/first-days.json and schedule/video-formats.json.
+Updated Dec 29, 2026. Made by poster/stats.py every morning from stats/latest.json, stats/first-days.json and schedule/video-formats.json.
 
 **How to read it.** *First 2 days* is each post's views 1.5 to 4 days after it went out, the fairest way to compare videos of different ages. *So far* is all views up to today. *Watched* is the average watch time as a share of the video's length (over 100% means people watched it again). Pick next week's videos so about 4 in 5 use the top formats and 1 in 5 tries something new. Signups per video can't be shown yet: that needs the signup form's answers sheet.
 
@@ -8,11 +8,11 @@ Updated Dec 27, 2026. Made by poster/stats.py every morning from stats/latest.js
 
 | Format | Posts | Views, first 2 days | Views so far | Watched | Likes | Comments | Shares | Best video |
 | --- | --: | --: | --: | --: | --: | --: | --: | --- |
-| story-quiz | 2 | 248 | 287 | 75% | 4 | 0 | 0 | 58-statue-54 |
-| story-boss | 3 | 232 | 171 | 72% | 1 | 0 | 0 | 60-mall-cop-story |
+| story-quiz | 2 | 248 | 290 | 76% | 4 | 0 | 0 | 58-statue-54 |
+| story-boss | 3 | 232 | 173 | 72% | 1 | 0 | 0 | 60-mall-cop-story |
 | boss-story | 7 | 231 | 266 | 56% | 2 | 3 | 0 | 07-rat-king |
 | guess-reveal | 11 | 223 | 307 | 64% | 2 | 3 | 0 | 33-secret-room |
-| story-skit | 2 | 220 | 230 | 137% | 4 | 0 | 0 | 61-locker-disguise |
+| story-skit | 3 | 220 | 181 | 111% | 3 | 0 | 0 | 61-locker-disguise |
 | funny | 8 | 198 | 220 | 59% | 3 | 1 | 0 | 38-we-broke-our-zombies |
 | vote-pick | 9 | 188 | 203 | 50% | 1 | 1 | 0 | 39-pick-your-class |
 | feature-tour | 3 | 171 | 219 | 40% | 3 | 0 | 0 | 06-city-tour |
@@ -27,11 +27,11 @@ Updated Dec 27, 2026. Made by poster/stats.py every morning from stats/latest.js
 | gameplay-moment | 3 | 252 | 219 | - | 1 | 0 | 0 | 35-medic-save |
 | vote-pick | 9 | 251 | 226 | - | 1 | 0 | 0 | 53-level-1-vs-max-smg |
 | predict | 1 | 239 | 243 | - | 1 | 0 | 0 | 51-zombie-tower |
-| story-quiz | 2 | 232 | 233 | - | 0 | 0 | 0 | 63-dave-crowd |
+| story-quiz | 2 | 232 | 234 | - | 0 | 0 | 0 | 63-dave-crowd |
 | story-skit | 2 | 230 | 238 | - | 2 | 0 | 0 | 61-locker-disguise |
 | boss-story | 7 | 229 | 229 | - | 0 | 0 | 0 | 52-glo-bro-freed |
-| story-boss | 3 | 224 | 203 | - | 0 | 0 | 0 | 60-mall-cop-story |
 | funny | 8 | 217 | 226 | - | 1 | 0 | 0 | 46-zombie-bowling |
+| story-boss | 3 | 201 | 203 | - | 0 | 0 | 0 | 60-mall-cop-story |
 | guess-reveal | 11 | 196 | 214 | - | 0 | 0 | 0 | 40-guess-the-coach |
 | dance | 2 | 166 | 172 | - | 1 | 0 | 0 | 26-boss-dance-off |
 | feature-tour | 5 | 109 | 158 | - | 0 | 0 | 0 | 08-demolitionist |
@@ -41,9 +41,9 @@ Updated Dec 27, 2026. Made by poster/stats.py every morning from stats/latest.js
 | Format | Posts | Views, first 2 days | Views so far | Watched | Likes | Comments | Shares | Best video |
 | --- | --: | --: | --: | --: | --: | --: | --: | --- |
 | predict | 1 | - | - | - | 1 | 0 | 0 | 51-zombie-tower |
+| story-skit | 3 | - | - | - | 1 | 0 | 0 | 61-locker-disguise |
 | funny | 8 | - | - | - | 1 | 0 | 0 | 48-zombie-limbo |
 | story-quiz | 2 | - | - | - | 0 | 0 | 0 | 63-dave-crowd |
-| story-skit | 2 | - | - | - | 0 | 0 | 0 | 61-locker-disguise |
 | boss-story | 9 | - | - | - | 0 | 0 | 0 | 54-ice-cream-man-freed |
 | vote-pick | 9 | - | - | - | 0 | 0 | 0 | 19-ice-cream-or-mall-cop |
 | story-boss | 3 | - | - | - | 0 | 0 | 0 | 60-mall-cop-story |
