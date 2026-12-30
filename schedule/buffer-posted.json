@@ -1803,9 +1803,10 @@
     "video": "videos/65-zombie-dominoes.mp4",
     "posted_on": "2026-12-29",
     "post_id": "6b337c0b13c76ae06234bdea",
-    "status": "scheduled",
+    "status": "error",
     "scheduling": "automatic",
-    "due_at": "2026-12-30T02:00:00+00:00"
+    "due_at": "2026-12-30T02:00:00+00:00",
+    "error": "This post would go over this channel's daily posting limit, so it wasn't published. To publish it, retry it on another day, or schedule fewer posts a day for this channel. (https://support.buffer.com/articles/daily-posting-limits-kJ0JtpsdvD?utm_source=buffer&utm_medium=error-message-link&utm_campaign=error-message)"
   },
   {
     "network": "facebook",
@@ -1813,8 +1814,9 @@
     "video": "videos/66-ron-jump-rope.mp4",
     "posted_on": "2026-12-29",
     "post_id": "6b337c0b2e0f5d2fa06d337a",
-    "status": "scheduled",
+    "status": "sent",
     "scheduling": "automatic",
-    "due_at": "2026-12-29T23:30:00+00:00"
+    "due_at": "2026-12-29T23:30:00+00:00",
+    "link": "https://www.facebook.com/reel/1158916580294330/"
   }
 ]
