@@ -1818,5 +1818,36 @@
     "scheduling": "automatic",
     "due_at": "2026-12-29T23:30:00+00:00",
     "link": "https://www.facebook.com/reel/1158916580294330/"
+  },
+  {
+    "network": "tiktok",
+    "date": "2026-12-30",
+    "video": "videos/72-in-this-town-party.mp4",
+    "posted_on": "2026-12-30",
+    "post_id": "6b359a31897ea29066c7c9ab",
+    "status": "sent",
+    "scheduling": "automatic",
+    "handed_at": "2026-12-30T23:56:43.799594+00:00",
+    "link": "https://tiktok.com/@playgreenline/video/7725250211160935693"
+  },
+  {
+    "network": "youtube",
+    "date": "2026-12-30",
+    "video": "videos/72-in-this-town-party.mp4",
+    "posted_on": "2026-12-30",
+    "status": "error",
+    "scheduling": "automatic",
+    "error": "refused: Automatic publishing to YouTube is not available on the Free plan right now. Use notification scheduling (Notify Me) instead, or upgrade your plan."
+  },
+  {
+    "network": "facebook",
+    "date": "2026-12-30",
+    "video": "videos/72-in-this-town-party.mp4",
+    "posted_on": "2026-12-30",
+    "post_id": "6b359a690ddb17bb3e23a437",
+    "status": "sent",
+    "scheduling": "automatic",
+    "handed_at": "2026-12-30T23:57:38.716337+00:00",
+    "link": "https://facebook.com/1405412902654023_122122335063540488"
   }
 ]
