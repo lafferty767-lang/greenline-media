@@ -2326,10 +2326,51 @@
     }
   },
   {
+    "network": "facebook",
+    "date": "2026-12-27",
+    "video": "65-zombie-dominoes.mp4",
+    "hours": 35,
+    "metrics": {
+      "reactions": 0,
+      "comments": 0,
+      "engagementRate": 0,
+      "impressions": 39,
+      "reach": 36,
+      "shares": 0,
+      "clicks": 0
+    }
+  },
+  {
     "network": "instagram",
     "date": "2026-12-27",
     "video": "65-zombie-dominoes.mp4",
     "hours": 44,
+    "metrics": {
+      "like_count": 1,
+      "comments_count": 0
+    }
+  },
+  {
+    "network": "tiktok",
+    "date": "2026-12-27",
+    "video": "65-zombie-dominoes.mp4",
+    "hours": 52,
+    "metrics": {
+      "reactions": 0,
+      "comments": 0,
+      "engagementRate": 0,
+      "views": 83,
+      "shares": 0,
+      "reach": 82,
+      "totalTimeWatched": 8.47,
+      "averageTimeWatched": 5.71
+    }
+  },
+  {
+    "network": "instagram",
+    "date": "2026-12-28",
+    "video": "66-ron-jump-rope.mp4",
+    "hours": 45,
     "metrics": {
       "like_count": 1,
       "comments_count": 0
