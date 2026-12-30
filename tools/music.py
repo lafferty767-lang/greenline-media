@@ -606,11 +606,14 @@ def chip_style(T, drop, seed=0, bpm=150, accents=()):
 STYLES = dict(quiz=quiz, sneaky=sneaky, sad=sad, phonk=phonk, chip=chip_style)
 
 
-def track(style, seconds, drop, seed=0, bpm=None, cut=None, accents=()):
+def track(style, seconds, drop, seed=0, bpm=None, cut=None, accents=(), mute=None):
+    """mute=(a, b): silence the music from a to b (no crickets), e.g. a hard stop before the drop."""
     kw = dict(seed=seed, accents=tuple(accents))
     if bpm:
         kw["bpm"] = bpm
     s = STYLES[style](seconds, drop, **kw)
+    if mute:
+        s.gate(*mute, fade=0.03)
     if cut:
         a, b = cut
         s.gate(a, b, fade=0.04)

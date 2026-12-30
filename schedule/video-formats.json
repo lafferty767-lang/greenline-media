@@ -298,6 +298,30 @@
     "71-rat-king-story.mp4": {
       "format": "story-boss",
       "seconds": 8.2
+    },
+    "72-in-this-town-party.mp4": {
+      "format": "trend-in-this-town",
+      "seconds": 12.9
+    },
+    "73-partying-btw-medic.mp4": {
+      "format": "trend-partying-btw",
+      "seconds": 8.0
+    },
+    "74-in-this-town-zombies.mp4": {
+      "format": "trend-in-this-town",
+      "seconds": 12.9
+    },
+    "75-partying-btw-tower.mp4": {
+      "format": "trend-partying-btw",
+      "seconds": 6.0
+    },
+    "76-in-this-town-bowling.mp4": {
+      "format": "trend-in-this-town",
+      "seconds": 8.3
+    },
+    "77-partying-btw-night-run.mp4": {
+      "format": "trend-partying-btw",
+      "seconds": 5.4
     }
   }
 }

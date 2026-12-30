@@ -235,6 +235,17 @@ def sfx(name):
             acc = (1 - a) * noise[i] + a * acc
             y[i] = acc
         s = highpass(y, 300) * np.minimum(1, t / 0.01) * np.exp(-t / 0.18) * 2
+    elif name in ("huss", "huss2"):  # a hard training exhale, "huss": breathy "huh" then a short "ss"
+        n = int(0.34 * SR)
+        t = np.arange(n) / SR
+        noise = rng.standard_normal(n)
+        huh = lowpass(highpass(noise, 350), 1900) * np.minimum(1, t / 0.012) * np.exp(-np.maximum(0, t - 0.03) / 0.07)
+        ss = highpass(noise, 4200) * np.clip((t - 0.07) / 0.04, 0, 1) * np.exp(-np.maximum(0, t - 0.11) / 0.07) * 0.55
+        s = huh + ss
+    elif name == "inhale":  # a quick breath in, softer and rising
+        n = int(0.26 * SR)
+        t = np.arange(n) / SR
+        s = lowpass(highpass(rng.standard_normal(n), 900), 5000) * (t / t[-1]) ** 1.6 * np.minimum(1, (t[-1] - t) / 0.02) * 0.5
     else:
         raise ValueError(name)
     s = s / (np.abs(s).max() + 1e-9) * 0.8

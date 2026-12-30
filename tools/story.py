@@ -263,23 +263,46 @@ def duck(voice, others, depth=0.45):
     return others * (1 - (1 - depth) * talk)[:, None]
 
 
+def wav(path, t0=0.0, length=None):
+    """Stereo float32 at sound.SR from an audio file in the project folder (for `extra`)."""
+    raw = subprocess.run(["ffmpeg", "-loglevel", "error", "-ss", f"{t0:.3f}"] + (["-t", f"{length:.3f}"] if length else [])
+                         + ["-i", os.path.join(S.ROOT, path), "-vn", "-ac", "2", "-ar", str(sound.SR), "-f", "f32le", "-"],
+                         capture_output=True, check=True).stdout
+    return S.faded(np.frombuffer(raw, np.float32).reshape(-1, 2), ms=40)
+
+
+def breaths(t0, t1, every, drop=None, gain=0.5):
+    """Rhythmic training breaths for sfx: a "huss" exhale on each beat and a soft inhale halfway between.
+    Beats line up with `drop` (the music's drop) when given."""
+    k0 = t0 if drop is None else drop - every * np.floor((drop - t0) / every)
+    out, t = [], k0
+    while t < t1 - 0.2:
+        out.append(("huss" if len(out) % 4 == 0 else "huss2", t, gain))
+        if t + every / 2 < t1 - 0.25:
+            out.append(("inhale", t + every / 2 - 0.13, gain * 0.45))
+        t += every
+    return out
+
+
 def story(out, shots, lines, hook=(), tags=(), count=None, song=None, clip_gain=0.6, sfx=(), cap_y=CAP_Y,
-          hook_until=None):
+          hook_until=None, hook_y=HOOK_Y, hook2=None, extra=()):
     """shots: [Shot]; lines: [(output second, text)] for the narrator; hook: text-box lines on frame 1 (kept until
     hook_until, default the whole video); tags: [(text, x, y, from s, to s)] name tags; count: (start s, n) counts
     n..1 a second apart; song: music.track() arguments plus "gain" (style, drop, seed, bpm, cut, accents);
-    sfx: [(name, second, gain)]; cap_y: caption centre (use empty space such as sky)."""
+    sfx: [(name, second, gain)]; cap_y: caption centre (use empty space such as sky); hook_y: hook box centre;
+    hook2: (second, lines) a second text box that replaces the hook from that second; extra: [(second, stereo
+    audio, gain)] such as wav() music."""
     T = sum(s.length for s in shots)
     starts = np.cumsum([0] + [s.length for s in shots])[:-1]
     voice_parts, cards = [], []
-    for at, text in lines:
+    for at, text, *where in lines:  # an optional third value moves that line's captions (centre y)
         v, times = tts(text)
         if at + len(v) / sound.SR > T + 0.05:
             print(f"warning: '{text}' runs past the end ({at + len(v) / sound.SR:.2f} s > {T:.2f} s)")
         voice_parts.append((at, v, 1.0))
         for group in chunks(times):
             cards.append([at + group[0][1], at + group[-1][2] + 0.35, [w for w, _, _ in group],
-                          [(at + a, at + b) for _, a, b in group]])
+                          [(at + a, at + b) for _, a, b in group], where[0] if where else cap_y])
     for k in range(len(cards) - 1):
         cards[k][1] = min(cards[k][1], cards[k + 1][0])
     if cards:
@@ -287,16 +310,17 @@ def story(out, shots, lines, hook=(), tags=(), count=None, song=None, clip_gain=
     cache = {}
 
     def card_at(t):
-        for a, b, words, wt in cards:
+        for a, b, words, wt, y in cards:
             if a - 0.04 <= t < b:
                 lit = max([i for i, (x, _) in enumerate(wt) if x - 0.04 <= t] or [0])
                 key = (tuple(words), lit)
                 if key not in cache:
                     cache[key] = caption(words, lit)
-                return cache[key], a
-        return None, None
+                return cache[key], a, y
+        return None, None, None
 
     hook_spr = text_box(list(hook)) if hook else None
+    hook2_spr = (hook2[0], text_box(list(hook2[1]))) if hook2 else None
     tag_spr = [(name_tag(txt), x, y, a, b) for txt, x, y, a, b in tags]
     count_spr = {}
 
@@ -306,8 +330,10 @@ def story(out, shots, lines, hook=(), tags=(), count=None, song=None, clip_gain=
             if abs(j - i) > 1:
                 s.unload()
         c = shots[i].frame(t - starts[i])
-        if hook_spr is not None and (hook_until is None or t < hook_until):
-            S.put(c, hook_spr, W / 2, HOOK_Y, S.pop(t, 0, 0.14) if t > 0.02 else 1.0)
+        if hook2_spr is not None and t >= hook2_spr[0]:
+            S.put(c, hook2_spr[1], W / 2, hook_y, S.pop(t, hook2_spr[0], 0.14))
+        elif hook_spr is not None and (hook_until is None or t < hook_until):
+            S.put(c, hook_spr, W / 2, hook_y, S.pop(t, 0, 0.14) if t > 0.02 else 1.0)
         for spr, x, y, a, b in tag_spr:
             if a <= t < b:
                 S.put(c, spr, x, y, S.pop(t, a, 0.14))
@@ -318,9 +344,9 @@ def story(out, shots, lines, hook=(), tags=(), count=None, song=None, clip_gain=
                 if k not in count_spr:
                     count_spr[k] = caption([str(k)], 0, size=230)
                 S.put(c, count_spr[k], W / 2, 640, S.pop(t, c0 + (n - k), 0.14) * (1.0 - 0.12 * ((t - c0) % 1)))
-        spr, since = card_at(t)
+        spr, since, y = card_at(t)
         if spr is not None:
-            S.put(c, spr, CAP_X, cap_y, 0.88 + 0.12 * S.pop(t, since, 0.1) if t > 0.05 else 1.0)
+            S.put(c, spr, CAP_X, y, 0.88 + 0.12 * S.pop(t, since, 0.1) if t > 0.05 else 1.0)
         return c
 
     voice = sound.mix(T, voice_parts)
@@ -340,6 +366,7 @@ def story(out, shots, lines, hook=(), tags=(), count=None, song=None, clip_gain=
             bed.append((t0 + s.hit, S.sfx("boom"), 0.7))
     for name, at, gain in sfx:
         bed.append((at, S.sfx(name), gain))
+    bed.extend(extra)
     if count:
         for k in range(count[1]):
             bed.append((count[0] + k, S.sfx("tick"), 0.55))
@@ -354,6 +381,12 @@ TITAN, DOMINOES, JUMPROPE = V6.format("boss_scrap_titan"), V6.format("gag_domino
 V5 = "greenline_v5_9x16_{}.mp4"
 COACH, ICECREAM, RATKING = V5.format("boss_coach"), V5.format("boss_ice_cream_man"), V5.format("boss_rat_king")
 MANNEQUIN, PRIZEBEAR = V5.format("reveal_mannequin"), V5.format("reveal_prizebear")
+SCOUTDASH, BOWLING, TOWER = V5.format("ability_scout_dash"), V5.format("gag_bowling"), V5.format("gag_tower")
+V3, V4 = "greenline_v3_9x16_{}.mp4", "greenline_v4_9x16_{}.mp4"
+DISCO_WIDE, DISCO_PARTY, JESTER, BOSSOFF = (V3.format(n) for n in ("disco_wide", "disco_party", "disco_close_1", "disco_bossoff_a"))
+CONGA, SCOUT, LURKER, LASTSAVE = (V4.format(n) for n in ("bug_conga", "ability_scout", "lurker", "last_save"))
+DISCO_SONG = "greenline_music_disco_125_a.wav"  # the game's own disco track (125 BPM)
+PARTYING = ["while they're out", "partying btw"]  # the trend's on-screen text
 
 STORIES = {
     # spot-the-zombie quiz: a curiosity line, 3 seconds to look, the statue wakes up, an honest-answer question
@@ -565,6 +598,91 @@ STORIES = {
         (6.35, "Would you rather be a king or a rat?"),
     ], hook=["How the Rat King", "got his crown"], hook_until=4.3, cap_y=1330, sfx=[("reveal", 4.4, 0.2)],
         song=dict(style="phonk", drop=4.35, seed=71)),
+
+    # TREND "In this town, everybody goes out partying. Everybody except me." (Dec 30, Logan asked for the
+    # trending formats): the rule, three escalating examples, a record stop on "except me", "huss" grind, flat payoff
+    "72-in-this-town-party": lambda o: story(o, [
+        Shot(DISCO_WIDE, 4.0, 2.55, z0=1.0, z1=1.08, cy=1100, gain=0),
+        Shot(JESTER, 0.6, 1.1, z0=1.05, z1=1.12, gain=0),
+        Shot(BOSSOFF, 8.3, 1.15, z0=1.36, z1=1.42, cy=1160, gain=0),
+        Shot(BOSSOFF, 12.3, 1.5, z0=1.36, z1=1.42, cy=1160, gain=0),
+        Shot(DISCO_PARTY, 15.0, 0.85, z0=1.0, z1=1.06, gain=0),
+        Shot(SCOUT, 4.2, 1.15, z0=1.0, z1=1.05, gain=0.6),
+        Shot(SCOUTDASH, 2.8, 4.6, z0=1.0, z1=1.12, gain=0.5),
+    ], [
+        (0.05, "In this town, everybody goes out partying."),
+        (2.6, "The clown parties."),
+        (3.7, "Glo-Bro parties."),
+        (4.85, "Even the Rat King parties."),
+        (6.35, "Everybody..."),
+        (7.2, "except me."),
+        (8.35, "Huss."), (9.273, "Huss."), (10.196, "Huss."),
+        (11.0, "Somebody has to stop the Glo."),
+    ], hook=["in this town..."], hook_until=7.15, cap_y=700,
+        extra=[(0, wav(DISCO_SONG, 11.06, 7.15), 0.5)],  # from 11 s: the track's intro is quiet
+        sfx=[("scratch", 7.15, 0.5)] + breaths(8.35, 12.9, 0.923, drop=8.35, gain=0.25),
+        song=dict(style="phonk", drop=8.35, seed=72, bpm=130, mute=(0, 8.32))),
+
+    # TREND "while they're out partying btw": one take of serious grinding, the text all the way, breathing on the beat
+    "73-partying-btw-medic": lambda o: story(o, [
+        Shot(LASTSAVE, 0.0, 5.4, punch=False, hit=2.55),
+        Shot(LASTSAVE, 5.4, 2.6, punch=False, hit=1.85),
+    ], [], hook=PARTYING, clip_gain=0.5,
+        sfx=breaths(0.3, 8.0, 60 / 112, drop=2.55, gain=0.75),
+        song=dict(style="chip", drop=2.55, seed=73, bpm=112, gain=0.4)),
+
+    "74-in-this-town-zombies": lambda o: story(o, [
+        Shot(SCOUTDASH, 0.0, 2.55, z0=1.0, z1=1.1),
+        Shot(COACH, 0.62, 0.85, speed=0.03, z0=1.0, z1=1.08, cy=700),
+        Shot(MALLCOP, 0.82, 0.95, speed=0.03, z0=1.0, z1=1.08, cy=700),
+        Shot(ICECREAM, 0.62, 1.35, speed=0.03, z0=1.0, z1=1.1, cy=720),
+        Shot(SCOUTDASH, 1.6, 0.85, z0=1.1, z1=1.16),
+        Shot(LURKER, 0.0, 1.15, z0=1.0, z1=1.05, gain=0.6),
+        Shot(LURKER, 1.2, 3.0, z0=1.0, z1=1.1, gain=0.5),
+        Shot(COACH, 3.2, 2.2, speed=0.8, z0=1.5, z1=1.6, cx=560, cy=1080),
+    ], [
+        (0.05, "In this town, everybody turned into a zombie."),
+        (2.6, "The coach.", 1560),
+        (3.45, "The mall cop.", 1560),
+        (4.4, "Even the ice cream man.", 1560),
+        (5.75, "Everybody..."),
+        (6.6, "except me."),
+        (7.75, "Huss."), (8.75, "Huss."), (9.75, "Huss."),
+        (10.4, "So I'm freeing every single one.", 1400),
+    ], hook=["in this town..."], hook_until=6.55, cap_y=700,
+        sfx=[("scratch", 6.55, 0.5), ("reveal", 10.75, 0.2)] + breaths(7.75, 10.4, 1.0, drop=7.75, gain=0.25),
+        song=dict(style="sad", drop=7.75, seed=74, bpm=120, mute=(6.55, 7.72))),
+
+    "75-partying-btw-tower": lambda o: story(o, [
+        Shot(TOWER, 0.2, 6.0, z0=1.25, cx=520, cy=760, punch=False),
+    ], [], hook=PARTYING, hook_y=240, hook2=(4.05, ["ahhh almost almost"]), clip_gain=0.5,
+        sfx=[("fall", 4.05, 0.3), ("ding", 5.05, 0.25)] + breaths(0.3, 4.05, 0.5, drop=5.05, gain=0.75)
+        + breaths(5.05, 6.2, 0.5, drop=5.05, gain=0.75),
+        song=dict(style="quiz", drop=5.05, seed=75, bpm=120, gain=0.4)),
+
+    "76-in-this-town-bowling": lambda o: story(o, [
+        Shot(CONGA, 0.0, 2.35, z0=1.0, z1=1.06),
+        Shot(CONGA, 3.0, 1.45, z0=1.3, z1=1.36, cy=1350),
+        Shot(CONGA, 5.2, 0.8, z0=1.0, z1=1.05),
+        Shot(BOWLING, 0.0, 0.95, z0=1.0, z1=1.04, gain=0.6),
+        Shot(BOWLING, 0.95, 2.75, z0=1.04, z1=1.1, punch=False, hit=1.2),
+    ], [
+        (0.05, "In this town, everybody does the conga."),
+        (2.4, "Every. Single. Zombie."),
+        (3.85, "Everybody..."),
+        (4.65, "except me."),
+        (5.6, "Huss."),
+        (7.15, "Strike."),
+    ], hook=["in this town..."], hook_until=4.6, cap_y=600,
+        sfx=[("scratch", 4.6, 0.5)],
+        song=dict(style="sneaky", drop=6.75, seed=76, mute=(4.6, 6.72))),
+
+    "77-partying-btw-night-run": lambda o: story(o, [
+        Shot(SCOUT, 0.0, 1.1, punch=False),
+        Shot(SCOUT, 3.7, 4.3, punch=False),
+    ], [], hook=PARTYING, clip_gain=0.5,
+        sfx=breaths(0.3, 5.4, 60 / 130, drop=1.1, gain=0.7),
+        song=dict(style="phonk", drop=1.1, seed=77, bpm=130, gain=0.4)),
 }
 
 
