@@ -36,7 +36,9 @@ Posting at the same time every day puts posts exactly 24 hours apart, so any del
 next one "reach the daily posting limit" and fail (Dec 15 and Dec 18, 2026). Now each YouTube post goes out
 at least 24 hours + YOUTUBE_GAP_MINUTES after the last one. That pushes YouTube a little later each day; once
 it would pass YOUTUBE_LATEST, YouTube waits one day and starts again at its normal time. A daily-limit error is
-retried the next day and no longer turns the run red.
+retried the next day and no longer turns the run red. Neither does any YouTube error or refusal (Dec 30, 2026:
+Buffer stopped automatic YouTube publishing on the free plan; each day's run still tries once, and YouTube
+skips ahead to the newest due video) or a Buffer hiccup that a later try fixes (RETRYABLE).
   BUFFER_URL / MEDIA_URL / POLL_SECONDS / POLL_TRIES  optional overrides, for local tests
 """
 
@@ -171,16 +173,25 @@ def report(rec, problems):
     elif rec["status"] == "error" and "daily posting limit" in rec.get("error", "").lower():
         # Buffer's 1-a-day YouTube limit: retried tomorrow, and posts now keep more than 24 hours apart.
         print(f"::warning::{label}: Buffer's daily limit stopped {rec['video']}. It goes out on the next day's run.")
+    elif rec["status"] == "error" and (rec["network"] == "youtube" or any(t in rec.get("error", "").lower() for t in RETRYABLE)):
+        # Buffer-side hiccups fix themselves on the next try, and YouTube gets ~0 views on the free plan, so
+        # neither turns the run red (a red run emails Logan). The weekly tune-up reads these warnings.
+        print(f"::warning::{label}: Buffer couldn't publish {rec['video']}: {rec.get('error', 'no reason given')}. It is tried again on the next day's run.")
     elif rec["status"] == "error":
         problems.append(f"{label}: Buffer couldn't publish {rec['video']}: {rec.get('error', 'no reason given')}. It will be tried again on the next run.")
     else:
         print(f"{label}: {rec['video']} is still publishing ({rec['status']}); the next run checks on it.")
 
 
+RETRYABLE = ("temporarily", "try again in a few hours", "unable to process the media")
+
+
 def last_youtube(posted):
-    """When the newest YouTube post that didn't fail was due (or handed over, for a right-away post)."""
+    """When the newest YouTube post that Buffer tried to publish was due (or handed over, for a right-away post).
+    Failed tries count too: Buffer counted them against the 1-a-day limit (Dec 28-30, 2026). A post Buffer
+    refused outright never got a time, so it doesn't count."""
     times = [datetime.datetime.fromisoformat(r.get("due_at") or r["handed_at"]) for r in posted
-             if r["network"] == "youtube" and r.get("status") != "error" and (r.get("due_at") or r.get("handed_at"))]
+             if r["network"] == "youtube" and (r.get("due_at") or r.get("handed_at"))]
     return max(times) if times else None
 
 
@@ -307,6 +318,8 @@ def main():
             print(f"{label}: nothing due on {day}.")
             continue
         entry = due[0]
+        if net == "youtube":
+            entry = due[-1]  # after days YouTube couldn't post, skip ahead to today's video so it matches the others
         publish_at = publish_time(net)
         if net == "youtube" and not dry:
             publish_at, wait = youtube_time(posted, publish_at, now)
@@ -329,7 +342,16 @@ def main():
             inp["schedulingType"] = "automatic"
             result = gql(key, CREATE, {"input": inp})["createPost"]
         if not result.get("post"):
-            problems.append(f"{label}: Buffer refused {entry['video']}: {result.get('message') or result.get('__typename')}")
+            why = result.get("message") or result.get("__typename")
+            if not dry:  # note it so the next runs today don't try (and fail) again; tomorrow's run retries
+                posted.append({"network": net, "date": entry["date"], "video": entry["video"], "posted_on": day,
+                               "status": "error", "scheduling": inp["schedulingType"], "error": f"refused: {why}"})
+                save(posted)
+            if net == "youtube":
+                # Dec 30, 2026: "Automatic publishing to YouTube is not available on the Free plan right now."
+                print(f"::warning::{label}: Buffer refused {entry['video']}: {why.rstrip('.')}. It is tried again on the next day's run.")
+            else:
+                problems.append(f"{label}: Buffer refused {entry['video']}: {why}")
             continue
         post = result["post"]
 
