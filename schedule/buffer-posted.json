@@ -1849,5 +1849,34 @@
     "scheduling": "automatic",
     "handed_at": "2026-12-30T23:57:38.716337+00:00",
     "link": "https://facebook.com/1405412902654023_122122335063540488"
+  },
+  {
+    "network": "tiktok",
+    "date": "2026-12-31",
+    "video": "videos/73-partying-btw-medic.mp4",
+    "posted_on": "2026-12-31",
+    "post_id": "6b3645a30ddb17bb3e66aef7",
+    "status": "scheduled",
+    "scheduling": "automatic",
+    "due_at": "2027-01-01T03:00:00+00:00"
+  },
+  {
+    "network": "youtube",
+    "date": "2026-12-31",
+    "video": "videos/73-partying-btw-medic.mp4",
+    "posted_on": "2026-12-31",
+    "status": "error",
+    "scheduling": "automatic",
+    "error": "refused: Automatic publishing to YouTube is not available on the Free plan right now. Use notification scheduling (Notify Me) instead, or upgrade your plan."
+  },
+  {
+    "network": "facebook",
+    "date": "2026-12-31",
+    "video": "videos/73-partying-btw-medic.mp4",
+    "posted_on": "2026-12-31",
+    "post_id": "6b3645a42d966fc1e32a7685",
+    "status": "scheduled",
+    "scheduling": "automatic",
+    "due_at": "2026-12-31T23:30:00+00:00"
   }
 ]
