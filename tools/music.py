@@ -603,7 +603,63 @@ def chip_style(T, drop, seed=0, bpm=150, accents=()):
     return s
 
 
-STYLES = dict(quiz=quiz, sneaky=sneaky, sad=sad, phonk=phonk, chip=chip_style)
+EPIANO = 4
+
+
+def crackle(seconds, seed=0):
+    """Quiet vinyl hiss with little pops, for the lo-fi bed."""
+    r = np.random.default_rng(seed)
+    n = int(seconds * SR)
+    x = _lowpass(r.standard_normal((n, 1)).astype(np.float32) * 0.02, 3000)
+    pops = np.zeros((n, 1), np.float32)
+    for i in r.integers(0, n, int(seconds * 6)):
+        k = min(n - i, 60)
+        pops[i:i + k, 0] += r.uniform(0.05, 0.2) * np.exp(-np.arange(k) / 8) * r.choice([-1, 1])
+    return np.repeat(x + pops, 2, axis=1)
+
+
+def lofi(T, drop, seed=0, bpm=80, accents=()):
+    """Mellow lo-fi beat like the Roblox story videos use: muffled Rhodes 7th chords (ii-V-I-vi), soft swung
+    boom-bap drums, round bass and vinyl crackle. No build or drop: it just plays under the narration."""
+    key = [60, 62, 57, 65][seed % 4]
+    key -= 12 if key > 61 else 0
+    s = Song(T, drop, bpm, swing=0.07)
+    far = 1e6  # muffle until a beat that never comes = always muffled
+    s.part("keys", EPIANO, gain=1.3, verb=0.35, muffle=(2400, far, far + 1))
+    s.part("top", KALIMBA, gain=0.5, verb=0.45, muffle=(3500, far, far + 1))
+    s.part("bass", FINGER_BASS, gain=1.0, muffle=(900, far, far + 1))
+    s.part("drums", kit="standard", gain=0.85, muffle=(5000, far, far + 1))
+    prog = [(2, [0, 3, 7, 10]), (7, [0, 4, 7, 10]), (0, [0, 4, 7, 11]), (9, [0, 3, 7, 10])]
+    tune = [[(1.5, 2), (3, 1)], [(0.5, 3), (2.5, 2)], [(1, 1), (2, 2), (3.5, 3)], [(1.5, 0)]]
+    for bar in range(s.first // 4 - 1, s.last // 4 + 1):
+        b0 = bar * 4
+        root, shape = prog[bar % 4]
+        r = key + root
+        notes = [r + x for x in shape]
+        while min(notes) < 52:
+            notes = [x + 12 for x in notes]
+        while min(notes) > 60:
+            notes = [x - 12 for x in notes]
+        s.chord("keys", b0, notes, 2.4, 64)
+        s.chord("keys", b0 + 2.5, notes, 1.3, 50)
+        for beat, i in tune[bar % 4]:
+            s.note("top", b0 + beat, sorted(notes)[i] + 12, 0.5, 52)
+        low = r - 24
+        while low < 36:
+            low += 12
+        s.note("bass", b0, low, 1.4, 92)
+        s.note("bass", b0 + 2.5, low + (7 if bar % 2 else 0), 1.0, 80)
+        for beat, v in ((0, 92), (1.75, 60), (2.5, 85)):
+            s.note("drums", b0 + beat, KICK, 0.25, v)
+        for beat in (1, 3):
+            s.note("drums", b0 + beat, SNARE, 0.25, 62)
+        for k in range(8):
+            s.note("drums", b0 + k / 2, HAT, 0.1, 42 if k % 2 == 0 else 28)
+    s.add(0, crackle(T + 1, seed), 1.0, gated=False, at=0)
+    return s
+
+
+STYLES = dict(quiz=quiz, sneaky=sneaky, sad=sad, phonk=phonk, chip=chip_style, lofi=lofi)
 
 
 def track(style, seconds, drop, seed=0, bpm=None, cut=None, accents=(), mute=None):

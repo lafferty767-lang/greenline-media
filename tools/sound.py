@@ -252,6 +252,50 @@ def sfx(name):
     return np.stack([s, s], 1).astype(np.float32)
 
 
+def breath(kind, seed=0):
+    """One natural-sounding breath, different every time (seeded): kind "out" = a hard mouth exhale while
+    training (breath noise through mouth resonances, quick rise, falling tail), "in" = a softer, brighter
+    breath in that swells and stops."""
+    from scipy.signal import iirpeak, lfilter, butter, sosfilt
+    r = np.random.default_rng(seed)
+    f = r.uniform(0.92, 1.08)
+    if kind == "out":
+        n = int(0.30 * r.uniform(0.9, 1.15) * SR)
+        t = np.arange(n) / SR
+        noise = r.standard_normal(n)
+        y = np.zeros(n)
+        for fc, q, g in ((650, 2.5, 1.0), (1150, 3.5, 0.8), (2500, 4.5, 0.45), (3500, 5.0, 0.25)):
+            b, a = iirpeak(fc * f, q, fs=SR)
+            y += g * lfilter(b, a, noise)
+        y += 0.25 * sosfilt(butter(2, [250, 6500], "bandpass", fs=SR, output="sos"), noise)
+        env = np.sin(np.pi / 2 * np.minimum(1, t / 0.045)) ** 2 * np.exp(-np.maximum(0, t - 0.07) / 0.1)
+        gain = 0.8
+    else:
+        n = int(0.34 * r.uniform(0.9, 1.15) * SR)
+        t = np.arange(n) / SR
+        noise = r.standard_normal(n)
+        y = sosfilt(butter(2, [1100, 6500], "bandpass", fs=SR, output="sos"), noise)
+        b, a = iirpeak(2300 * f, 3.0, fs=SR)
+        y += 0.6 * lfilter(b, a, noise)
+        env = np.minimum(1, t / (0.75 * t[-1])) ** 2 * np.minimum(1, (t[-1] - t) / 0.05)
+        gain = 0.42
+    y = y * env
+    y = y / (np.abs(y).max() + 1e-9) * gain * r.uniform(0.85, 1.0)
+    return np.stack([y, y], 1).astype(np.float32)
+
+
+def breathing(length_s, t0, t1, cycle, seed=0):
+    """A bed of rhythmic training breaths (in, then a hard out) from t0 to t1, one cycle every `cycle` seconds,
+    each breath slightly different."""
+    parts, t, k = [], t0, 0
+    while t < t1 - 0.3:
+        parts.append((t, breath("in", seed * 1000 + 2 * k), 1.0))
+        parts.append((t + cycle * 0.45, breath("out", seed * 1000 + 2 * k + 1), 1.0))
+        t += cycle
+        k += 1
+    return mix(length_s, parts)
+
+
 def mix(length_s, parts):
     out = np.zeros((int(length_s * SR), 2), np.float32)
     for at, sound, gain in parts:

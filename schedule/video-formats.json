@@ -322,6 +322,22 @@
     "77-partying-btw-night-run.mp4": {
       "format": "trend-partying-btw",
       "seconds": 5.4
+    },
+    "78-in-this-town-story.mp4": {
+      "format": "trend-in-this-town",
+      "seconds": 26.8
+    },
+    "79-partying-btw-tower.mp4": {
+      "format": "trend-partying-btw",
+      "seconds": 6.0
+    },
+    "80-in-this-town-zombie-story.mp4": {
+      "format": "trend-in-this-town",
+      "seconds": 21.9
+    },
+    "81-partying-btw-night-run.mp4": {
+      "format": "trend-partying-btw",
+      "seconds": 5.4
     }
   }
 }

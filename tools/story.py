@@ -55,6 +55,7 @@ VOICE_CACHE = os.path.expanduser("~/.cache/greenline-voice")
 S.FONTS["Montserrat.ttf"] = "ofl/montserrat/Montserrat%5Bwght%5D.ttf"
 
 NARRATOR = ("af_heart", 1.1)       # Kokoro voice and speaking speed
+STORYTELLER = ("am_michael", 1.0)  # flat, calm young male voice, like the Roblox story narrators ("In this town")
 CAP_X, CAP_Y, CAP_W = 510, 1180, 820  # caption centre and width: safe zone, clear of the right-hand buttons
 HOOK_Y = 300                       # hook box centre: below the apps' top tabs
 GLO = (150, 255, 70, 255)
@@ -285,14 +286,17 @@ def breaths(t0, t1, every, drop=None, gain=0.5):
 
 
 def story(out, shots, lines, hook=(), tags=(), count=None, song=None, clip_gain=0.6, sfx=(), cap_y=CAP_Y,
-          hook_until=None, hook_y=HOOK_Y, hook2=None, extra=()):
+          hook_until=None, hook_y=HOOK_Y, hook2=None, extra=(), voice=None, cut_sfx=True):
     """shots: [Shot]; lines: [(output second, text)] for the narrator; hook: text-box lines on frame 1 (kept until
     hook_until, default the whole video); tags: [(text, x, y, from s, to s)] name tags; count: (start s, n) counts
     n..1 a second apart; song: music.track() arguments plus "gain" (style, drop, seed, bpm, cut, accents);
     sfx: [(name, second, gain)]; cap_y: caption centre (use empty space such as sky); hook_y: hook box centre;
     hook2: (second, lines) a second text box that replaces the hook from that second; extra: [(second, stereo
-    audio, gain)] such as wav() music."""
+    audio, gain)] such as wav() music; voice: (Kokoro voice, speed) instead of NARRATOR, e.g. STORYTELLER;
+    cut_sfx=False: no whoosh on cuts (calm story videos)."""
+    global NARRATOR
     T = sum(s.length for s in shots)
+    usual, NARRATOR = NARRATOR, (voice or NARRATOR)
     starts = np.cumsum([0] + [s.length for s in shots])[:-1]
     voice_parts, cards = [], []
     for at, text, *where in lines:  # an optional third value moves that line's captions (centre y)
@@ -303,6 +307,7 @@ def story(out, shots, lines, hook=(), tags=(), count=None, song=None, clip_gain=
         for group in chunks(times):
             cards.append([at + group[0][1], at + group[-1][2] + 0.35, [w for w, _, _ in group],
                           [(at + a, at + b) for _, a, b in group], where[0] if where else cap_y])
+    NARRATOR = usual
     for k in range(len(cards) - 1):
         cards[k][1] = min(cards[k][1], cards[k + 1][0])
     if cards:
@@ -358,7 +363,7 @@ def story(out, shots, lines, hook=(), tags=(), count=None, song=None, clip_gain=
     for s, t0 in zip(shots, starts):
         if clip_gain:
             bed.append((t0, s.audio(), clip_gain * s.gain))
-        if t0 > 0 and s.speed > 0:
+        if t0 > 0 and s.speed > 0 and cut_sfx:
             bed.append((t0, S.sfx("whoosh"), 0.2))
         if s.speed == 0:
             bed.append((t0, S.sfx("scratch"), 0.45))
@@ -387,6 +392,8 @@ DISCO_WIDE, DISCO_PARTY, JESTER, BOSSOFF = (V3.format(n) for n in ("disco_wide",
 CONGA, SCOUT, LURKER, LASTSAVE = (V4.format(n) for n in ("bug_conga", "ability_scout", "lurker", "last_save"))
 DISCO_SONG = "greenline_music_disco_125_a.wav"  # the game's own disco track (125 BPM)
 PARTYING = ["while they're out", "partying btw"]  # the trend's on-screen text
+GLOBRO = V5.format("boss_glo_bro")
+DEMO, JESTER_AB, MEDIC_AB = (V4.format(n) for n in ("ability_demolitionist", "ability_jester", "ability_medic"))
 
 STORIES = {
     # spot-the-zombie quiz: a curiosity line, 3 seconds to look, the statue wakes up, an honest-answer question
@@ -683,6 +690,80 @@ STORIES = {
     ], [], hook=PARTYING, clip_gain=0.5,
         sfx=breaths(0.3, 5.4, 60 / 130, drop=1.1, gain=0.7),
         song=dict(style="phonk", drop=1.1, seed=77, bpm=130, gain=0.4)),
+
+    # Dec 31: Logan wants them copied closer ("same voice and style"). The original "In this town" is a Roblox
+    # story: one calm, flat young guy's voice telling it over a chill lo-fi beat, "huss, huss, huss" as he
+    # practises alone, no title box, no sound effects. These copy that shape with GREENLINE's story.
+    "78-in-this-town-story": lambda o: story(o, [
+        Shot(DISCO_WIDE, 4.0, 2.8, z0=1.0, z1=1.06, cy=1100, punch=False, gain=0),
+        Shot(SCOUT, 4.2, 1.05, punch=False, gain=0.4),
+        Shot(DEMO, 0.6, 1.4, punch=False, gain=0.5),
+        Shot(DISCO_PARTY, 15.0, 3.2, z0=1.0, z1=1.06, punch=False, gain=0),
+        Shot(JESTER, 0.6, 1.3, z0=1.0, z1=1.05, punch=False, gain=0),
+        Shot(CONGA, 0.0, 0.9, punch=False, gain=0),
+        Shot(BOSSOFF, 12.0, 2.25, z0=1.42, z1=1.48, cy=1220, punch=False, gain=0),
+        Shot(BOSSOFF, 8.3, 1.4, z0=1.42, z1=1.48, cy=1220, punch=False, gain=0),
+        Shot(DISCO_WIDE, 10.0, 1.8, z0=1.0, z1=1.06, cy=1100, punch=False, gain=0),
+        Shot(GLOBRO, 2.6, 1.9, speed=0.55, punch=False, gain=0.4),  # green beam ~3.25, banner from ~3.7
+        Shot(SCOUTDASH, 0.0, 3.1, z0=1.0, z1=1.08, punch=False, gain=0.4),
+        Shot(LURKER, 0.0, 1.6, punch=False, gain=0.4),
+        Shot(MEDIC_AB, 2.6, 1.4, punch=False, gain=0.5),
+        Shot(LASTSAVE, 5.6, 2.7, punch=False, gain=0.5),
+    ], [
+        (0.10, "In this town, everybody goes out partying."),
+        (2.85, "Except me."),
+        (3.85, "Huss, huss, huss."),
+        (5.25, "You see, every single night, there's a party somewhere."),
+        (8.45, "Disco parties. Conga lines. Even a dance-off for the Rat King."),
+        (12.9, "Nobody here trains for anything. Why would they?"),
+        (16.1, "Then one night, the Glo leaked."),
+        (18.0, "And everybody who was partying turned into a zombie."),
+        (21.1, "Everybody except me."),
+        (22.7, "Huss, huss, huss."),
+        (24.1, "Guess all that practice paid off."),
+    ], cap_y=760, voice=STORYTELLER, cut_sfx=False, clip_gain=0.5,
+        song=dict(style="lofi", drop=0.1, seed=78, bpm=80, gain=0.5)),
+
+    # "while they're out partying btw", closer to the original: only the text and heavy rhythmic breathing,
+    # no music, no sound effects (the zombies' own sounds stay quiet underneath)
+    "79-partying-btw-tower": lambda o: story(o, [
+        Shot(TOWER, 0.2, 6.0, z0=1.25, cx=520, cy=760, punch=False),
+    ], [], hook=PARTYING, hook_y=240, hook2=(4.05, ["ahhh almost almost"]), clip_gain=0.35, cut_sfx=False,
+        extra=[(0, sound.breathing(6.0, 0.15, 4.1, 0.9, seed=79), 1.0),
+               (0, sound.breathing(6.0, 5.05, 6.0, 0.9, seed=179), 1.0)]),
+
+    "80-in-this-town-zombie-story": lambda o: story(o, [
+        Shot(SCOUTDASH, 0.0, 3.0, z0=1.0, z1=1.08, punch=False, gain=0.4),
+        Shot(SCOUT, 4.2, 1.0, punch=False, gain=0.4),
+        Shot(JESTER_AB, 0.8, 1.4, punch=False, gain=0.5),
+        Shot(GLOBRO, 1.6, 3.2, speed=0.6, punch=False, gain=0.3),
+        Shot(COACH, 0.62, 1.15, speed=0.03, z0=1.0, z1=1.08, cy=700, punch=False),
+        Shot(MALLCOP, 0.82, 1.4, speed=0.03, z0=1.0, z1=1.08, cy=700, punch=False),
+        Shot(ICECREAM, 0.62, 3.1, speed=0.03, z0=1.0, z1=1.15, cy=720, punch=False),
+        Shot(LURKER, 0.0, 2.0, punch=False, gain=0.4),
+        Shot(LASTSAVE, 0.0, 1.7, punch=False, gain=0.4),
+        Shot(DEMO, 0.6, 1.35, punch=False, gain=0.5),
+        Shot(COACH, 2.1, 2.6, speed=0.55, z0=1.2, z1=1.3, cx=540, cy=1000, punch=False, gain=0.4),  # freed beam 3.25
+    ], [
+        (0.10, "In this town, everybody turned into a zombie."),
+        (3.1, "Except me."),
+        (4.1, "Huss, huss, huss."),
+        (5.5, "You see, it all started with one little Glo leak."),
+        (8.65, "First, the Coach.", 1560),
+        (9.8, "Then the Mall Cop.", 1560),
+        (11.15, "Then even the Ice Cream Man stopped playing his song.", 1560),
+        (14.25, "Now every night, it's just me."),
+        (16.25, "And about a thousand of them."),
+        (17.95, "Huss, huss, huss."),
+        (19.3, "Somebody has to free this town.", 1400),
+    ], cap_y=760, voice=STORYTELLER, cut_sfx=False, clip_gain=0.5,
+        song=dict(style="lofi", drop=0.1, seed=80, bpm=78, gain=0.5)),
+
+    "81-partying-btw-night-run": lambda o: story(o, [
+        Shot(SCOUT, 0.0, 1.1, punch=False),
+        Shot(SCOUT, 3.7, 4.3, punch=False),
+    ], [], hook=PARTYING, clip_gain=0.35, cut_sfx=False,
+        extra=[(0, sound.breathing(5.4, 0.1, 5.4, 0.8, seed=81), 1.0)]),
 }
 
 

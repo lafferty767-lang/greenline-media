@@ -322,5 +322,33 @@
     "detail": "Night runs through the yard. The zombies never sleep.",
     "tag": "whiletheyreoutpartying",
     "yt_title": "While they're out partying, the night run never stops"
+  },
+  "78-in-this-town-story.mp4": {
+    "hook": "In this town, everybody goes out partying. Except me 😤",
+    "ask": "Party or practice?",
+    "detail": "Every single night there's a party. Then one night the Glo leaked. Huss, huss, huss.",
+    "tag": "inthistown",
+    "yt_title": "In this town, everybody goes out partying. Except me"
+  },
+  "79-partying-btw-tower.mp4": {
+    "hook": "while they're out partying btw 🧟",
+    "ask": "Who's the MVP of this tower?",
+    "detail": "Zombie tower practice, every single night. Ahhh almost almost.",
+    "tag": "whiletheyreoutpartying",
+    "yt_title": "While they're out partying, the zombies practice their tower"
+  },
+  "80-in-this-town-zombie-story.mp4": {
+    "hook": "In this town, everybody turned into a zombie. Except me 🧟",
+    "ask": "Which boss would you free first?",
+    "detail": "First the Coach. Then the Mall Cop. Then even the Ice Cream Man. Somebody has to free this town.",
+    "tag": "inthistown",
+    "yt_title": "In this town, everybody turned into a zombie. Except me"
+  },
+  "81-partying-btw-night-run.mp4": {
+    "hook": "while they're out partying btw 🏃",
+    "ask": "Would you go out at night in GREENLINE?",
+    "detail": "Night runs through the yard. The zombies never sleep.",
+    "tag": "whiletheyreoutpartying",
+    "yt_title": "While they're out partying, the night run never stops"
   }
 }
