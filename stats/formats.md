@@ -1,6 +1,6 @@
 # Which videos get reach
 
-Updated Dec 30, 2026. Made by poster/stats.py every morning from stats/latest.json, stats/first-days.json and schedule/video-formats.json.
+Updated Dec 31, 2026. Made by poster/stats.py every morning from stats/latest.json, stats/first-days.json and schedule/video-formats.json.
 
 **How to read it.** *First 2 days* is each post's views 1.5 to 4 days after it went out, the fairest way to compare videos of different ages. *So far* is all views up to today. *Watched* is the average watch time as a share of the video's length (over 100% means people watched it again). Pick next week's videos so about 4 in 5 use the top formats and 1 in 5 tries something new. Signups per video can't be shown yet: that needs the signup form's answers sheet.
 
@@ -8,17 +8,18 @@ Updated Dec 30, 2026. Made by poster/stats.py every morning from stats/latest.js
 
 | Format | Posts | Views, first 2 days | Views so far | Watched | Likes | Comments | Shares | Best video |
 | --- | --: | --: | --: | --: | --: | --: | --: | --- |
-| story-quiz | 2 | 248 | 292 | 73% | 4 | 0 | 0 | 58-statue-54 |
+| story-quiz | 2 | 248 | 307 | 72% | 4 | 0 | 0 | 58-statue-54 |
 | boss-story | 7 | 231 | 266 | 56% | 2 | 3 | 0 | 07-rat-king |
 | guess-reveal | 11 | 223 | 307 | 64% | 2 | 3 | 0 | 33-secret-room |
 | funny | 8 | 198 | 220 | 59% | 3 | 1 | 0 | 38-we-broke-our-zombies |
 | vote-pick | 9 | 188 | 203 | 50% | 1 | 1 | 0 | 39-pick-your-class |
-| story-skit | 4 | 174 | 169 | 98% | 2 | 0 | 0 | 61-locker-disguise |
 | feature-tour | 3 | 171 | 219 | 40% | 3 | 0 | 0 | 06-city-tour |
-| story-boss | 3 | 167 | 177 | 71% | 1 | 0 | 0 | 60-mall-cop-story |
+| story-boss | 3 | 167 | 179 | 70% | 1 | 0 | 0 | 60-mall-cop-story |
 | gameplay-moment | 3 | 166 | 168 | 34% | 1 | 0 | 0 | 10-eleven-kills |
+| story-skit | 4 | 164 | 170 | 99% | 2 | 0 | 0 | 61-locker-disguise |
 | dance | 2 | 111 | 114 | 29% | 0 | 0 | 0 | 25-glo-disco |
 | predict | 1 | 104 | 107 | 46% | 1 | 0 | 0 | 51-zombie-tower |
+| trend-in-this-town | 1 | - | 94 | 60% | 0 | 0 | 0 | 72-in-this-town-party |
 
 ## Facebook
 
@@ -27,14 +28,15 @@ Updated Dec 30, 2026. Made by poster/stats.py every morning from stats/latest.js
 | gameplay-moment | 3 | 252 | 219 | - | 1 | 0 | 0 | 35-medic-save |
 | vote-pick | 9 | 251 | 226 | - | 1 | 0 | 0 | 53-level-1-vs-max-smg |
 | predict | 1 | 239 | 244 | - | 1 | 0 | 0 | 51-zombie-tower |
-| story-quiz | 2 | 232 | 234 | - | 0 | 0 | 0 | 63-dave-crowd |
+| story-quiz | 2 | 232 | 235 | - | 0 | 0 | 0 | 63-dave-crowd |
 | boss-story | 7 | 229 | 229 | - | 0 | 0 | 0 | 52-glo-bro-freed |
 | funny | 8 | 217 | 226 | - | 1 | 0 | 0 | 46-zombie-bowling |
 | story-boss | 3 | 201 | 205 | - | 0 | 0 | 0 | 60-mall-cop-story |
 | guess-reveal | 11 | 196 | 214 | - | 0 | 0 | 0 | 40-guess-the-coach |
-| story-skit | 4 | 167 | 184 | - | 1 | 0 | 0 | 61-locker-disguise |
+| story-skit | 4 | 180 | 184 | - | 1 | 0 | 0 | 61-locker-disguise |
 | dance | 2 | 166 | 172 | - | 1 | 0 | 0 | 26-boss-dance-off |
 | feature-tour | 5 | 109 | 158 | - | 0 | 0 | 0 | 08-demolitionist |
+| trend-in-this-town | 1 | - | 215 | - | 0 | 0 | 0 | 72-in-this-town-party |
 
 ## Instagram
 
@@ -51,6 +53,7 @@ Updated Dec 30, 2026. Made by poster/stats.py every morning from stats/latest.js
 | feature-tour | 5 | - | - | - | 0 | 0 | 0 | 01-teaser |
 | gameplay-moment | 4 | - | - | - | 0 | 0 | 0 | 03-one-grenade |
 | dance | 2 | - | - | - | 0 | 0 | 0 | 25-glo-disco |
+| trend-in-this-town | 1 | - | - | - | 0 | 0 | 0 | 72-in-this-town-party |
 
 ## YouTube Shorts
 
