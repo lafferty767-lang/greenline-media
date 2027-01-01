@@ -2406,5 +2406,15 @@
       "totalTimeWatched": 15.5,
       "averageTimeWatched": 6.25
     }
+  },
+  {
+    "network": "instagram",
+    "date": "2026-12-30",
+    "video": "72-in-this-town-party.mp4",
+    "hours": 44,
+    "metrics": {
+      "like_count": 0,
+      "comments_count": 0
+    }
   }
 ]
