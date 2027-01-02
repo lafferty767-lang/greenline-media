@@ -1887,9 +1887,10 @@
     "video": "videos/78-in-this-town-story.mp4",
     "posted_on": "2027-01-01",
     "post_id": "6b379d0d5871fb99d5667931",
-    "status": "scheduled",
+    "status": "sent",
     "scheduling": "automatic",
-    "due_at": "2027-01-02T03:00:00+00:00"
+    "due_at": "2027-01-02T03:00:00+00:00",
+    "link": "https://tiktok.com/@playgreenline/video/7726039970695302414"
   },
   {
     "network": "youtube",
@@ -1906,8 +1907,38 @@
     "video": "videos/78-in-this-town-story.mp4",
     "posted_on": "2027-01-01",
     "post_id": "6b379d0e5871fb99d5667933",
+    "status": "sent",
+    "scheduling": "automatic",
+    "due_at": "2027-01-01T23:30:00+00:00",
+    "link": "https://www.facebook.com/reel/2324233698119311/"
+  },
+  {
+    "network": "tiktok",
+    "date": "2027-01-02",
+    "video": "videos/79-partying-btw-tower.mp4",
+    "posted_on": "2027-01-02",
+    "post_id": "6b38dcf44ded4d9c917aa5f5",
     "status": "scheduled",
     "scheduling": "automatic",
-    "due_at": "2027-01-01T23:30:00+00:00"
+    "due_at": "2027-01-03T03:00:00+00:00"
+  },
+  {
+    "network": "youtube",
+    "date": "2027-01-02",
+    "video": "videos/79-partying-btw-tower.mp4",
+    "posted_on": "2027-01-02",
+    "status": "error",
+    "scheduling": "automatic",
+    "error": "refused: Automatic publishing to YouTube is not available on the Free plan right now. Use notification scheduling (Notify Me) instead, or upgrade your plan."
+  },
+  {
+    "network": "facebook",
+    "date": "2027-01-02",
+    "video": "videos/79-partying-btw-tower.mp4",
+    "posted_on": "2027-01-02",
+    "post_id": "6b38dcf485d68a419cbdf170",
+    "status": "scheduled",
+    "scheduling": "automatic",
+    "due_at": "2027-01-02T23:30:00+00:00"
   }
 ]
